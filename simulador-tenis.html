@@ -41,7 +41,18 @@ body{
   background:rgba(20,29,45,.7);backdrop-filter:blur(6px);
   height:64px;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand>div{min-width:0}
+.brand h1,.brand p,#btnAcademia{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btnAcademia{max-width:155px}
+.topbar-actions{flex:none}
+#logoClube,#previaLogo{width:52px;height:42px;object-fit:contain}
+#marcaCampo{
+  position:absolute;top:6px;left:6px;max-width:38%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;background:#0e1420db;border-left:4px solid var(--clube);
+  font-weight:700;font-size:11px;color:white;padding:4px 8px;pointer-events:none
+}
+#saudacaoClube{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--clube);padding-left:12px}
 .brand h1{font-size:17px;margin:0;letter-spacing:.2px}
 .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
 .ball{
@@ -132,9 +143,84 @@ select:focus{border-color:var(--accent2)}
 .btn.wide{width:100%;margin-bottom:6px}
 .hidden{display:none !important}
 .hint{font-size:11.5px;color:var(--muted);line-height:1.45;margin:0 0 9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.exercicio{padding:10px 12px;border-left:3px solid var(--accent);background:#102c30;line-height:1.5}
+.exercicio b{color:var(--accent)}
+.barra-treino{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;
+  border:1px solid #31505e;border-radius:12px;background:#132738;padding:7px;
+}
+.barra-treino select{width:auto;min-width:0;max-width:min(200px,100%);text-overflow:ellipsis}
+.barra-treino .btn{min-height:44px;padding:6px 10px}
+#mensagemTreino{flex:1 1 180px;line-height:1.4;font-weight:600}
+#barraLeitor{justify-content:center}
+#fichaImpressao{display:none}
+body.foco .layout{grid-template-columns:minmax(0,1fr)}
+.foco .panel,.foco .panel-controls,.foco .legend,.foco #simulationBlock,
+.foco #btnReset,.foco #btnTour,.desafio #btnAulas,.desafio #btnAcademia,.desafio .court-tools,.desafio #cameraHint{display:none}
+#barraTreino:not(.hidden) + .legend{display:none}
+#janelaAulas,#janelaAcademia{
+  width:min(540px,96vw);max-height:90vh;max-height:90dvh;padding:0;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--txt)
+}
+#janelaAulas[open],#janelaAcademia[open]{display:flex;flex-direction:column}
+#janelaAulas::backdrop,#janelaAcademia::backdrop{background:rgba(6,10,18,.82)}
+#janelaAulas h2,#janelaAcademia h2{font-size:18px;margin:0}
+.conteudo-aulas{padding:0 16px 16px;overflow-y:auto;min-height:0;overscroll-behavior:contain}
+#janelaAulas .hint,#janelaAulas .field span{font-size:13px}
+#guardarJogada input,#guardarJogada textarea,#janelaAcademia input:not([type=checkbox]),#janelaAcademia textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+  padding:10px;color:var(--txt);font:inherit;font-size:16px;resize:vertical
+}
+#janelaAcademia{width:min(590px,96vw);overflow:hidden}
+#janelaAcademia .conteudo-aulas{overflow-wrap:anywhere}
+#janelaAcademia .hint,#janelaAcademia .field span{font-size:13px;line-height:1.45}
+#janelaAcademia .btn,#janelaAcademia select,#janelaAcademia input[type=color]{min-height:44px}
+#janelaAcademia input[type=color]{min-width:94px;cursor:pointer}
+#janelaAcademia details{margin:16px 0;border-block:1px solid var(--line);padding:12px 0}
+#janelaAcademia summary{cursor:pointer;font-weight:700;padding:5px 0}
+#janelaAcademia .acoes-aulas{margin:10px 0;align-items:center}
+#janelaAcademia #alcunha{flex:1 1 140px;min-width:0}
+#estadoClube,#avisoAcademia,#resultadoMissao{color:var(--warn);overflow-wrap:anywhere}
+#resultadoMissao:not(:empty){flex:1 1 240px;line-height:1.4}
+#estadoAvaliacao{color:var(--accent)}
+#mensagemTreino{overflow-wrap:anywhere}
+.segmentos-academia{display:flex;padding:0 16px 6px;gap:6px}
+.segmentos-academia .btn{flex:1}
+.segmentos-academia [aria-pressed=true]{background:var(--accent2);color:#06121f}
+.resumo-aluno{padding:16px;border-radius:12px;background:linear-gradient(120deg,#102c30,#12203c)}
+.resumo-aluno strong{font-size:18px;color:var(--accent)}
+.resumo-aluno progress{width:100%;accent-color:var(--accent);margin:8px 0}
+.resumo-aluno p{margin:0;line-height:1.5}
+#missoesAluno .btn{display:flex;width:100%;justify-content:space-between;text-align:left;gap:8px;margin:7px 0;align-items:center;flex-wrap:wrap}
+#missoesAluno b{color:var(--warn);font-size:17px}
+#programaClube label{display:flex;align-items:center;gap:8px;padding:6px 0}
+#programaClube input{flex:none}
+#licoesAluno{line-height:1.6}
+#estadoAulas{color:var(--warn);font-size:13px}
+.acoes-aulas{display:flex;gap:6px;flex-wrap:wrap}
+#listaJogadas{padding-left:24px;margin-bottom:0}
+#listaJogadas li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+#listaJogadas p{white-space:pre-wrap;margin:6px 0;color:#c6d3ea}
+#listaJogadas .btn{min-width:44px}
+.foco .topbar{justify-content:center}
+.foco .brand{display:none}
+.foco .topbar-actions{align-items:center;justify-content:center}
+.desafio #mensagemTreino{color:#f4f8ff;font-size:16px}
+.desafio .barra-treino{border-color:var(--accent)}
+@media (min-width:1001px) and (max-width:1350px){
+  .brand p,.language-field span{display:none}
+  .brand h1{font-size:15px}
+  .topbar-actions{gap:4px}
+  .topbar-actions .btn{padding:8px}
+  #btnAcademia{max-width:110px}
+}
+@media (min-width:1001px) and (max-width:1400px){
+  .layout:not(.direita-recolhida):not(.esquerda-recolhida) .legend .tip{display:none}
+}
 
 /* ---------- court ---------- */
-.court-area{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.court-area{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;overflow-y:auto}
 .camera-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
 .camera-controls .btn{margin-left:auto}
 .camera-controls span{font-size:12px;color:var(--muted)}
@@ -159,7 +245,7 @@ select:focus{border-color:var(--accent2)}
 .barra-desenho .cor[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent2)}
 .dica-desenho{flex:1 1 220px;font-size:11.5px;color:var(--muted);line-height:1.35}
 .court-wrap{
-  position:relative;flex:1 1 0;min-height:0;
+  position:relative;flex:1 1 0;min-height:180px;
   background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;
 }
@@ -408,7 +494,7 @@ body.modal-open{overflow:hidden}
   .topbar{height:auto;min-height:64px;flex-wrap:wrap;gap:10px;padding:12px}
   .brand{min-width:0}
   .brand h1{font-size:16px}
-  .topbar-actions{flex-wrap:wrap}
+  .topbar-actions{flex-wrap:wrap;max-width:100%}
   .language-field{flex-wrap:wrap}
   .layout{
     grid-template-columns:minmax(0,1fr);
@@ -470,6 +556,23 @@ body.modal-open{overflow:hidden}
   .leg-acoes .leg-txt{display:none}
   .leg-acoes .btn{min-height:44px}
 }
+@media (max-width:1000px){
+  .foco .layout{padding:6px}
+  .foco .court-wrap{height:70vh;height:70dvh}
+  .court-area{overflow:visible}
+  .desafio .court-wrap:not(.com-legenda){height:60vh;height:min(72dvh,calc(100dvh - 250px))}
+  .foco .topbar{padding:6px}
+  .barra-treino select{flex:1 1 130px;max-width:100%}
+  #mensagemTreino{order:-1;flex-basis:100%}
+}
+@media print{
+  html,body{height:auto;overflow:visible;color:#111;background:white}
+  body>*:not(#fichaImpressao){display:none!important}
+  #fichaImpressao{display:block;line-height:1.5;font-size:12pt;overflow-wrap:anywhere;white-space:pre-line;border-top:6px solid var(--clube)}
+  #fichaImpressao img{max-height:70px;max-width:160px;object-fit:contain}
+  #fichaImpressao.certificado{text-align:center;border:6px double var(--clube);padding:12% 5%}
+  #fichaImpressao.certificado h2{font-size:26pt}
+}
 
 </style>
 </head>
@@ -477,6 +580,7 @@ body.modal-open{overflow:hidden}
 
 <header class="topbar">
   <div class="brand">
+    <img id="logoClube" alt="" hidden>
     <span class="ball"></span>
     <div>
       <h1>Simulador de Estratégia de Ténis</h1>
@@ -484,6 +588,10 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
   <div class="topbar-actions">
+    <button id="btnDesafio" class="btn primary" aria-pressed="false">Desafio</button>
+    <button id="btnApresentar" class="btn" aria-pressed="false">Apresentar</button>
+    <button id="btnAulas" class="btn" aria-haspopup="dialog">Aulas</button>
+    <button id="btnAcademia" class="btn" aria-haspopup="dialog">Academia</button>
     <label class="language-field">
       <span>Idioma</span>
       <select id="selLanguage" aria-label="Idioma">
@@ -504,6 +612,11 @@ body.modal-open{overflow:hidden}
     <div id="settingsContent" class="settings-content">
     <section class="block">
       <h2>Cenário</h2>
+      <label class="field">
+        <span>Campo e bola</span>
+        <select id="selFormato" aria-describedby="notaFormato"></select>
+      </label>
+      <p class="hint" id="notaFormato"></p>
       <label class="field">
         <span>Situação pré-definida</span>
         <select id="selScenario"></select>
@@ -579,14 +692,15 @@ body.modal-open{overflow:hidden}
     </section>
 
     <section class="block">
-      <h2>Padrões de jogo</h2>
-      <p class="hint">Jogadas documentadas no treino moderno: baixo risco, alta percentagem. Escolhe uma e o simulador ensina-a pancada a pancada.</p>
+      <h2 id="tituloPrograma">Padrões de jogo</h2>
+      <p class="hint">Cada demonstração segue um guião. Treina uma ideia, não prevê quem ganha o ponto.</p>
       <label class="field">
         <span>Padrão</span>
         <select id="selPattern"></select>
       </label>
       <div id="patternInfo" class="info"></div>
       <button id="btnPattern" class="btn primary wide">🎓 Ensinar este padrão</button>
+      <button id="btnImprimir" class="btn wide">Imprimir exercício</button>
       <p class="hint">Atenção: o padrão tem posições iniciais próprias — ao ensinar, os jogadores, o nível e a superfície são recolocados pelo padrão e o <b>Cenário</b> escolhido acima é substituído.</p>
     </section>
 
@@ -610,7 +724,7 @@ body.modal-open{overflow:hidden}
     </div>
     <section class="block" id="simulationBlock">
       <h2>Simular</h2>
-      <p class="hint">Joga o ponto a partir desta posição, com as melhores decisões (com um toque de aleatoriedade, como na vida real).</p>
+      <p class="hint">Escolhe um alvo para começar com a tua jogada. Sem alvo, o simulador escolhe. A execução pode variar.</p>
       <button id="btnRally" class="btn primary wide">▶ Simular o ponto</button>
 
       <div id="playback" class="playback hidden">
@@ -686,8 +800,15 @@ body.modal-open{overflow:hidden}
       <span id="cameraHint">Arrasta o espaço livre para rodar a vista 3D. Com o campo selecionado, usa as setas do teclado.</span>
       <button id="btnResetCamera" class="btn ghost">Repor vista 3D</button>
     </div>
+    <div id="barraLeitor" class="barra-treino hidden">
+      <button class="btn" id="btnAnterior">⏪ Anterior</button>
+      <button class="btn" id="btnSeguinte">Seguinte ⏩</button>
+      <button class="btn" id="btnFim">■ Terminar</button>
+      <span id="resultadoMissao" role="status"></span>
+    </div>
     <div class="court-wrap">
       <canvas id="court" tabindex="0" aria-label="Campo interativo: arrasta os jogadores; em 3D, arrasta o espaço livre ou usa as setas para rodar a vista."></canvas>
+      <span id="marcaCampo" hidden></span>
       <div id="tooltip" class="tooltip hidden"></div>
       <div id="legenda" class="legenda hidden" role="region" aria-label="Explicação do treinador">
         <div class="leg-avatar" aria-hidden="true">🧑‍🏫</div>
@@ -705,6 +826,19 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
     </div>
+    <div id="barraTreino" class="barra-treino hidden">
+      <select id="selMissao" aria-label="Desafio">
+        <option value="atual">Posição atual</option>
+        <option value="neutro">1 · Manter a troca</option>
+        <option value="abertoDireita">2 · Ganhar tempo</option>
+        <option value="adversarioAberto">3 · Atacar o espaço</option>
+      </select>
+      <div id="mensagemTreino" role="status"></div>
+      <select id="selPancada" aria-label="Pancada"></select>
+      <button class="btn" id="btnLimparAlvo">Limpar alvo</button>
+      <button class="btn primary" id="btnJogar">▶ Jogar</button>
+      <button class="btn" id="btnEnsinar"></button>
+    </div>
     <div class="legend">
       <span><i class="dot hero"></i> Tu</span>
       <span><i class="dot opp"></i> Adversário</span>
@@ -720,7 +854,8 @@ body.modal-open{overflow:hidden}
   <aside id="painelAnalise" class="panel right" aria-label="Análise da jogada">
     <p id="notaAnalise" class="nota-analise hidden">⏸ Durante a animação, esta análise refere-se à posição antes do ponto.</p>
     <section class="block" id="blockBest">
-      <h2>Melhor jogada agora</h2>
+      <h2>Sugestão do modelo</h2>
+      <p class="hint">Estimativas para comparar escolhas, não resultados garantidos.</p>
       <div id="bestCard" class="best-card"></div>
     </section>
 
@@ -735,7 +870,7 @@ body.modal-open{overflow:hidden}
     </section>
 
     <section class="block" id="blockReply">
-      <h2>E depois? A resposta do adversário</h2>
+      <h2>Resposta à sugestão do modelo</h2>
       <div id="replyInfo" class="info"></div>
     </section>
 
@@ -745,6 +880,111 @@ body.modal-open{overflow:hidden}
     </section>
   </aside>
 </main>
+<article id="fichaImpressao"></article>
+<dialog id="janelaAcademia" aria-labelledby="tituloAcademia">
+  <div class="modal-header">
+    <h2 id="tituloAcademia">Academia</h2>
+    <button class="btn" id="fecharAcademia">Fechar</button>
+  </div>
+  <div class="segmentos-academia">
+    <button class="btn" id="verAlunos" aria-pressed="true" aria-controls="alunos">Alunos</button>
+    <button class="btn" id="verClube" aria-pressed="false" aria-controls="editarClube">Clube</button>
+  </div>
+  <div class="conteudo-aulas">
+    <section id="alunos">
+      <p class="hint">Escolhe uma alcunha, sem dados pessoais. Os perfis ficam neste browser e são visíveis a quem usar o dispositivo. Exporta uma cópia antes de mudares de ficheiro.</p>
+      <label class="field"><span>Perfil ativo</span><select id="selAluno"></select></label>
+      <label for="alcunha">Alcunha</label>
+      <form id="novoAluno" class="acoes-aulas">
+        <input id="alcunha" aria-label="Alcunha" autocomplete="off" maxlength="32" required pattern=".*\S.*">
+        <button class="btn">Criar perfil</button>
+      </form>
+      <p id="avisoAcademia" role="status"></p>
+      <div id="painelAluno" hidden>
+        <label class="field"><span>Campo e bola</span><select id="etapaAluno"></select></label>
+        <div class="resumo-aluno">
+          <strong id="tituloProgresso"></strong>
+          <progress id="progresso" max="9" aria-label="Estrelas da etapa"></progress>
+          <p id="dicaProgresso"></p>
+        </div>
+        <p class="hint">Carrega em Jogar para registar a decisão. Ganha uma estrela pelo objetivo, outra pela margem e a terceira pela recuperação. Ganhar o ponto não conta.</p>
+        <div id="missoesAluno"></div>
+        <button id="licaoSugerida" class="btn primary wide"></button>
+        <h3>Lições concluídas</h3>
+        <p id="licoesAluno"></p>
+        <details id="treinadorAluno">
+          <summary>Painel do treinador</summary>
+          <label class="field"><span>Avaliação e próximos passos</span><textarea id="notaAluno" maxlength="500" rows="3"></textarea></label>
+          <label class="field"><span>Tarefa para esta etapa</span><select id="tarefaAluno"></select></label>
+          <button class="btn" id="guardarAvaliacao">Guardar avaliação e tarefa</button>
+          <span id="estadoAvaliacao" role="status"></span>
+          <div class="acoes-aulas">
+            <button class="btn" id="relatorioAluno">Imprimir relatório</button>
+            <button class="btn" id="certificadoAluno">Imprimir certificado</button>
+            <button class="btn" id="eliminarAluno">Eliminar perfil</button>
+          </div>
+        </details>
+      </div>
+      <div class="acoes-aulas">
+        <button class="btn" id="exportarAlunos">Exportar perfis</button>
+        <button class="btn" id="importarAlunos">Restaurar perfis</button>
+        <input type="file" id="ficheiroAlunos" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <form id="editarClube" hidden>
+      <p class="hint">Personaliza a aplicação e as fichas. A edição para distribuir inclui a identidade e o programa do clube, nunca os perfis, notas, desenhos ou planos locais.</p>
+      <label class="field"><span>Nome do clube</span><input id="nomeClube" maxlength="64"></label>
+      <label class="field"><span>Treinador ou equipa técnica</span><input id="equipaClube" maxlength="80"></label>
+      <label class="field"><span>Mensagem de boas-vindas</span><textarea id="boasVindas" maxlength="220" rows="2"></textarea></label>
+      <label class="field"><span>Nome do programa de treino</span><input id="nomePrograma" maxlength="48"></label>
+      <div class="acoes-aulas">
+        <label class="field"><span>Cor principal</span><input type="color" id="corClube"></label>
+        <label class="field"><span>Cor secundária</span><input type="color" id="corSecundaria"></label>
+      </div>
+      <label class="field"><span>Logótipo (PNG ou JPEG até 2 MB)</span><input id="ficheiroLogo" type="file" accept="image/png,image/jpeg"></label>
+      <div class="acoes-aulas">
+        <img id="previaLogo" alt="" hidden>
+        <button type="button" class="btn" id="removerLogo">Remover logótipo</button>
+      </div>
+      <details>
+        <summary>Lições disponíveis</summary>
+        <div id="programaClube" class="checks"></div>
+      </details>
+      <p class="hint" id="notaGerador">Para gerar uma edição, abre o HTML portátil e configura o clube nesse ficheiro.</p>
+      <p id="estadoClube" role="status"></p>
+      <div class="acoes-aulas">
+        <button class="btn" id="guardarClube">Aplicar</button>
+        <button class="btn primary" id="gerarClube">Gerar edição do clube</button>
+        <button type="button" class="btn" id="reporClube">Repor edição original</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<dialog id="janelaAulas" aria-labelledby="tituloAulas">
+  <div class="modal-header">
+    <h2 id="tituloAulas">Plano de aula</h2>
+    <button id="btnFecharAulas" class="btn">Fechar</button>
+  </div>
+  <div class="conteudo-aulas">
+    <p class="hint">Guarda a posição, a vista, o alvo e os desenhos neste browser. Exporta o plano para o partilhar ou ter uma cópia. Não incluas dados pessoais.</p>
+    <form id="guardarJogada">
+      <label class="field"><span>Nome da jogada</span>
+        <input id="nomeJogada" required maxlength="80" pattern=".*\S.*" autocomplete="off">
+      </label>
+      <label class="field"><span>Objetivo ou instruções</span>
+        <textarea id="notaJogada" rows="2" maxlength="500"></textarea>
+      </label>
+      <button class="btn primary wide">Guardar posição atual</button>
+    </form>
+    <p id="estadoAulas" role="status"></p>
+    <div class="acoes-aulas">
+      <button id="btnExportar" class="btn">Exportar plano</button>
+      <button id="btnImportar" class="btn">Importar plano</button>
+      <input type="file" id="ficheiroAulas" accept=".json,application/json" hidden>
+    </div>
+    <ol id="listaJogadas"></ol>
+  </div>
+</dialog>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -753,7 +993,9 @@ body.modal-open{overflow:hidden}
       <button id="btnDismissModal" class="btn ghost" aria-label="Fechar instruções">Fechar</button>
     </div>
     <div class="modal-content" tabindex="0" role="region" aria-label="Instruções do simulador">
+    <p id="saudacaoClube" hidden></p>
     <ol>
+      <li>Em Academia, cria um perfil ou joga sem registo. Escolhe a cor da bola, treina as três missões e acompanha as estrelas. Em Clube, personaliza as lições e as fichas.</li>
       <li>Usa os botões junto ao campo para recolher ou mostrar cada painel lateral. Na vista aérea 2D, escolhe Vertical ou Horizontal sem alterar a jogada.</li>
       <li><b>Arrasta os jogadores</b> pelo campo. O círculo azul és tu, o vermelho é o adversário.</li>
       <li>O <b>mapa de cores</b> na metade do campo do adversário mostra onde vale a pena bater: verde = boa decisão, vermelho = arriscada.</li>
@@ -766,7 +1008,9 @@ body.modal-open{overflow:hidden}
         mesmo em pausa, sem alterar a jogada. Trocar de perspetiva muda o lado que estás a analisar.</li>
       <li><b>✏️ Desenhar</b> transforma o campo num quadro: caneta, seta, círculo, borracha e cores.
         Os desenhos ficam presos ao campo, mesmo ao mudar de vista, até carregares em Limpar tudo.</li>
-      <li>Carrega em <b>Simular o ponto</b> para ver o ponto a desenrolar-se.</li>
+      <li>Escolhe um alvo e uma pancada. Carrega em Jogar para testar a tua escolha ou limpa o alvo para deixar o simulador decidir.</li>
+      <li>Em Desafio, escolhe onde jogar sem ver as sugestões. Em Apresentar, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.</li>
+      <li>Em Aulas, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.</li>
       <li><b>Modo treinador:</b> durante o ponto podes <b>fazer uma pausa</b>, arrastar a barra de reprodução e andar
         <b>instante a instante</b> (◀ ▶) ou <b>pancada a pancada</b> (⏪ ⏩). Em cada momento a caixa azul
         explica o que está a acontecer: quem bate, quanto tempo falta ao adversário e quantos metros
@@ -802,6 +1046,7 @@ body.modal-open{overflow:hidden}
   </div>
 </dialog>
 
+<script type="application/json" id="configClube">{}</script>
 <script>
 /* Textos de apresentação; as chaves do modelo e as coordenadas não são traduzidas. */
 const TEXTOS_EN = {
@@ -854,7 +1099,7 @@ const TEXTOS_EN = {
   'Resposta provável do adversário': "Opponent's likely reply",
   'Posição de recuperação': 'Recovery position',
   'Padrões de jogo': 'Patterns of play',
-  'Jogadas documentadas no treino moderno: baixo risco, alta percentagem. Escolhe uma e o simulador ensina-a pancada a pancada.': 'Patterns documented in modern coaching: low risk, high percentage. Choose one and learn it shot by shot.',
+  'Cada demonstração segue um guião. Treina uma ideia, não prevê quem ganha o ponto.': 'Each demonstration is scripted. It teaches an idea, not who will win the point.',
   'Padrão': 'Pattern',
   '🎓 Ensinar este padrão': '🎓 Teach this pattern',
   '🎓 Ensinar:': '🎓 Teach:',
@@ -876,7 +1121,7 @@ const TEXTOS_EN = {
   'Atenção: o padrão tem posições iniciais próprias — ao ensinar, os jogadores, o nível e a superfície são recolocados pelo padrão e o': 'Note: each pattern has its own starting positions — teaching it resets the players, level and surface, replacing the',
   'escolhido acima é substituído.': 'selected above.',
   'Simular': 'Simulate',
-  'Joga o ponto a partir desta posição, com as melhores decisões (com um toque de aleatoriedade, como na vida real).': 'Play the point from this position using strong decisions (with some randomness, as in real life).',
+  'Escolhe um alvo para começar com a tua jogada. Sem alvo, o simulador escolhe. A execução pode variar.': 'Choose a target to start with your shot. Without a target, the simulator chooses. Execution can vary.',
   '▶ Simular o ponto': '▶ Play the point',
   'Barra de reprodução do ponto': 'Point timeline',
   'Início do ponto': 'Start of point',
@@ -902,11 +1147,12 @@ const TEXTOS_EN = {
   'zona vantajosa': 'favourable area',
   'zona arriscada': 'risky area',
   'Arrasta os jogadores. Toca na metade do campo do adversário para testar um alvo. Em 3D, arrasta o espaço livre para rodar a vista.': "Drag the players. Tap the opponent's half to test a target. In 3D, drag empty space to rotate the view.",
-  'Melhor jogada agora': 'Best shot now',
-  'Melhor jogada do adversário': "Opponent's best shot",
+  'Sugestão do modelo': 'Model suggestion',
+  'Sugestão para o adversário': 'Suggestion for the opponent',
+  'Estimativas para comparar escolhas, não resultados garantidos.': 'Estimates to compare choices, not guaranteed outcomes.',
   'Alternativas': 'Alternatives',
   'Ângulos disponíveis': 'Available angles',
-  'E depois? A resposta do adversário': "What next? The opponent's reply",
+  'Resposta à sugestão do modelo': 'Reply to the model suggestion',
   'Alvo que escolheste': 'Your chosen target',
   'Clica num ponto da metade do campo do adversário para analisar esse alvo.': "Click a point in the opponent's half to analyse that target.",
   'Como usar o simulador': 'How to use the simulator',
@@ -1068,8 +1314,7 @@ const TEXTOS_EN = {
   'Atenção:': 'Watch out:',
   'esta jogada deixa-te descoberto — tens de correr para a marca branca logo a seguir.': 'this shot leaves you exposed — move to the white marker straight away.',
   'Estás bem colocado: tens muito campo para escolher. Aproveita para abrir o adversário.': 'You are well positioned with plenty of court to aim at. Pull the opponent wide.',
-  'Abertura razoável. O ângulo mais seguro é o cruzado; a linha só se ele estiver claramente do outro lado.': 'A reasonable angle. Cross-court is safest; go down the line only when they are clearly on the other side.',
-  'Pouco ângulo disponível — estás longe ou mal colocado. Joga alto, profundo e ao centro para recuperares posição.': 'Little angle available — you are far back or poorly positioned. Play high, deep and down the middle to recover.',
+  'Compara a diagonal com a linha. Onde tens mais espaço e margem para errar?': 'Compare cross-court with down the line. Where do you have more space and margin for error?',
   'Esta é praticamente uma bola vencedora: prepara-te na mesma, mas o ponto deve acabar aqui.': 'This is almost a winner: stay ready, but the point will probably end here.',
   'Cuidado: depois desta jogada é ele que fica melhor. Procura uma opção mais segura ou mais profunda.': 'Careful: this shot gives them the advantage. Look for a safer or deeper option.',
   'Boa: a resposta dele vai ser fraca. Avança um pouco no campo para atacar a bola seguinte.': 'Good: their reply will be weak. Step into the court to attack the next ball.',
@@ -1153,9 +1398,7 @@ Object.assign(TEXTOS_EN, {
   'Não há voz em português de Portugal neste dispositivo. As legendas continuam a funcionar.': 'There is no European Portuguese voice on this device. The captions still work.',
   'Não há voz em inglês neste dispositivo. As legendas continuam a funcionar.': 'There is no English voice on this device. The captions still work.',
   'PONTO PARA TI!': 'YOUR POINT!', 'PONTO DO ADVERSÁRIO': "OPPONENT'S POINT",
-  'Hoje vamos aprender:': "Today we'll learn:",
-  'Vamos jogar este ponto a partir desta posição. Repara no tempo que cada jogador tem para chegar à bola.':
-    "Let's play this point from this position. Watch how much time each player has to reach the ball.",
+  'Nesta simulação, a bola entrou e não houve resposta.': 'In this simulation, the ball landed in and there was no reply.',
   'Bates tu:': 'You hit:', 'Bate o adversário:': 'The opponent hits:',
   'O adversário tem': 'The opponent has', 's para correr': 's to run',
   'Não chega: faltam-lhe': "They can't reach it: short by", 'Não chegas: faltam-te': "You can't reach it: short by",
@@ -1163,14 +1406,10 @@ Object.assign(TEXTOS_EN, {
   'Mesmo assim, fica sob pressão.': 'Even so, they are under pressure.',
   'Mesmo assim, ficas sob pressão.': 'Even so, you are under pressure.',
   'A bola bateu na rede.': 'The ball hit the net.', 'A bola caiu fora.': 'The ball landed out.',
-  'Era uma pancada arriscada: segundo o modelo, só': 'It was a risky shot: according to the model, only',
-  'destas bolas entram.': 'of these balls land in.',
   'Cuidado com um erro comum:': 'Watch out for a common mistake:',
   'Ponto para ti!': 'Your point!',
   'A tua pancada abriu um espaço que o adversário não conseguiu cobrir.': 'Your shot opened a space the opponent could not cover.',
-  'O adversário arriscou demasiado e falhou.': 'The opponent took too much risk and missed.',
-  'Ele encontrou um espaço que não conseguiste cobrir. Recuperar depressa para o centro ajuda.':
-    'They found a space you could not cover. Recovering quickly to the middle helps.',
+  'Revê a jogada. Onde poderias esperar pela resposta?': 'Watch the play again. Where could you wait for the reply?',
   'Às vezes, uma bola mais segura, com mais margem sobre a rede, é a melhor escolha.':
     'Sometimes a safer ball, with more margin over the net, is the best choice.',
   'Troca longa: ninguém cedeu em 10 pancadas. Boa construção dos dois lados!':
@@ -1209,6 +1448,106 @@ Object.assign(TEXTOS_EN, {
     'Drag on the court to draw. To move players or rotate the view, switch off ✏️ Draw: the drawings stay pinned to the court.',
   'transforma o campo num quadro: caneta, seta, círculo, borracha e cores. Os desenhos ficam presos ao campo, mesmo ao mudar de vista, até carregares em Limpar tudo.':
     'turns the court into a whiteboard: pen, arrow, circle, eraser and colours. The drawings stay pinned to the court, even when you change view, until you press Clear all.'
+});
+
+Object.assign(TEXTOS_EN, {
+  'Desafio': 'Challenge', 'Sair do desafio': 'Exit challenge',
+  'Aulas': 'Lessons', 'Plano de aula': 'Lesson plan', 'Nome da jogada': 'Play name',
+  'Objetivo ou instruções': 'Goal or instructions', 'Guardar posição atual': 'Save current position',
+  'Exportar plano': 'Export plan', 'Importar plano': 'Import plan', 'Abrir': 'Open',
+  '↑ Subir': '↑ Move up', '↓ Descer': '↓ Move down', 'Eliminar': 'Delete',
+  'Eliminar esta jogada?': 'Delete this play?', 'Jogada guardada.': 'Play saved.',
+  'Jogadas acrescentadas:': 'Plays added:',
+  'Guarda a posição, a vista, o alvo e os desenhos neste browser. Exporta o plano para o partilhar ou ter uma cópia. Não incluas dados pessoais.': 'Save the position, view, target and drawings in this browser. Export the plan to share or back it up. Do not include personal information.',
+  'O plano ultrapassa 2 MB. Exporta e reduz a lista antes de continuar.': 'The plan exceeds 2 MB. Export it and shorten the list before continuing.',
+  'Alterações só nesta sessão. Exporta o plano antes de fechar.': 'Changes are only available in this session. Export the plan before closing.',
+  'Não foi possível ler o plano local. Exporta as novas jogadas antes de fechar.': 'Could not read the local plan. Export new plays before closing.',
+  'Não foi possível importar. Escolhe um plano de ténis válido até 2 MB.': 'Import failed. Choose a valid tennis plan up to 2 MB.',
+  'Em Aulas, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.': 'In Lessons, save positions and drawings, order drills and export the plan. Importing appends plays to your list.',
+  'Apresentar': 'Present', 'Sair da apresentação': 'Exit presentation',
+  'Posição atual': 'Current position', '1 · Manter a troca': '1 · Keep rallying',
+  'Posição personalizada': 'Custom position',
+  '2 · Ganhar tempo': '2 · Buy time', '3 · Atacar o espaço': '3 · Attack space',
+  'Limpar alvo': 'Clear target', '▶ Jogar': '▶ Play', '⏪ Anterior': '⏪ Previous', 'Seguinte ⏩': 'Next ⏩',
+  'A tua escolha:': 'Your choice:', 'Ponto a partir da tua escolha': 'Point from your choice',
+  'Toca no campo para escolher um alvo.': 'Tap the court to choose a target.',
+  'Esta pancada não chega ao alvo no modelo. Muda a pancada ou aproxima o alvo.': 'This shot cannot reach that target in the model. Change shots or aim closer.',
+  'Onde jogas para manter a troca cruzada e profunda? Toca no campo.': 'Where would you aim to rally deep cross-court? Tap the court.',
+  'Estás em corrida. Onde jogas para reduzir os ângulos e recuperar?': 'You are on the run. Where can you aim to reduce angles and recover?',
+  'O adversário está afastado. Toca no espaço que podes atacar.': 'Your opponent is out wide. Tap the space you can attack.',
+  'O que farias? Escolhe uma pancada e toca na metade do campo do outro jogador.': 'What would you do? Pick a shot and tap the other player’s half.',
+  'Tenta a diagonal, bem para lá da linha de serviço. Assim tens mais campo.': 'Try the diagonal, well past the service line. You have more court that way.',
+  'Experimenta jogar mais fundo pelo meio. Assim deixas menos ângulos para a resposta.': 'Try going deeper down the middle. It leaves fewer angles for the reply.',
+  'Olha para o lado contrário ao adversário. Consegues fazê-lo correr mais?': 'Look at the side away from your opponent. Can you make them run further?',
+  'Há pouca margem para errar. Afasta o alvo das linhas ou muda de pancada.': 'There is little room for error. Aim further from the lines or change shots.',
+  'Fica espaço aberto do teu lado. Consegues chegar a tempo ao X branco?': 'You leave space open on your side. Can you reach the white X in time?',
+  'Boa diagonal! A bola vai funda. Recupera para o X branco.': 'Good diagonal! That is a deep target. Recover to the white X.',
+  'Boa defesa pelo meio. Aproveita o tempo de voo para recuperar.': 'Good defence down the middle. Recover while the ball is in the air.',
+  'Encontraste o espaço livre! Prepara-te para uma possível resposta.': 'You found the open space! Get ready for a possible reply.',
+  'Esta bola cria pressão. Se voltar, já sabes onde esperar? Procura o X branco.': 'This shot creates pressure. Where will you wait if it comes back? Find the white X.',
+  'Podes construir o ponto. Compara este alvo com outro mais longe de quem defende.': 'You can build the point. Compare this target with one further from the defender.',
+  'Demonstração:': 'Demonstration:', 'No campo': 'On court', 'Imprimir exercício': 'Print drill',
+  'Pancada a pancada': 'Shot by shot',
+  'Segue a tua escolha. A marca cinzenta é o alvo. Onde vai cair a bola?': 'Follow your shot. The grey mark is your target. Where will the ball land?',
+  'Segue a bola. Quanto tempo há para responder?': 'Follow the ball. How much time is there to reply?',
+  'Estimativa de bola dentro para o alvo escolhido:': 'Estimated chance of landing in for this target:',
+  'O adversário falhou desta vez.': 'The opponent missed this time.',
+  'Com pouco ângulo, compara o risco de atacar com uma bola ao meio que te dê tempo para recuperar.': 'With a narrow angle, compare the risk of attacking with playing down the middle to buy recovery time.',
+  'Escolhe um alvo e uma pancada. Carrega em Jogar para testar a tua escolha ou limpa o alvo para deixar o simulador decidir.': 'Choose a target and a shot. Press Play to try your choice or clear the target to let the simulator decide.',
+  'Em Desafio, escolhe onde jogar sem ver as sugestões. Em Apresentar, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.': 'In Challenge, choose where to play without seeing suggestions. In Present, use the whole screen to teach or draw without side panels.'
+});
+
+Object.assign(TEXTOS_EN, {
+  'Campo e bola': 'Court and ball', 'Vermelha': 'Red', 'Laranja': 'Orange', 'Verde': 'Green', 'Amarela': 'Yellow',
+  'Rede ao centro:': 'Centre net height:', 'Velocidade e ressalto estimados.': 'Speed and bounce are estimates.',
+  'Pares sem corredores.': 'Doubles without alleys.', 'Bola:': 'Ball:',
+  'Repara no ressalto mais baixo. Prepara a raquete cedo e ajusta os pés.': 'Watch for the lower bounce. Get your racket ready early and adjust your feet.',
+  'Em Academia, cria um perfil ou joga sem registo. Escolhe a cor da bola, treina as três missões e acompanha as estrelas. Em Clube, personaliza as lições e as fichas.':
+    'In Academy, create a profile or play as a guest. Choose a ball colour, practise the three missions and track your stars. In Club, personalise the lessons and worksheets.',
+  'Academia': 'Academy', 'Alunos': 'Players', 'Clube': 'Club', 'Decisão': 'Decision',
+  'Explorador': 'Explorer', 'Estratega': 'Strategist', 'Mestre da decisão': 'Decision master',
+  'Tenta três estrelas sem deixares o teu campo aberto.': 'Go for three stars without leaving your court open.',
+  'Escolhe uma alcunha, sem dados pessoais. Os perfis ficam neste browser e são visíveis a quem usar o dispositivo. Exporta uma cópia antes de mudares de ficheiro.':
+    'Use a nickname, not personal details. Profiles stay in this browser and anyone using this device can see them. Export a backup before switching files.',
+  'Perfil ativo': 'Active profile', 'Visitante — sem registo': 'Guest — no tracking', 'Alcunha': 'Nickname',
+  'Criar perfil': 'Create profile', 'Escolhe outra alcunha.': 'Choose another nickname.',
+  'Estrelas da etapa': 'Stage stars', 'Próxima missão:': 'Next mission:',
+  'Carrega em Jogar para registar a decisão. Ganha uma estrela pelo objetivo, outra pela margem e a terceira pela recuperação. Ganhar o ponto não conta.':
+    'Press Play to record your decision. Earn one star for the target, another for safety and a third for recovery. Winning the point does not count.',
+  'Ganha duas estrelas em cada missão para receberes a medalha.': 'Earn two stars in each mission to win a medal.',
+  'Medalha de estratégia conquistada! Agora só recebes pistas depois de jogar.': 'Strategy medal earned! Now you only get hints after you play.',
+  'Decide sem pistas. Carrega em Jogar para veres o resultado.': 'Decide without hints. Press Play to see the result.',
+  'Ver lição:': 'Watch lesson:',
+  'Etapa completa! Escolhe com o treinador a próxima cor.': 'Stage complete! Choose the next colour with your coach.',
+  'com 2 ou 3 estrelas': 'with 2 or 3 stars', 'Lições concluídas': 'Completed lessons',
+  'Vê uma demonstração até ao fim para a registar.': 'Watch a demonstration to the end to record it.',
+  'Painel do treinador': 'Coach dashboard', 'Avaliação e próximos passos': 'Assessment and next steps',
+  'Tarefa para esta etapa': 'Homework for this stage', 'Sem tarefa': 'No homework', 'Tarefa:': 'Homework:',
+  'Concluída': 'Completed', 'Consegue pelo menos duas estrelas.': 'Earn at least two stars.',
+  'Guardar avaliação e tarefa': 'Save assessment and homework', 'Avaliação guardada.': 'Assessment saved.',
+  'Imprimir relatório': 'Print report', 'Imprimir certificado': 'Print certificate', 'Eliminar perfil': 'Delete profile',
+  'Exportar perfis': 'Export profiles', 'Restaurar perfis': 'Restore profiles',
+  'Certificado de estratégia': 'Strategy certificate', 'Relatório de progresso': 'Progress report',
+  'Conquistou pelo menos duas estrelas em cada uma das três missões de decisão.': 'Earned at least two stars in each of the three decision missions.',
+  'Assinatura do treinador: ____________________': 'Coach signature: ____________________',
+  'Substituir todos os perfis deste ficheiro pela cópia escolhida?': 'Replace all profiles for this file with the selected backup?',
+  'Não foi possível restaurar os perfis. Verifica a cópia.': 'Could not restore profiles. Check your backup.',
+  'Perfis só nesta sessão. Exporta antes de fechar.': 'Profiles will only last this session. Export before closing.',
+  'Não foi possível ler os perfis. Exporta os novos antes de fechar.': 'Could not read profiles. Export new ones before closing.',
+  'Personaliza a aplicação e as fichas. A edição para distribuir inclui a identidade e o programa do clube, nunca os perfis, notas, desenhos ou planos locais.':
+    'Personalise the app and worksheets. The edition for distribution includes the club branding and curriculum, never local profiles, notes, drawings or plans.',
+  'Nome do clube': 'Club name', 'Treinador ou equipa técnica': 'Coach or coaching team',
+  'Mensagem de boas-vindas': 'Welcome message', 'Nome do programa de treino': 'Training programme name',
+  'Cor principal': 'Primary colour', 'Cor secundária': 'Secondary colour',
+  'Logótipo (PNG ou JPEG até 2 MB)': 'Logo (PNG or JPEG up to 2 MB)', 'Remover logótipo': 'Remove logo',
+  'Lições disponíveis': 'Available lessons', 'Aplicar': 'Apply', 'Gerar edição do clube': 'Generate club edition',
+  'Repor edição original': 'Reset to original edition', 'Edição aplicada.': 'Edition applied.',
+  'Para gerar uma edição, abre o HTML portátil e configura o clube nesse ficheiro.': 'To generate an edition, open the standalone HTML and configure the club in that file.',
+  'Não foi possível ler as preferências do clube. Está ativa a edição original.': 'Could not read club preferences. The original edition is active.',
+  'Preferências do clube apenas nesta sessão.': 'Club preferences will only last this session.',
+  'Escolhe uma imagem PNG ou JPEG válida até 2 MB.': 'Choose a valid PNG or JPEG up to 2 MB.',
+  'Escolhe pelo menos uma lição e verifica o logótipo.': 'Select at least one lesson and check your logo.',
+  'A posição foi aberta, mas o padrão não faz parte do programa deste clube.': 'The position was opened, but the pattern is not in this club’s programme.'
 });
 
 let idioma = 'pt-PT';
@@ -1272,7 +1611,7 @@ function traduzirInterface() {
    O adversário joga na metade y > 0.
    ========================================================================= */
 
-const COURT = {
+const CAMPO_NORMAL = {
   halfLength: 11.885,   // fundo do court a partir da rede
   halfSingles: 4.115,   // meia-largura singulares
   halfDoubles: 5.485,   // meia-largura pares
@@ -1280,8 +1619,35 @@ const COURT = {
   netCenter: 0.914,     // altura da rede ao centro
   netPost: 1.07,        // altura junto aos postes
   postSingles: 5.029,
-  postDoubles: 6.399
+  postDoubles: 6.399,
+  raio: 0.034, velocidade: 1, ressalto: 1, corrida: 1, cor: '#d8f03c', label: 'Amarela'
 };
+
+// Medidas de treino dentro dos intervalos Tennis10s. Nos campos pequenos
+// joga-se também a pares sem corredores. Os fatores de jogo são estimativas.
+const FORMATOS = {
+  vermelha: {
+    label: 'Vermelha', halfLength: 6, halfSingles: 3, halfDoubles: 3, serviceLine: 3.2,
+    netCenter: 0.8, netPost: 0.84, postSingles: 3.5, postDoubles: 3.5,
+    raio: 0.038, velocidade: 0.69, ressalto: 0.70, corrida: 0.76, cor: '#ff4848'
+  },
+  laranja: {
+    label: 'Laranja', halfLength: 9, halfSingles: 3.25, halfDoubles: 3.25, serviceLine: 4.9,
+    netCenter: 0.8, netPost: 0.91, postSingles: 4, postDoubles: 4,
+    raio: 0.034, velocidade: 0.86, ressalto: 0.82, corrida: 0.9, cor: '#ff932e'
+  },
+  verde: { ...CAMPO_NORMAL, label: 'Verde', velocidade: 0.96, ressalto: 0.91, cor: '#63df59' },
+  amarela: CAMPO_NORMAL
+};
+let COURT = CAMPO_NORMAL;
+
+function escalaFundo() { return COURT.halfLength / CAMPO_NORMAL.halfLength; }
+function escalaLateral(pares) {
+  return halfWidth(pares) / (pares ? CAMPO_NORMAL.halfDoubles : CAMPO_NORMAL.halfSingles);
+}
+function noCampo(p, pares) {
+  return { x: p.x * escalaLateral(pares), y: p.y * escalaFundo() };
+}
 
 function halfWidth(doubles) { return doubles ? COURT.halfDoubles : COURT.halfSingles; }
 function postX(doubles) { return doubles ? COURT.postDoubles : COURT.postSingles; }
@@ -1570,7 +1936,7 @@ function evaluateShot(ctx, to, type, vFrac) {
   if (tNet <= 0 || tNet >= dT) return null;
   const xNet = from.x + dir.x * tNet;
   if (Math.abs(xNet) > postX(ctx.doubles)) return null;
-  const hNet = netHeightAt(xNet, ctx.doubles) + 0.034; // + raio da bola
+  const hNet = netHeightAt(xNet, ctx.doubles) + COURT.raio;
 
   // ---- limites de profundidade ao longo do raio ------------------------
   const dMax = rayExit(from, dir, W, ctx.defSign);
@@ -1628,13 +1994,13 @@ function evaluateShot(ctx, to, type, vFrac) {
 
   // ---- tempo disponível para o adversário -------------------------------
   const tFlight = dT * Math.sqrt(1 + uT * uT) / v;
-  const vAfter = Math.max(3.5, v * 0.62 * shot.keep * surf.keep);
+  const vAfter = Math.max(3.5, v * 0.62 * shot.keep * surf.keep * COURT.ressalto);
   // Depois do ressalto a bola continua a andar. O defensor não tem de ir ao
   // sítio onde ela cai: espera-a mais à frente, no ponto do percurso que lhe
   // fica mais perto. Por isso uma bola curta de ataque não é uma pancada vencedora só por
   // cair perto da rede — é a amortie (travel curto) que mata.
   const exitT = rayExit(to, dir, W, ctx.defSign);
-  const travelMax = Math.max(0.15, Math.min(shot.ahead * 3.5, exitT > 0 ? exitT + 1.2 : shot.ahead));
+  const travelMax = Math.max(0.15, Math.min(shot.ahead * 3.5 * COURT.ressalto, exitT > 0 ? exitT + 1.2 : shot.ahead));
   const travelMin = Math.min(0.3, travelMax);
 
   // ---- cobertura do(s) defensor(es) -------------------------------------
@@ -1659,8 +2025,8 @@ function evaluateShot(ctx, to, type, vFrac) {
   // dificuldade extra mesmo quando chegam à bola
   let extra = 0;
   const depthFromBaseline = COURT.halfLength - Math.abs(to.y);
-  if (depthFromBaseline < 1.8) extra += 0.20;                       // bola muito profunda
-  if (shot.key === 'lift') extra += 0.10 * surf.bounce * shot.bounce * 0.6; // ressalto alto
+  if (depthFromBaseline < 1.8 * escalaFundo()) extra += 0.20;       // bola muito profunda
+  if (shot.key === 'lift') extra += 0.10 * surf.bounce * shot.bounce * COURT.ressalto * 0.6;
   if (shot.key === 'corte') extra += 0.10 * surf.sliceBonus;         // bola baixa
   if (shot.key === 'amortie') extra += 0.16 * surf.dropBonus;
   if (best.goingBack) extra += 0.18;
@@ -1678,7 +2044,7 @@ function evaluateShot(ctx, to, type, vFrac) {
   const openAngle = Math.acos(clamp(uL.x * uR.x + uL.y * uR.y, -1, 1)); // leque de resposta
 
   const attackerClose = Math.abs(inter.y) < COURT.serviceLine;
-  const recDepth = heroSign * (COURT.halfLength - (attackerClose ? 0.7 : 1.5));
+  const recDepth = heroSign * (COURT.halfLength - (attackerClose ? 0.7 : 1.5) * escalaFundo());
   let recovery;
   if (Math.abs(bis.y) < 1e-4) {
     recovery = { x: 0, y: recDepth };
@@ -1703,7 +2069,7 @@ function evaluateShot(ctx, to, type, vFrac) {
     score: clamp(5 + 4.6 * ev, 0, 10),
     tAvail, tFlight, inter, recovery, deficit: best.deficit,
     defNeed: best.need, defReach: best.R,
-    netClearance: ballHeightAt(h0, uT, v, g, tNet) - (hNet - 0.034),
+    netClearance: ballHeightAt(h0, uT, v, g, tNet) - (hNet - COURT.raio),
     windowDeg: (Math.atan(hi) - Math.atan(lo)) * 180 / Math.PI,
     latDeg: (aR - aL) * 180 / Math.PI,
     dT, openAngle
@@ -1726,15 +2092,15 @@ function resolveShotFlight(ctx, shot, u, lateralAngle) {
   if (netDistance > 0 && netDistance < distance) {
     const netX = from.x + dir.x * netDistance;
     if (Math.abs(netX) <= postX(ctx.doubles) &&
-        ballHeightAt(shot.h0, u, shot.v, shot.g, netDistance) <= netHeightAt(netX, ctx.doubles) + 0.034) {
+        ballHeightAt(shot.h0, u, shot.v, shot.g, netDistance) <= netHeightAt(netX, ctx.doubles) + COURT.raio) {
       outcome = 'net';
       distance = netDistance;
     }
   }
   const to = { x: from.x + dir.x * distance, y: from.y + dir.y * distance };
   if (outcome !== 'net' && Math.sign(to.y) === ctx.defSign &&
-      Math.abs(to.x) <= halfWidth(ctx.doubles) + 0.034 &&
-      Math.abs(to.y) <= COURT.halfLength + 0.034) outcome = 'in';
+      Math.abs(to.x) <= halfWidth(ctx.doubles) + COURT.raio &&
+      Math.abs(to.y) <= COURT.halfLength + COURT.raio) outcome = 'in';
   const tFlight = distance * Math.sqrt(1 + u * u) / shot.v;
   return Object.assign({}, shot, {
     to, uT: u, tFlight, outcome,
@@ -1765,8 +2131,8 @@ function bestForTarget(ctx, to, types) {
   let best = null;
   for (const t of (types || SHOT_KEYS)) {
     const a = Math.abs(to.y);
-    if (t === 'amortie' && a > COURT.serviceLine + 1.6) continue;
-    if (t === 'balao' && a < 4.5) continue;
+    if (t === 'amortie' && a > COURT.serviceLine + 1.6 * escalaFundo()) continue;
+    if (t === 'balao' && a < 4.5 * escalaFundo()) continue;
     for (const vf of V_FRACS) {
       const r = evaluateShot(ctx, to, t, vf);
       if (r && (!best || r.ev > best.ev)) best = r;
@@ -1903,10 +2269,10 @@ function lateralLabel(ctx, to) {
 
 function depthLabel(to) {
   const a = Math.abs(to.y);
-  if (a > 9.6) return 'muito profundo';
-  if (a > 7.6) return 'profundo';
+  if (a > 9.6 * escalaFundo()) return 'muito profundo';
+  if (a > 7.6 * escalaFundo()) return 'profundo';
   if (a > COURT.serviceLine) return 'a meio campo';
-  if (a > 3.2) return 'curto';
+  if (a > 3.2 * escalaFundo()) return 'curto';
   return 'junto à rede';
 }
 
@@ -1949,7 +2315,10 @@ function strokeSideOf(px, facing, hand, forced) {
    ========================================================================= */
 
 function buildContext(st, who) {
-  const lvl = LEVELS[st.level];
+  const base = LEVELS[st.level];
+  const lvl = COURT === CAMPO_NORMAL ? base : {
+    ...base, speed: base.speed * COURT.velocidade, run: base.run * COURT.corrida
+  };
   const heroSign = -1, oppSign = +1;
   const isHero = who === 'hero';
 
@@ -2069,41 +2438,43 @@ const PATTERNS = [
   /* ----------------------------- FUNDAMENTOS ----------------------------- */
   {
     key: 'cruzado-base',
+    exercicio: 'A pares, marca uma zona na diagonal entre a linha de serviço e a de fundo. Contem quantas das próximas 10 bolas ressaltam nessa zona. Troquem de diagonal.',
     label: 'O cruzado por defeito',
     grupo: 'Fundamentos',
     nivel: 'infantil',
     superficie: 'dura',
     pares: false,
-    porque: 'A rede é 11 cm mais baixa ao centro (0,914 m contra 1,07 m nos postes) e a diagonal do campo é cerca de 1,4 m mais comprida do que a linha. Bater cruzado dá mais altura de passagem e mais campo — é a bola mais segura do ténis, e por isso é a bola por defeito.',
+    porque: 'A rede é mais baixa ao centro do que nos postes. A diagonal dá-te mais campo. Experimenta passar pelo meio da rede e apontar para lá da linha de serviço.',
     erros: [
       'Mudar de direção sem motivo: a bola pela linha tem menos margem e deixa-te o campo aberto.',
-      'Cruzar curto. O cruzado só é seguro se for profundo.'
+      'Deixar uma bola curta e fácil quando querias manter o adversário no fundo.'
     ],
     fonte: 'Princípio de base ITF/PTR; confirmado pelas estatísticas de direção de bola de Craig O\'Shannessy.',
     setup: {
-      hero: { x: -2.6, y: -11.9 }, opp: { x: 2.6, y: 11.9 },
+      hero: { x: 1.3, y: -11.9 }, opp: { x: -1.3, y: 11.9 },
       heroPartner: { x: 2.4, y: -5.0 }, oppPartner: { x: -2.4, y: 5.0 },
       balance: 'equilibrado'
     },
     sequencia: [
-      { who: 'hero', type: 'lift', to: { x: 2.6, y: 5.6 }, vFrac: 1.0,
-        ensino: 'Cruzado. Repara na altura a que passas a rede: tens mais margem aqui do que em qualquer outra direção.' },
-      { who: 'opp', type: 'lift', to: { x: -2.6, y: -5.6 }, vFrac: 1.0,
-        ensino: 'O adversário devolve também cruzado — pela mesma razão. É assim que começam quase todas as trocas.' },
-      { who: 'hero', type: 'lift', to: { x: 2.8, y: 5.8 }, vFrac: 1.0,
+      { who: 'hero', type: 'lift', lado: 'direita', to: { x: -1.3, y: 7.8 }, vFrac: 1.0,
+        ensino: 'Cruzado. Vês onde a bola passa a rede? É perto do centro, onde a rede é mais baixa.' },
+      { who: 'opp', type: 'lift', to: { x: 1.3, y: -7.8 }, vFrac: 1.0,
+        ensino: 'O adversário também joga cruzado. Repara onde a bola ressalta.' },
+      { who: 'hero', type: 'lift', to: { x: -1.3, y: 7.8 }, vFrac: 1.0,
         ensino: 'Insiste. Não mudes de direção enquanto não tiveres uma bola melhor. Paciência é um padrão de jogo.' }
     ],
-    desfecho: { texto: 'Não aconteceu nada de espetacular — e é mesmo esse o objetivo. Trocas cruzadas = risco quase zero, à espera do erro dele ou de uma bola curta.', ganha: null }
+    desfecho: { texto: 'Conseguiste manter a troca. Espera por uma bola mais curta antes de atacar.', ganha: null }
   },
 
   {
     key: 'tres-cruzados',
+    exercicio: 'Joguem cruzado. Em cada troca, um jogador varia a profundidade. O outro diz «agora» e muda pela linha só quando pode avançar em equilíbrio. Troquem ao fim de 5 trocas.',
     label: 'Três cruzados antes da linha',
     grupo: 'Fundamentos',
     nivel: 'juvenil',
     superficie: 'dura',
     pares: false,
-    porque: 'Mudar a direção da bola é a decisão mais arriscada do ténis: a bola viaja menos campo, passa a rede mais alta e tu ficas com o campo aberto. A regra prática é cruzar pelo menos três vezes e só mudar para a linha quando a bola dele vier curta ou quando ele estiver fora de posição.',
+    porque: 'Nesta troca há três bolas cruzadas. Não precisas de as contar no jogo: procura uma bola curta e ganha equilíbrio antes de mudar de direção.',
     erros: [
       'Mudar para a linha a partir de trás da linha de fundo.',
       'Mudar de direção numa bola baixa ou em corrida.'
@@ -2121,45 +2492,47 @@ const PATTERNS = [
         ensino: 'Cruzado nº 2 dele. Nenhum dos dois arrisca — está certo.' },
       { who: 'hero', type: 'lift', to: { x: 3.3, y: 9.8 }, vFrac: 1.0,
         ensino: 'Cruzado nº 3. Continua a empurrá-lo para trás e espera pelo erro de profundidade.' },
-      { who: 'opp', type: 'lift', to: { x: -2.6, y: -6.8 }, vFrac: 0.90,
+      { who: 'opp', type: 'lift', to: { x: -2.6, y: -5.9 }, vFrac: 0.90,
         ensino: 'AQUI. A bola dele caiu curta, dentro da tua linha de serviço. É este o sinal — não é um palpite, é um sinal de ataque.' },
       { who: 'hero', type: 'plana', to: { x: -3.6, y: 9.6 }, vFrac: 0.90,
         ensino: 'Só agora mudas pela linha, e com os pés dentro do campo. O adversário está do lado errado.' }
     ],
-    desfecho: { texto: 'A mudança de direção só é barata quando a bola é curta e tu estás equilibrada. Três cruzados pacientes compraram esta bola.', ganha: true }
+    desfecho: { texto: 'Foi a bola curta que te deu tempo para mudar de direção em equilíbrio, não a contagem dos cruzados.', ganha: true }
   },
 
   {
     key: 'altura-profundidade',
+    exercicio: 'Joga 5 bolas com lift e depois outras 5 com mais altura sobre a rede. Mantém o ritmo. Em que série acertaste mais vezes para lá da linha de serviço?',
     label: 'Altura é profundidade',
     grupo: 'Fundamentos',
     nivel: 'infantil',
     superficie: 'dura',
     pares: false,
-    porque: 'Os jogadores novos tentam ser profundos batendo mais forte e rasante — e a bola bate na rede. A forma segura de ser profundo é passar alto sobre a rede com lift: a bola cai dentro na mesma, salta mais alto e empurra o adversário para trás da linha de fundo.',
+    porque: 'Queres jogar mais fundo? Em vez de bater só com mais força, experimenta passar mais alto sobre a rede com lift.',
     erros: [
       'Querer profundidade com bolas planas e rasantes: o erro de rede aparece logo.',
       'Bater forte e curto — é o pior dos dois mundos.'
     ],
     fonte: 'Princípio ITF de "margem sobre a rede"; base do ténis moderno de lift.',
     setup: {
-      hero: { x: -1.0, y: -11.9 }, opp: { x: 0.8, y: 11.9 },
+      hero: { x: 1.3, y: -11.9 }, opp: { x: -1.3, y: 11.9 },
       heroPartner: { x: 2.4, y: -5.0 }, oppPartner: { x: -2.4, y: 5.0 },
       balance: 'equilibrado'
     },
     sequencia: [
-      { who: 'hero', type: 'lift', to: { x: 1.8, y: 5.6 }, vFrac: 1.0,
-        ensino: 'Lift com bastante altura sobre a rede e o alvo bem fundo: olha para a percentagem de bola dentro.' },
-      { who: 'opp', type: 'lift', to: { x: -2.0, y: -4.4 }, vFrac: 0.90,
-        ensino: 'Uma bola alta e profunda empurra-o para trás. A resposta dele sai curta — ganhaste terreno sem arriscar nada.' },
-      { who: 'hero', type: 'lift', to: { x: 2.2, y: 5.8 }, vFrac: 1.0,
-        ensino: 'E agora és tu a ter a bola curta para atacar. Foi a altura que criou isto.' }
+      { who: 'hero', type: 'lift', lado: 'direita', to: { x: -1.3, y: 8.5 }, vFrac: 1.0,
+        ensino: 'Segue o arco da bola com lift. Onde vai ressaltar em relação à linha de serviço?' },
+      { who: 'opp', type: 'lift', to: { x: 1.3, y: -5.3 }, vFrac: 1.0,
+        ensino: 'O adversário bate perto da linha de fundo. Desta vez, a resposta dele fica curta.' },
+      { who: 'hero', type: 'lift', to: { x: -1.3, y: 8.5 }, vFrac: 1.0,
+        ensino: 'Agora podes avançar. Joga de novo para lá da linha de serviço.' }
     ],
     desfecho: { texto: 'Altura sobre a rede não é jogar "mole" — é a forma mais barata de ser profundo.', ganha: null }
   },
 
   {
     key: 'recuperar-bissetriz',
+    exercicio: 'Um jogador alterna bolas pela linha e cruzadas, sem avisar. Depois de bater, recupera para o meio das duas direções. Em 6 tentativas, quantas vezes estavas em equilíbrio quando ele bateu?',
     label: 'Recuperar na bissetriz (não ao centro)',
     grupo: 'Fundamentos',
     nivel: 'juvenil',
@@ -2167,7 +2540,7 @@ const PATTERNS = [
     pares: false,
     porque: 'Depois de bateres, não voltas ao meio do campo: voltas ao meio dos ÂNGULOS que deixaste ao adversário. Se o puxaste para fora do campo, esse ponto fica do lado para onde bateste. É a posição que torna as duas respostas dele igualmente difíceis.',
     erros: [
-      'Voltar sempre à marca do centro: numa bola muito angulada ficas a dois metros do sítio certo.',
+      'Voltar à marca do centro sem olhar de onde o adversário vai bater.',
       'Admirar a própria bola em vez de recuperar enquanto ela ainda está no ar.'
     ],
     fonte: 'Conceito de "bisector of the angle" do treino de posicionamento (ITF/PTR).',
@@ -2180,7 +2553,7 @@ const PATTERNS = [
       { who: 'hero', type: 'lift', to: { x: 3.9, y: 7.4 }, vFrac: 0.90,
         ensino: 'Ângulo aberto. Repara no X branco: NÃO está no meio do campo — está deslocado para o lado para onde bateste.' },
       { who: 'opp', type: 'lift', to: { x: -3.6, y: -8.4 }, vFrac: 0.90,
-        ensino: 'A resposta mais longa dele vem para o lado contrário. Se tivesses ficado no X, chegavas; se tivesses ido para o meio, não.' }
+        ensino: 'Aqui a resposta vem cruzada. O X ajuda-te a cobrir duas direções, não só esta. E se ele jogasse pela linha?' }
     ],
     desfecho: { texto: 'Quanto mais ângulo dás, mais a tua posição de recuperação se afasta do centro. O X branco mostra-te sempre onde é.', ganha: null }
   },
@@ -2188,12 +2561,13 @@ const PATTERNS = [
   /* ------------------------------- ATAQUE -------------------------------- */
   {
     key: 'abrir-fechar',
+    exercicio: 'Marca duas zonas em lados opostos. Joga a primeira bola em ângulo e a seguinte para o espaço livre. Conta quantas vezes acertas nas duas zonas em 5 sequências.',
     label: 'Abrir com ângulo, fechar pela linha (1-2)',
     grupo: 'Ataque',
     nivel: 'clube',
     superficie: 'dura',
     pares: false,
-    porque: 'Padrão de duas pancadas: a primeira não procura o ponto, procura TIRAR o adversário do campo com um ângulo curto cruzado. A segunda vai ao espaço que ele teve de deixar. É o "1-2 punch" — duas bolas de risco moderado valem mais do que uma de risco alto.',
+    porque: 'Primeiro, cria um ângulo para levar o adversário para fora do campo. Depois, procura o espaço livre. Quanto mais perto da linha apontares, menor é a margem.',
     erros: [
       'Tentar a pancada vencedora logo na primeira bola.',
       'Abrir o ângulo e depois voltar a bater para o mesmo lado, deixando-o recuperar.'
@@ -2206,17 +2580,18 @@ const PATTERNS = [
     },
     sequencia: [
       { who: 'hero', type: 'lift', to: { x: 3.9, y: 6.9 }, vFrac: 0.80,
-        ensino: 'Pancada 1: ângulo curto cruzado. Não é para ganhar o ponto — é para o arrastar para fora do campo.' },
+        ensino: 'Pancada 1: procura um ângulo aberto. O objetivo é afastar o adversário do centro.' },
       { who: 'opp', type: 'lift', to: { x: -2.0, y: -9.0 }, vFrac: 0.85,
-        ensino: 'Ele chega, mas responde de fora do campo e sem equilíbrio. Vê o espaço que ficou atrás dele.' },
+        ensino: 'Ele responde perto da linha lateral. Vê o espaço que ficou do outro lado.' },
       { who: 'hero', type: 'plana', to: { x: -3.8, y: 9.0 }, vFrac: 0.80,
         ensino: 'Pancada 2: fecha pela linha, para o lado que ele abandonou. Agora sim, procuras o ponto.' }
     ],
-    desfecho: { texto: 'Duas bolas com 70 % de margem cada valem mais do que uma com 35 %. É assim que se ganham pontos sem arriscar.', ganha: true }
+    desfecho: { texto: 'Abriste espaço. Consegues aproveitá-lo sem apontar tão perto da linha?', ganha: true }
   },
 
   {
     key: 'inside-out',
+    exercicio: 'O treinador envia 6 bolas ao canto da esquerda. Se tiveres tempo, contorna a bola e joga de direita. Alterna a diagonal e a linha. Conseguiste recuperar antes da bola seguinte?',
     label: 'Direita invertida (inside-out)',
     grupo: 'Ataque',
     nivel: 'clube',
@@ -2227,7 +2602,7 @@ const PATTERNS = [
       'Contornar a bola sem tempo: ficas com metade do campo aberto e sem equilíbrio.',
       'Contornar e bater mole: se vais abrir o campo, a bola tem de magoar.'
     ],
-    fonte: 'Padrão nº 1 de ataque no ténis profissional (análise de direção de bola, Brain Game/ITF).',
+    fonte: 'Direções de ataque no ténis profissional (Brain Game/ITF).',
     setup: {
       hero: { x: -2.4, y: -12.2 }, opp: { x: 2.2, y: 12.0 },
       heroPartner: { x: 2.4, y: -5.0 }, oppPartner: { x: -2.4, y: 5.0 },
@@ -2237,23 +2612,24 @@ const PATTERNS = [
       { who: 'hero', type: 'lift', to: { x: 3.6, y: 9.6 }, vFrac: 0.90, lado: 'direita',
         ensino: 'Estás no canto da esquerda mas bates de DIREITA (inside-out). A diagonal é longa: dá-te margem mesmo a bater forte.' },
       { who: 'opp', type: 'corte', to: { x: -1.0, y: -9.0 }, vFrac: 0.85,
-        ensino: 'A melhor resposta dele é cortar ao meio para ganhar tempo. Repara que a bola vem curta e sem velocidade.' },
+        ensino: 'Ele joga um corte profundo pelo meio para ganhar tempo. Onde ficou o espaço livre?' },
       { who: 'hero', type: 'lift', to: { x: -3.6, y: 9.2 }, vFrac: 0.90, lado: 'direita',
         ensino: 'Mesma direita, agora inside-in: pela linha, para o campo que ele deixou aberto.' }
     ],
-    desfecho: { texto: 'Inside-out para abrir, inside-in para fechar. A mesma pancada, duas direções — é o padrão de ataque mais usado no ténis profissional.', ganha: true }
+    desfecho: { texto: 'Inside-out para abrir, inside-in para fechar. A mesma pancada, duas direções.', ganha: true }
   },
 
   {
     key: 'aproximacao-linha',
+    exercicio: 'Começa com uma bola curta. Sobe pela linha e prepara o voleio enquanto o colega escolhe o passe. Em 5 subidas, quantos voleios foram para o espaço livre?',
     label: 'Aproximação pela linha + voleio cruzado',
     grupo: 'Ataque',
     nivel: 'clube',
     superficie: 'dura',
     pares: false,
-    porque: 'Numa bola curta, aproxima-te SEMPRE pela linha: assim só tens de cobrir metade do campo na rede, porque o passe cruzado dele tem de passar a parte mais alta da rede. Depois o primeiro voleio vai para o lado aberto.',
+    porque: 'Nesta bola curta, subir pela linha ajuda-te a proteger o passe mais direto. Observa a resposta antes de escolher a direção do voleio.',
     erros: [
-      'Aproximar-se pelo meio ou cruzado: ficas a cobrir o campo todo.',
+      'Subir sem ajustar a posição à direção da tua pancada.',
       'Aproximar-se e parar a meio do campo, no "land of no return". Ou sobes mesmo, ou não sobes.'
     ],
     fonte: 'Regra clássica de aproximação (ITF/PTR): "approach down the line, volley cross-court".',
@@ -2268,21 +2644,22 @@ const PATTERNS = [
       { who: 'opp', type: 'lift', to: { x: -3.6, y: -5.8 }, vFrac: 0.85,
         ensino: 'Ele tenta o passe pela linha, que é o passe mais curto. Como subiste pela linha, estás lá.' },
       { who: 'hero', type: 'plana', to: { x: 3.4, y: 7.2 }, vFrac: 0.85,
-        ensino: 'Voleio para o lado contrário, em diagonal e com ângulo. Nunca voleies de volta para onde ele está.' }
+        ensino: 'Neste exemplo há espaço no lado contrário. Procura a diagonal.' }
     ],
-    desfecho: { texto: 'Linha a subir, cruzado a voleiar. Esta é a regra que resolve 90 % das subidas à rede.', ganha: true }
+    desfecho: { texto: 'Subiste pela linha e procuraste o espaço livre. Se o adversário mudar de posição, adapta a tua escolha.', ganha: true }
   },
 
   {
     key: 'amortie-dentro',
-    label: 'Amortie — só de dentro da linha de fundo',
+    exercicio: 'O treinador envia 6 bolas curtas e varia a sua posição. Se ficar no fundo, experimenta a amortie. Se avançar, joga fundo. Explica a tua escolha depois de cada bola.',
+    label: 'Amortie de dentro do campo',
     grupo: 'Ataque',
     nivel: 'avancado',
     superficie: 'terra',
     pares: false,
     porque: 'A amortie é uma pancada de posição, não de inspiração. De dentro do campo tens pouca distância a cobrir e o adversário tem muita — a conta dá a teu favor. De trás da linha de fundo dá-lhe tempo para chegar e para te passar.',
     erros: [
-      'Amortie de trás da linha de fundo (o erro mais comum, e quase sempre perde o ponto).',
+      'Tentar a amortie de muito longe e dar ao adversário tempo para chegar.',
       'Fazer amortie e ficar parado: tens de subir atrás dela.',
       'Amortie com o adversário já perto da rede.'
     ],
@@ -2294,9 +2671,9 @@ const PATTERNS = [
     },
     sequencia: [
       { who: 'hero', type: 'amortie', to: { x: -2.6, y: 1.6 }, vFrac: 0.70, recuperaEm: { x: -1.4, y: -2.8 },
-        ensino: 'Estás DENTRO da linha de fundo e ele está dois metros atrás da dele. Repara na distância que cada um tem de percorrer.' },
+        ensino: 'Estás dentro do campo e ele está atrás da linha de fundo. Quem está mais perto da rede?' },
       { who: 'opp', type: 'corte', to: { x: 1.0, y: -5.0 }, vFrac: 0.58,
-        ensino: 'Se ele chegar, só consegue devolver outra bola curta — e tu já estás na rede.' },
+        ensino: 'Neste exemplo, ele devolve curto. Avança e prepara-te para a bola seguinte.' },
       { who: 'hero', type: 'plana', to: { x: 3.4, y: 7.8 }, vFrac: 0.72,
         ensino: 'Finaliza para o lado contrário. A amortie não era o ponto: era a pancada que criou o ponto.' }
     ],
@@ -2306,6 +2683,7 @@ const PATTERNS = [
   /* ------------------------------- DEFESA -------------------------------- */
   {
     key: 'profunda-centro',
+    exercicio: 'Marca uma faixa central para lá da linha de serviço. O treinador envia 6 bolas abertas. Devolve para a faixa e recupera. Conta os acertos em que ficaste em equilíbrio.',
     label: 'Bola profunda ao centro (neutralizar)',
     grupo: 'Defesa',
     nivel: 'juvenil',
@@ -2318,15 +2696,15 @@ const PATTERNS = [
     ],
     fonte: 'Princípio defensivo clássico: "quando em dificuldade, joga ao centro e alto".',
     setup: {
-      hero: { x: -4.0, y: -12.0 }, opp: { x: 2.0, y: 11.2 },
+      hero: { x: -4.0, y: -12.0 }, opp: { x: 2.0, y: 11.9 },
       heroPartner: { x: 2.4, y: -5.0 }, oppPartner: { x: -2.4, y: 5.0 },
       balance: 'movimento'
     },
     sequencia: [
       { who: 'hero', type: 'lift', to: { x: 0.2, y: 8.4 }, vFrac: 1.0,
-        ensino: 'Estás fora do campo e em corrida. Alta, profunda e AO MEIO: vê como o leque de ângulos dele encolhe.' },
-      { who: 'opp', type: 'lift', to: { x: -2.0, y: -8.8 }, vFrac: 0.90,
-        ensino: 'Do meio do campo, o melhor que ele consegue já não te magoa — e tu tiveste tempo para voltar.' },
+        ensino: 'Estás em corrida junto à linha lateral. Experimenta jogar alto, profundo e ao meio para ganhar tempo.' },
+      { who: 'opp', type: 'lift', to: { x: -2.0, y: -8.8 }, vFrac: 0.92,
+        ensino: 'Ele responde do meio. Repara na distância que já recuperaste.' },
       { who: 'hero', type: 'lift', to: { x: 3.0, y: 9.8 }, vFrac: 1.0,
         ensino: 'Neutralizado. Voltas ao cruzado e o ponto recomeça do zero.' }
     ],
@@ -2335,12 +2713,13 @@ const PATTERNS = [
 
   {
     key: 'balao-cruzado',
+    exercicio: 'Um jogador começa junto à rede e o outro no fundo. Joga 5 balões cruzados. Conta os que passam o colega e caem dentro. Troquem de posição.',
     label: 'Balão cruzado defensivo',
     grupo: 'Defesa',
     nivel: 'juvenil',
     superficie: 'dura',
     pares: false,
-    porque: 'Com o adversário na rede e tu esticada, o balão é a melhor opção — e tem de ser CRUZADO: a diagonal é mais comprida, por isso tens mais campo para a bola cair, e ele tem de recuar em diagonal, que é o movimento mais lento que existe.',
+    porque: 'Com o adversário na rede, um balão cruzado dá-te mais campo na diagonal. Se passar por cima dele, ganhas tempo para recuperar.',
     erros: [
       'Balão pela linha: é a diagonal mais curta e ele faz o smash.',
       'Balão baixo demais. Se não passa bem por cima dele, é ponto para ele.'
@@ -2363,12 +2742,13 @@ const PATTERNS = [
   /* ----------------------------- SERVIÇO +1 ------------------------------ */
   {
     key: 'servico-mais-um',
+    exercicio: 'Faz 6 serviços abertos. Após cada resposta, procura o espaço livre. Conta quantas vezes ligaste um serviço válido a uma primeira pancada nesse espaço.',
     label: 'Serviço aberto + 1 para o campo aberto',
     grupo: 'Serviço +1',
     nivel: 'juvenil',
     superficie: 'dura',
     pares: false,
-    porque: 'O padrão mais rentável do ténis: serviço aberto para arrastar o adversário para fora do campo e a pancada seguinte (o "+1") para o espaço que ele deixou. A maior parte dos pontos decide-se nas quatro primeiras pancadas — é aqui que se treina.',
+    porque: 'Serve aberto para afastar o adversário. Prepara a pancada seguinte (o «+1») para o espaço que ele deixou.',
     erros: [
       'Servir aberto e depois bater para cima dele, desperdiçando o campo aberto.',
       'Servir aberto e ficar parado atrás da linha, sem antecipar o +1.'
@@ -2384,28 +2764,29 @@ const PATTERNS = [
       { who: 'hero', type: 'plana', to: { x: -3.5, y: 5.2 }, vFrac: 0.80,
         ensino: 'Serviço aberto: o objetivo não é o ás, é tirá-lo do campo. Vê para onde ele tem de ir buscar a bola.' },
       { who: 'opp', type: 'corte', to: { x: -1.6, y: -7.4 }, vFrac: 0.90,
-        ensino: 'Resposta defensiva e curta. A partir daqui, metade do campo está vazia.' },
+        ensino: 'A resposta cai a meio campo. Onde está o espaço livre?' },
       { who: 'hero', type: 'lift', to: { x: 3.6, y: 9.2 }, vFrac: 1.0,
         ensino: 'O "+1": primeira bola depois do serviço, para o campo aberto. Não precisa de ser uma pancada vencedora perfeita — basta ser profunda e para o lado certo.' }
     ],
-    desfecho: { texto: 'Serviço + 1 pancada. Dois terços dos pontos acabam em quatro pancadas ou menos: é este padrão que decide jogos.', ganha: true }
+    desfecho: { texto: 'O serviço preparou a bola seguinte. Viste o espaço antes de bater?', ganha: true }
   },
 
   {
     key: 'servico-corpo',
+    exercicio: 'Alterna 3 serviços ao corpo e 3 abertos, a ritmo controlado. Regista para onde vai cada resposta. Que direção te deu mais oportunidades para atacar?',
     label: 'Serviço ao corpo (tirar ângulo)',
     grupo: 'Serviço +1',
     nivel: 'clube',
     superficie: 'dura',
     pares: false,
-    porque: 'Contra quem devolve bem, o serviço ao corpo é o mais eficaz: o adversário não tem espaço para alongar os braços nem ângulo para criar. A resposta sai quase sempre pelo meio — e uma bola pelo meio é um convite para atacares.',
+    porque: 'Um serviço ao corpo pode tirar espaço aos braços de quem responde. Prepara-te para uma resposta pelo meio, mas observa a bola.',
     erros: [
       'Servir sempre aberto e tornar-se previsível.',
       'Servir ao corpo e não estar preparado para a resposta que vem rápida e ao meio.'
     ],
-    fonte: 'Padrão de serviço documentado (ITF); a resposta ao corpo tem a menor taxa de pancadas vencedoras de resposta.',
+    fonte: 'Variação da direção do serviço (ITF).',
     setup: {
-      hero: { x: 0.6, y: -12.2 }, opp: { x: 2.8, y: 12.4 },
+      hero: { x: -0.6, y: -12.2 }, opp: { x: 2.8, y: 12.4 },
       heroPartner: { x: 2.4, y: -5.0 }, oppPartner: { x: -2.4, y: 5.0 },
       balance: 'equilibrado'
     },
@@ -2414,7 +2795,7 @@ const PATTERNS = [
       { who: 'hero', type: 'plana', to: { x: 2.4, y: 5.4 }, vFrac: 0.80,
         ensino: 'Serviço direito ao corpo dele. Repara: ele está lá, mas não tem espaço — e sem espaço não há ângulo.' },
       { who: 'opp', type: 'plana', to: { x: 0.0, y: -9.2 }, vFrac: 0.70,
-        ensino: 'A resposta sai bloqueada e ao meio. É isto que o serviço ao corpo produz quase sempre.' },
+        ensino: 'Desta vez a resposta sai bloqueada e ao meio. Para onde podes jogar?' },
       { who: 'hero', type: 'lift', to: { x: 3.6, y: 9.4 }, vFrac: 0.92,
         ensino: 'Bola ao meio = tens o campo todo. Ataca para um dos cantos com a tua melhor pancada.' }
     ],
@@ -2424,6 +2805,7 @@ const PATTERNS = [
   /* -------------------------------- PARES -------------------------------- */
   {
     key: 'pares-devolucao',
+    exercicio: 'Com quatro jogadores, façam 6 pontos a começar com uma resposta cruzada. Contem quantas respostas passam pelo jogador da rede e entram no campo. Rodem as posições.',
     label: 'Pares: resposta cruzada e baixa',
     grupo: 'Pares',
     nivel: 'juvenil',
@@ -2444,21 +2826,22 @@ const PATTERNS = [
       { who: 'hero', type: 'corte', to: { x: 2.8, y: 5.6 }, vFrac: 0.90,
         ensino: 'Cortada, baixa e cruzada — longe do voleador dele. Olha para a posição do adversário na rede: a bola passa fora do alcance dele.' },
       { who: 'opp', type: 'corte', to: { x: -3.0, y: -6.2 }, vFrac: 0.80,
-        ensino: 'Teve de levantar a bola de baixo. É a bola mais fraca dos pares — e é o teu parceiro que a vai castigar.' },
+        ensino: 'A bola volta cruzada. Consegues manter a troca longe do jogador da rede?' },
       { who: 'hero', type: 'lift', to: { x: 3.4, y: 9.0 }, vFrac: 0.95,
         ensino: 'Profunda e cruzada outra vez: empurra-os para trás e dá ao teu parceiro espaço para cortar ao meio.' }
     ],
-    desfecho: { texto: 'Nos pares, quem bate de baixo para cima perde o ponto. Baixa e cruzada é a resposta que manda.', ganha: null }
+    desfecho: { texto: 'Uma resposta baixa e cruzada pode obrigar o adversário a levantar a bola. Fiquem atentos à oportunidade de intercetar.', ganha: null }
   },
 
   {
     key: 'pares-subir',
+    exercicio: 'Em pares, serve e sobe. Aponta o primeiro voleio a uma zona funda no meio. Contem os acertos em 5 subidas e troquem de equipa a servir.',
     label: 'Pares: servir e subir, 1.º voleio ao meio',
     grupo: 'Pares',
     nivel: 'clube',
     superficie: 'dura',
     pares: true,
-    porque: 'Nos pares ganha quem chega primeiro à rede com os dois jogadores. O primeiro voleio depois do serviço não é para ganhar o ponto: é profundo e AO MEIO, porque tira ângulos aos dois adversários e dá-te tempo para fechares a rede com o teu parceiro.',
+    porque: 'Subir com o teu parceiro ajuda a cobrir a rede. Um primeiro voleio profundo ao meio pode reduzir os ângulos dos adversários e dar-vos tempo para avançar.',
     erros: [
       'Tentar um voleio angulado logo no primeiro, de longe da rede.',
       'Subir só até meio do campo e ficar à espera — aí os pés ficam no sítio onde a bola cai.'
@@ -2488,6 +2871,20 @@ function patternByKey(key) {
   return null;
 }
 
+function padraoNoCampo(p) {
+  if (COURT === CAMPO_NORMAL) return p;
+  // Na bola verde o campo é inteiro, mas o alcance de algumas trocas é menor.
+  const profundidadeVerde = { 'cruzado-base': 0.94, 'altura-profundidade': 0.97, 'profunda-centro': 0.91 };
+  const fator = COURT === FORMATOS.verde ? profundidadeVerde[p.key] || 1 : 1;
+  const adaptar = ponto => noCampo(ponto, p.pares);
+  const setup = { ...p.setup };
+  for (const k of ['hero', 'opp', 'heroPartner', 'oppPartner']) setup[k] = adaptar(setup[k]);
+  const sequencia = p.sequencia.map(s => ({
+    ...s, to: adaptar({ x: s.to.x, y: s.to.y * fator }), recuperaEm: s.recuperaEm && adaptar(s.recuperaEm)
+  }));
+  return { ...p, setup, sequencia };
+}
+
 /** Nomes dos grupos, pela ordem em que devem aparecer no seletor. */
 function patternGroups() {
   const out = [];
@@ -2500,20 +2897,22 @@ function patternGroups() {
 /* Traduções dos textos dos padrões; posições e prescrições mantêm-se em patterns.js. */
 const PADROES_EN = {
   'cruzado-base': {
+    exercicio: 'With a partner, mark a diagonal target between the service line and baseline. Count how many of the next 10 balls bounce there. Switch diagonals.',
     label: 'Cross-court by default',
-    porque: 'The net is 11 cm lower in the centre (0.914 m versus 1.07 m at the posts), and the court diagonal is about 1.4 m longer than the line. Cross-court gives you more net clearance and more court — the safest default in tennis.',
-    erros: ['Changing direction for no reason: down the line gives less margin and leaves the court open.', 'Hitting short cross-court. It is only safe if you get enough depth.'],
+    porque: 'The net is lower in the centre than at the posts. The diagonal gives you more court. Try crossing the middle of the net and aiming beyond the service line.',
+    erros: ['Changing direction for no reason: down the line gives less margin and leaves the court open.', 'Leaving a short, easy ball when you meant to keep the opponent back.'],
     fonte: 'Basic ITF/PTR principle, supported by Craig O’Shannessy’s shot-direction statistics.',
     ensino: [
-      'Cross-court. Notice the net clearance: you have more margin here than in any other direction.',
-      'The opponent replies cross-court for the same reason. This is how most rallies start.',
+      'Cross-court. Where does the ball cross the net? Near the centre, where it is lower.',
+      'They also play cross-court. Watch where the ball bounces.',
       'Stay patient. Do not change direction until you get a better ball. Patience is a pattern of play.'
     ],
-    desfecho: 'Nothing spectacular happened — that is the point. Cross-court exchanges keep risk low while you wait for an error or a short ball.'
+    desfecho: 'You kept the rally going. Wait for a shorter ball before attacking.'
   },
   'tres-cruzados': {
+    exercicio: 'Rally cross-court. One player varies the depth. The other calls “now” and goes down the line only when able to move in on balance. Switch after 5 rallies.',
     label: 'Three cross-courts before going down the line',
-    porque: 'Changing direction is a risky decision: less court length, a higher net and more space left open. A useful rule is to play at least three cross-courts, then change down the line only when the reply is short or the opponent is out of position.',
+    porque: 'There are three cross-court shots here. No need to count in a match: look for a short ball and get balanced before changing direction.',
     erros: ['Going down the line from behind the baseline.', 'Changing direction on a low ball or while running.'],
     fonte: 'Classic point-construction rule (ITF/USTA); the short ball is the cue used in modern analysis.',
     ensino: [
@@ -2523,92 +2922,100 @@ const PADROES_EN = {
       'NOW. Their ball lands short, inside your service line. This is the cue — not a guess, but an opportunity you can see.',
       'Only now go down the line, with your feet inside the court. The opponent is on the wrong side.'
     ],
-    desfecho: 'Changing direction is easier when the ball is short and you are balanced. Three patient cross-courts earned this chance.'
+    desfecho: 'The short ball gave you time to change direction on balance, not the number of cross-court shots.'
   },
   'altura-profundidade': {
+    exercicio: 'Play 5 topspin shots, then 5 more with extra net clearance. Keep the same rhythm. Which set landed beyond the service line more often?',
     label: 'Height creates depth',
-    porque: 'Young players often try to hit deeper by hitting harder and lower — straight into the net. The safer way is to clear the net higher with topspin: the ball still lands in, bounces higher and pushes the opponent behind the baseline.',
+    porque: 'Want to hit deeper? Instead of just hitting harder, try clearing the net higher with topspin.',
     erros: ['Trying to get depth with flat, low shots: net errors follow.', 'Hitting hard but short — the worst of both worlds.'],
     fonte: 'ITF principle of net clearance; a foundation of modern topspin tennis.',
     ensino: [
-      'Topspin with plenty of net clearance and a deep target: look at the estimated chance of landing in.',
-      'A high, deep ball pushes them back. Their reply is short — you gained ground without a big risk.',
-      'Now you have a short ball to attack. Height created the chance.'
+      'Follow the arc of the topspin shot. Where will it bounce in relation to the service line?',
+      'They hit near the baseline. This time their reply lands short.',
+      'Now you can move in. Aim beyond the service line again.'
     ],
     desfecho: 'Height over the net does not mean playing weakly — it is an efficient way to get depth.'
   },
   'recuperar-bissetriz': {
+    exercicio: 'A partner varies between down the line and cross-court without warning. Recover between the two directions after hitting. Out of 6 tries, how often were you balanced when they hit?',
     label: 'Recover to the angle bisector, not the centre',
     porque: 'After hitting, recover to the middle of the ANGLES available to the opponent, not simply the middle of the court. If you pulled them wide, that position shifts towards the side you hit to. It makes both replies similarly difficult.',
-    erros: ['Always returning to the centre mark: after a wide angle you can be two metres away from the right spot.', 'Admiring your shot instead of recovering while it is still in the air.'],
+    erros: ['Returning to the centre mark without checking where they will hit from.', 'Admiring your shot instead of recovering while it is still in the air.'],
     fonte: 'Angle-bisector concept from positioning coaching (ITF/PTR).',
     ensino: [
       'Wide angle. Notice the white X: it is NOT in the middle of the court — it shifts towards the side you hit to.',
-      'Their longest reply goes to the opposite side. From the X you could reach it; from the centre you could not.'
+      'Here they reply cross-court. The X helps cover two directions, not just this one. What if they went down the line?'
     ],
     desfecho: 'The wider the angle you create, the further your recovery position moves from the centre. The white X shows where to go.'
   },
   'abrir-fechar': {
+    exercicio: 'Mark two targets on opposite sides. Angle the first ball wide, then play into the open space. Count how often you hit both targets in 5 sequences.',
     label: 'Open with an angle, finish down the line (1–2)',
-    porque: 'A two-shot pattern: the first does not try to win immediately; it pulls the opponent wide with a short cross-court angle. The second goes into the space they left. Two moderate-risk shots can be better than one high-risk attempt.',
+    porque: 'Use an angle to pull the opponent wide, then play into the open space. Aiming close to the lines leaves less margin.',
     erros: ['Trying to hit a winner with the first ball.', 'Opening the angle, then hitting to the same side and allowing them to recover.'],
     fonte: 'The “1–2 punch” pattern described in modern point-construction coaching.',
     ensino: [
-      'Shot 1: short cross-court angle. Do not try to win yet — pull them off the court.',
-      'They reach it, but reply from outside the court and off balance. Look at the space they left.',
+      'Shot 1: look for a wide angle. The aim is to pull them away from the centre.',
+      'They reply near the sideline. Look at the space on the other side.',
       'Shot 2: finish down the line into the space they left. Now you are looking to win.'
     ],
-    desfecho: 'Build the point with two controlled shots rather than one low-percentage attempt.'
+    desfecho: 'You created space. Can you use it without aiming so close to the line?'
   },
   'inside-out': {
+    exercicio: 'The coach feeds 6 balls to the backhand corner. When there is time, run around the ball to hit a forehand. Alternate cross-court and down the line. Did you recover before the next ball?',
     label: 'Inside-out forehand',
     porque: 'Running around the backhand corner lets you use your stronger stroke and attack their backhand diagonally — the direction with more margin.',
     erros: ['Running around without enough time: you leave half the court open and lose balance.', 'Running around and hitting weakly: if you open the court, your shot needs to put them under pressure.'],
     fonte: 'A leading attacking pattern in professional tennis (shot-direction analysis, Brain Game/ITF).',
     ensino: [
       'You are in the backhand corner but hit a FOREHAND (inside-out). The long diagonal gives margin even when hitting hard.',
-      'Their best reply is a slice down the middle to buy time. Notice that it comes back short and slow.',
+      'They play a deep slice down the middle to buy time. Where is the space?',
       'The same forehand, now inside-in: down the line into the open court.'
     ],
     desfecho: 'Inside-out to open, inside-in to finish. The same stroke in two directions — a common professional attacking pattern.'
   },
   'aproximacao-linha': {
+    exercicio: 'Start with a short ball. Approach down the line and prepare to volley as your partner chooses a pass. In 5 approaches, how many volleys went into open space?',
     label: 'Down-the-line approach + cross-court volley',
-    porque: 'On a short ball, approach down the line: you cover less court at the net, while their cross-court pass must clear the higher part of the net. Then volley into the open side.',
-    erros: ['Approaching down the middle or cross-court: you leave the whole court to cover.', 'Approaching and stopping halfway. Either commit to the net or stay back.'],
+    porque: 'On this short ball, approaching down the line helps cover the most direct pass. Watch the reply before choosing where to volley.',
+    erros: ['Moving in without adjusting to the direction of your shot.', 'Approaching and stopping halfway. Either commit to the net or stay back.'],
     fonte: 'Classic approach rule (ITF/PTR): approach down the line, volley cross-court.',
     ensino: [
       'Slice approach down the line: it stays low and makes them lift the ball. Follow the ball to the net, not alongside it.',
       'They try the shorter down-the-line pass. Because you approached down the line, you are there.',
-      'Volley diagonally to the other side, using the angle. Do not volley back to where they are standing.'
+      'Here the other side is open. Look for the diagonal.'
     ],
     desfecho: 'Approach down the line, volley cross-court: a useful rule for net play.'
   },
   'amortie-dentro': {
-    label: 'Drop shot — only from inside the baseline',
+    exercicio: 'The coach feeds 6 short balls and varies their position. Try a drop shot when they stay back and play deep when they move in. Explain each choice.',
+    label: 'Drop shot from inside the court',
     porque: 'A drop shot is about positioning, not inspiration. From inside the court, you have little distance to cover and they have a lot. From behind the baseline, you give them time to reach it and pass you.',
     erros: ['Drop shots from behind the baseline: a common mistake that often loses the point.', 'Playing a drop shot and standing still: move forward behind it.', 'Drop shots when the opponent is already near the net.'],
     fonte: 'ITF positioning criterion for drop shots; particularly effective on clay, where the ball slows more.',
     ensino: [
-      'You are INSIDE the baseline and they are two metres behind theirs. Notice how far each player needs to move.',
-      'If they reach it, they can only reply with another short ball — and you are already at the net.',
+      'You are inside the court and they are behind the baseline. Who is closer to the net?',
+      'Here they reply short. Move forward and get ready for the next ball.',
       'Finish to the opposite side. The drop shot did not win the point: it created the winning chance.'
     ],
     desfecho: 'A good drop shot is a matter of distances: how far you must run compared with the opponent.'
   },
   'profunda-centro': {
+    exercicio: 'Mark a central strip beyond the service line. The coach feeds 6 wide balls. Return to the strip and recover. Count the hits that left you balanced.',
     label: 'Deep down the middle (neutralise)',
     porque: 'When under pressure, the middle helps: from the centre they have fewer angles to hurt you, and you have less court to recover. High, deep and down the middle buys time.',
     erros: ['Trying a winner or a sharp angle while running.', 'Replying short down the middle: then they can attack freely.'],
     fonte: 'Classic defensive principle: when in trouble, play high down the middle.',
     ensino: [
-      'You are outside the court and running. High, deep and DOWN THE MIDDLE: see how their angles shrink.',
-      'From the centre, their best shot is less threatening — and you had time to recover.',
+      'You are running near the sideline. Try playing high and deep down the middle to buy time.',
+      'They reply from the middle. Look how far you have already recovered.',
       'Neutralised. Return to cross-court and build again.'
     ],
     desfecho: 'Good defence is not about hitting as far as possible — it is about taking away their options.'
   },
   'balao-cruzado': {
+    exercicio: 'One player starts at the net and the other at the baseline. Hit 5 cross-court lobs. Count the ones that clear your partner and land in. Switch places.',
     label: 'Defensive cross-court lob',
     porque: 'With the opponent at the net and you stretched wide, a CROSS-COURT lob gives you a longer diagonal to land in and forces them to retreat diagonally.',
     erros: ['Lobbing down the line: less length and an easier smash for them.', 'Lobbing too low. If it does not clear them, they can finish the point.'],
@@ -2620,18 +3027,20 @@ const PADROES_EN = {
     desfecho: 'A good defensive lob does not have to win the point — it gets you back into it.'
   },
   'servico-mais-um': {
+    exercicio: 'Hit 6 wide serves. Look for open space after each return. Count how often you followed a legal serve with a first shot into that space.',
     label: 'Wide serve + 1 into the open court',
     porque: 'Serve wide to pull the returner off the court, then hit the next shot (the “+1”) into the space they left. The first few shots shape many points — practise them.',
     erros: ['Serving wide then hitting straight back at them, wasting the open court.', 'Serving wide and waiting behind the baseline instead of preparing the +1.'],
     fonte: 'Serve +1, a central pattern in Craig O’Shannessy’s analysis and modern tour coaching.',
     ensino: [
       'Wide serve: the aim is not necessarily an ace, but to pull them off the court. See where they must go.',
-      'A short defensive return. Half the court is now open.',
+      'The return lands mid-court. Where is the open space?',
       'The “+1”: your first shot after the serve goes into the open court. It need not be a perfect winner — just deep and to the right side.'
     ],
     desfecho: 'Serve plus one shot: practise using the first few shots to take control of the point.'
   },
   'servico-corpo': {
+    exercicio: 'Alternate 3 body serves and 3 wide serves at a controlled pace. Record where each return goes. Which direction gave you more chances to attack?',
     label: 'Body serve (take away the angle)',
     porque: 'Against a strong returner, a body serve takes away arm room and angles. The return often comes back through the middle — a chance to attack.',
     erros: ['Always serving wide and becoming predictable.', 'Serving at the body without preparing for a fast return down the middle.'],
@@ -2644,18 +3053,20 @@ const PADROES_EN = {
     desfecho: 'Not every serve must win immediately. This one sets up your next shot.'
   },
   'pares-devolucao': {
+    exercicio: 'With four players, start 6 points with a cross-court return. Count how many returns get past the net player and land in. Rotate positions.',
     label: 'Doubles: low cross-court return',
     porque: 'In doubles, a net player is waiting to intercept. Return cross-court (away from them) and low (at the approaching player’s feet), forcing a lifted reply that your partner can attack.',
     erros: ['Returning high down the middle: exactly what the volleyer wants.', 'Returning down the line with the net player standing in the way.'],
     fonte: 'Doubles return fundamentals (ITF/PTR).',
     ensino: [
       'Low cross-court slice, away from their net player. Notice how the ball passes beyond their reach.',
-      'They had to lift it from low down. This weak reply is a chance for your partner to attack.',
+      'The ball comes back cross-court. Can you keep the rally away from the net player?',
       'Deep cross-court again: push them back and give your partner room to intercept.'
     ],
     desfecho: 'In doubles, force opponents to hit up. A low cross-court return helps you take control.'
   },
   'pares-subir': {
+    exercicio: 'In doubles, serve and move forward. Aim the first volley deep down the middle. Count your hits over 5 approaches, then let the other team serve.',
     label: 'Doubles: serve and volley, first volley down the middle',
     porque: 'Getting both players to the net helps control doubles. The first volley after serving should be deep down the MIDDLE, taking away both opponents’ angles and giving you time to close in with your partner.',
     erros: ['Trying an angled first volley from too far behind the net.', 'Coming only halfway in and waiting where the ball is likely to bounce at your feet.'],
@@ -2676,7 +3087,7 @@ Object.assign(TEXTOS_EN, {
 });
 for (const padrao of PATTERNS) {
   const en = PADROES_EN[padrao.key];
-  for (const campo of ['label', 'porque', 'fonte']) TEXTOS_EN[padrao[campo]] = en[campo];
+  for (const campo of ['label', 'porque', 'fonte', 'exercicio']) TEXTOS_EN[padrao[campo]] = en[campo];
   padrao.erros.forEach((erro, i) => { TEXTOS_EN[erro] = en.erros[i]; });
   padrao.sequencia.forEach((passo, i) => { TEXTOS_EN[passo.ensino] = en.ensino[i]; });
   TEXTOS_EN[padrao.desfecho.texto] = en.desfecho;
@@ -3321,7 +3732,7 @@ function makeRenderer(canvas) {
   function drawBall(p) {
     const s = P(p);
     if (!s.visible) return;
-    const r = Math.max(3.5, s.scale * 0.11);
+    const r = Math.max(3.5, s.scale * 0.11 * COURT.raio / 0.034);
     const g = P({ x: p.x, y: p.y, z: 0 });
     const k = 1 / (1 + (p.z || 0) * 0.35);          // a sombra encolhe e esbate com a altura
     ctx.save();
@@ -3329,9 +3740,9 @@ function makeRenderer(canvas) {
     ctx.ellipse(g.sx, g.sy, r * 1.15 * k, r * (cam.mode === '3d' ? 0.5 : 1.15) * k, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(0,0,0,' + (0.42 * k).toFixed(3) + ')'; ctx.fill();
     const grad = ctx.createRadialGradient(s.sx - r * 0.35, s.sy - r * 0.35, r * 0.1, s.sx, s.sy, r);
-    grad.addColorStop(0, '#f8ffa8');
-    grad.addColorStop(0.6, '#d8f03c');
-    grad.addColorStop(1, '#a3ba1f');
+    grad.addColorStop(0, '#fffed4');
+    grad.addColorStop(0.6, COURT.cor);
+    grad.addColorStop(1, COURT === CAMPO_NORMAL ? '#a3ba1f' : COURT.cor);
     ctx.beginPath(); ctx.arc(s.sx, s.sy, r, 0, Math.PI * 2);
     ctx.fillStyle = grad; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.1; ctx.stroke();
@@ -3614,9 +4025,10 @@ function falaConsequencia(step) {
   const n = x => numero(x, 1);
   if (flight.outcome === 'net' || flight.outcome === 'out') {
     return (flight.outcome === 'net' ? traduzir('A bola bateu na rede.') : traduzir('A bola caiu fora.')) + ' ' +
-      traduzir('Era uma pancada arriscada: segundo o modelo, só ') + pct(s.pIn) +
-      traduzir(' destas bolas entram.');
+      traduzir('Estimativa de bola dentro para o alvo escolhido: ') + pct(s.pIn) + '.';
   }
+  if (step.end === 'ganhamos' || step.end === 'perdemos')
+    return traduzir('Nesta simulação, a bola entrou e não houve resposta.');
   const ataco = step.who === 'hero';
   let texto = (ataco ? traduzir('O adversário tem ') : traduzir('Tens ')) + n(s.tAvail) +
     traduzir(' s para correr ') + n(s.defNeed) + ' m. ';
@@ -3633,11 +4045,7 @@ function falaConsequencia(step) {
 /** 'ganho', 'perdido' ou null — usado na celebração do fim do ponto. */
 function resultadoPonto(seq, pattern) {
   const last = seq[seq.length - 1];
-  if (!last) return null;
-  if (pattern) {
-    if (last.end === 'erro') return null;
-    return pattern.desfecho && pattern.desfecho.ganha === true ? 'ganho' : null;
-  }
+  if (!last || pattern) return null;
   if (last.end === 'ganhamos' || last.end === 'erroDele') return 'ganho';
   if (last.end === 'perdemos' || last.end === 'erroNosso') return 'perdido';
   if (last.end === 'erro') return last.who === 'hero' ? 'perdido' : 'ganho';
@@ -3654,8 +4062,8 @@ function falaFinal(seq, pattern) {
   }
   const fim = last && last.end;
   if (fim === 'ganhamos') return [traduzir('Ponto para ti!'), traduzir('A tua pancada abriu um espaço que o adversário não conseguiu cobrir.')];
-  if (fim === 'erroDele') return [traduzir('Ponto para ti!'), traduzir('O adversário arriscou demasiado e falhou.')];
-  if (fim === 'perdemos') return [traduzir('Ponto para o adversário.'), traduzir('Ele encontrou um espaço que não conseguiste cobrir. Recuperar depressa para o centro ajuda.')];
+  if (fim === 'erroDele') return [traduzir('Ponto para ti!'), traduzir('O adversário falhou desta vez.')];
+  if (fim === 'perdemos') return [traduzir('Ponto para o adversário.'), traduzir('Revê a jogada. Onde poderias esperar pela resposta?')];
   if (fim === 'erroNosso') return [traduzir('Ponto para o adversário.'), traduzir('Às vezes, uma bola mais segura, com mais margem sobre a rede, é a melhor escolha.')];
   if (fim === 'erro') return [resultadoPonto(seq, null) === 'ganho' ? traduzir('Ponto para ti!') : traduzir('Ponto para o adversário.')];
   return [traduzir('Troca longa: ninguém cedeu em 10 pancadas. Boa construção dos dois lados!')];
@@ -3673,11 +4081,14 @@ function construirFalas(r) {
   };
   const seq = r.seq, p = r.pattern, n = seq.length;
 
+  if (COURT !== CAMPO_NORMAL) juntar(0, 'intro', -1, traduzir('Bola: ') + traduzir(COURT.label) + '. ' +
+    traduzir('Repara no ressalto mais baixo. Prepara a raquete cedo e ajusta os pés.'));
   if (p) {
-    juntar(0, 'intro', -1, traduzir('Hoje vamos aprender: ') + traduzir(p.label) + '.');
-    juntar(0, 'intro', -1, traduzir(p.porque));
+    juntar(0, 'intro', -1, traduzir('Demonstração: ') + traduzir(p.label) + '.');
   } else {
-    juntar(0, 'intro', -1, traduzir('Vamos jogar este ponto a partir desta posição. Repara no tempo que cada jogador tem para chegar à bola.'));
+    juntar(0, 'intro', -1, traduzir(seq[0].escolhida
+      ? 'Segue a tua escolha. A marca cinzenta é o alvo. Onde vai cair a bola?'
+      : 'Segue a bola. Quanto tempo há para responder?'));
   }
 
   seq.forEach((step, i) => {
@@ -3691,11 +4102,10 @@ function construirFalas(r) {
     }
     juntar(t0, 'pancada', i, traduzir('Pancada ') + (i + 1) + traduzir(' de ') + n + '. ' +
       (step.who === 'hero' ? traduzir('Bates tu: ') : traduzir('Bate o adversário: ')) + descricaoPancada(step) + '.');
-    if (step.ensino) juntar(t0, 'ensino', i, traduzir(step.ensino));
-
     const flight = step.flight || step.shot;
+    if (step.ensino) juntar(t0 + flight.tFlight * 0.5, 'ensino', i, traduzir(step.ensino));
     const falhou = flight.outcome === 'net' || flight.outcome === 'out';
-    if (step.who === 'hero' || falhou || i === n - 1) {
+    if (!r.desafio && (step.who === 'hero' || falhou || i === n - 1)) {
       const tq = Math.min(t0 + flight.tFlight + 0.02, t0 + r.durs[i] - 0.01);
       juntar(Math.max(t0, tq), 'consequencia', i, falaConsequencia(step));
     }
@@ -3798,6 +4208,902 @@ function calarVoz() {
 
 </script>
 <script>
+/* Treino no campo: a escolha do aluno e a vista de apresentação partilham o leitor. */
+let desafio = null;
+let apresentacao = false;
+const ALVO_INVIAVEL = 'Esta pancada não chega ao alvo no modelo. Muda a pancada ou aproxima o alvo.';
+
+function preencherPancadasTreino() {
+  const seletor = el('selPancada');
+  seletor.replaceChildren(new Option(traduzir('Automático'), 'auto'));
+  for (const tipo of SHOT_KEYS) seletor.add(new Option(traduzir(SHOTS[tipo].label), tipo));
+  seletor.value = st.tipoAlvo;
+}
+
+function avaliarAlvo() {
+  st.pickedShot = st.pickedTarget
+    ? bestForTarget(analysis.ctx, st.pickedTarget, st.tipoAlvo === 'auto' ? SHOT_KEYS : [st.tipoAlvo])
+    : null;
+}
+
+function limparAlvo() {
+  st.pickedTarget = st.pickedShot = null;
+  st.tipoAlvo = 'auto';
+  renderPanels();
+  draw();
+}
+
+function estrelasDecisao(missao, s) {
+  if (!s || missao === 'atual') return 0;
+  const fundo = Math.abs(s.to.y);
+  const objetivo = (missao === 'neutro' && lateralLabel(analysis.ctx, s.to) === 'cruzado' && fundo > 7.6 * escalaFundo()) ||
+    (missao === 'abertoDireita' && Math.abs(s.to.x) <= 1.5 * escalaLateral(false) && fundo > COURT.serviceLine) ||
+    (missao === 'adversarioAberto' && s.to.x < -escalaLateral(false));
+  if (!objetivo) return 0;
+  if (s.pIn < 0.6) return 1;
+  return s.exposure > 0.45 ? 2 : 3;
+}
+
+function pistaDesafio() {
+  const s = st.pickedShot;
+  const missao = el('selMissao').value;
+  if (!st.pickedTarget) {
+    if (missao === 'neutro') return 'Onde jogas para manter a troca cruzada e profunda? Toca no campo.';
+    if (missao === 'abertoDireita') return 'Estás em corrida. Onde jogas para reduzir os ângulos e recuperar?';
+    if (missao === 'adversarioAberto') return 'O adversário está afastado. Toca no espaço que podes atacar.';
+    return 'O que farias? Escolhe uma pancada e toca na metade do campo do outro jogador.';
+  }
+  if (!s) return ALVO_INVIAVEL;
+  const estrelas = estrelasDecisao(missao, s);
+  if (missao === 'neutro' && !estrelas)
+    return 'Tenta a diagonal, bem para lá da linha de serviço. Assim tens mais campo.';
+  if (missao === 'abertoDireita' && !estrelas)
+    return 'Experimenta jogar mais fundo pelo meio. Assim deixas menos ângulos para a resposta.';
+  if (missao === 'adversarioAberto' && !estrelas)
+    return 'Olha para o lado contrário ao adversário. Consegues fazê-lo correr mais?';
+  if (s.pIn < 0.6) return 'Há pouca margem para errar. Afasta o alvo das linhas ou muda de pancada.';
+  if (s.exposure > 0.45) return 'Fica espaço aberto do teu lado. Consegues chegar a tempo ao X branco?';
+  if (missao === 'neutro') return 'Boa diagonal! A bola vai funda. Recupera para o X branco.';
+  if (missao === 'abertoDireita') return 'Boa defesa pelo meio. Aproveita o tempo de voo para recuperar.';
+  if (missao === 'adversarioAberto') return 'Encontraste o espaço livre! Prepara-te para uma possível resposta.';
+  if (s.pressure >= 0.55) return 'Esta bola cria pressão. Se voltar, já sabes onde esperar? Procura o X branco.';
+  return 'Podes construir o ponto. Compara este alvo com outro mais longe de quem defende.';
+}
+
+function atualizarTreino() {
+  const foco = apresentacao || !!desafio;
+  document.body.classList.toggle('foco', foco);
+  document.body.classList.toggle('desafio', !!desafio);
+  for (const [id, ativo, nome, sair] of [
+    ['btnApresentar', apresentacao, 'Apresentar', 'Sair da apresentação'],
+    ['btnDesafio', !!desafio, 'Desafio', 'Sair do desafio']
+  ]) {
+    const botao = el(id);
+    botao.setAttribute('aria-pressed', String(ativo));
+    botao.textContent = traduzir(ativo ? sair : nome);
+  }
+  el('btnDesafio').disabled = !!rally && !desafio;
+  el('btnAulas').disabled = !!rally;
+  el('btnAcademia').disabled = !!rally;
+  el('resultadoMissao').textContent = rally && rally.estrelas !== undefined
+    ? traduzir('Decisão') + ' ' + estrelasTexto(rally.estrelas) + ' · ' + traduzir(pistaDesafio()) +
+      (alunoAtivo() && avisoAcademia ? ' · ' + traduzir(avisoAcademia) : '') : '';
+  el('barraLeitor').classList.toggle('hidden', !foco || !rally);
+  el('barraTreino').classList.toggle('hidden', !!rally || (!foco && !st.pickedTarget));
+  el('selMissao').classList.toggle('hidden', !desafio);
+  el('selPancada').classList.toggle('hidden', !desafio && !st.pickedTarget);
+  el('selPancada').value = st.tipoAlvo;
+  el('btnLimparAlvo').classList.toggle('hidden', !st.pickedTarget);
+  el('btnJogar').disabled = !!(desafio || st.pickedTarget) && !st.pickedShot;
+  el('btnRally').disabled = el('btnJogar').disabled;
+  el('btnEnsinar').classList.toggle('hidden', !apresentacao || !!desafio);
+  el('btnEnsinar').textContent = el('btnPattern').textContent;
+  const ocultar = semPistas() && st.pickedShot;
+  el('mensagemTreino').textContent = desafio ? traduzir(ocultar ? 'Decide sem pistas. Carrega em Jogar para veres o resultado.' : pistaDesafio())
+    : st.pickedShot ? traduzir('A tua escolha: ') + shotName(analysis.ctx, st.pickedShot)
+    : st.pickedTarget ? traduzir(ALVO_INVIAVEL) : traduzir('Toca no campo para escolher um alvo.');
+  if (desafio && alunoAtivo()) el('mensagemTreino').textContent =
+    alunoAtivo().nome + ' · ' + traduzir(COURT.label) + ' · ' + el('mensagemTreino').textContent;
+}
+
+function mudarMissao() {
+  stopRally();
+  const formato = st.formato;
+  Object.assign(st, desafio);
+  const chave = el('selMissao').value;
+  if (chave !== 'atual') {
+    ativarFormato(formato);
+    st.perspective = 'hero';
+    st.doubles = false;
+    st.level = 'juvenil';
+    st.sideForced = 'auto';
+    aplicarCenario(chave);
+  } else ativarFormato(st.formato);
+  st.pickedTarget = null;
+  tooltip.classList.add('hidden');
+  recompute();
+}
+
+function alternarDesafio() {
+  if (desafio) {
+    stopRally();
+    Object.assign(st, desafio);
+    ativarFormato(st.formato);
+    desafio = null;
+    recompute();
+  } else {
+    if (modoDesenho) definirModoDesenho(false);
+    desafio = { ...st };
+    el('selMissao').value = 'atual';
+    mudarMissao();
+  }
+  el('btnDesafio').scrollIntoView({ block: 'nearest' });
+}
+
+async function definirApresentacao(ativa) {
+  apresentacao = ativa;
+  atualizarTreino();
+  draw();
+  try {
+    if (ativa && document.fullscreenEnabled && !document.fullscreenElement)
+      await document.documentElement.requestFullscreen();
+    else if (!ativa && document.fullscreenElement === document.documentElement)
+      await document.exitFullscreen();
+  } catch (erro) {
+    console.warn('O browser não permitiu mudar o ecrã inteiro. Mantém-se a vista na página.', erro);
+  }
+}
+
+function iniciarTreino() {
+  el('btnDesafio').addEventListener('click', alternarDesafio);
+  el('selMissao').addEventListener('change', mudarMissao);
+  el('selPancada').addEventListener('change', e => {
+    st.tipoAlvo = e.target.value;
+    avaliarAlvo();
+    renderPanels();
+    draw();
+  });
+  el('btnApresentar').addEventListener('click', () => definirApresentacao(!apresentacao));
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && apresentacao) definirApresentacao(false);
+  });
+  el('btnLimparAlvo').addEventListener('click', limparAlvo);
+  el('btnJogar').addEventListener('click', startRally);
+  el('btnEnsinar').addEventListener('click', () => startPattern(selPattern.value));
+  el('btnAnterior').addEventListener('click', () => rallyJumpShot(-1));
+  el('btnSeguinte').addEventListener('click', () => rallyJumpShot(1));
+  el('btnFim').addEventListener('click', stopRally);
+  window.addEventListener('beforeprint', prepararFicha);
+  el('btnImprimir').addEventListener('click', () => window.print());
+}
+
+function prepararFicha() {
+  const p = patternByKey(selPattern.value);
+  const ficha = el('fichaImpressao');
+  ficha.replaceChildren();
+  ficha.classList.toggle('certificado', impressaoAluno === 'certificado');
+  if (clube.logo) ficha.appendChild(el('logoClube').cloneNode(false)).removeAttribute('id');
+  for (const texto of [clube.nome, clube.equipa, clube.programa, descricaoFormato(impressaoAluno ? el('etapaAluno').value : st.formato)]) {
+    if (texto) linhaFicha('div', texto);
+  }
+  if (impressaoAluno) {
+    prepararFichaAluno();
+    return;
+  }
+  for (const [tag, texto] of [['h1', p.label], ['p', LEVELS[p.nivel].label], ['p', p.porque],
+    ['h2', 'No campo'], ['p', p.exercicio], ['h2', 'Pancada a pancada'],
+    ...p.sequencia.map(s => ['p', s.ensino]), ['p', p.desfecho.texto], ['small', p.fonte]]) {
+    linhaFicha(tag, traduzir(texto));
+  }
+}
+
+function linhaFicha(tag, texto) {
+  const linha = document.createElement(tag);
+  linha.textContent = texto;
+  el('fichaImpressao').appendChild(linha);
+}
+
+</script>
+<script>
+/* Cada jogada guarda o ponto de partida, nunca resultados calculados pelo motor. */
+const CHAVE_AULAS = 'tenisPlanoV1';
+const LIMITE_PLANO = 2 * 1024 * 1024;
+const CAMPOS_JOGADA = ['formato', 'level', 'surface', 'doubles', 'handHero', 'handOpp', 'balance', 'sideForced',
+  'view', 'orientacao2d', 'cameraYaw', 'cameraPitch', 'perspective', 'show', 'hero', 'opp',
+  'heroPartner', 'oppPartner', 'pickedTarget', 'tipoAlvo'];
+let jogadas = [];
+let avisoAulas = '';
+let planoLegivel = true;
+
+function criarJogada(nome, nota) {
+  const estado = Object.fromEntries(CAMPOS_JOGADA.map(k => [k, st[k]]));
+  return { nome: nome.trim(), nota: nota.trim(), estado, quadro, padrao: selPattern.value };
+}
+
+function validarJogada(j) {
+  const s = j && j.estado;
+  const ponto = (p, x, y) => p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
+    Math.abs(p.x) <= x && Math.abs(p.y) <= y;
+  const chave = (obj, k) => typeof k === 'string' && Object.hasOwn(obj, k);
+  if (!s || typeof j.nome !== 'string' || !j.nome.trim() || j.nome.length > 80 ||
+      typeof j.nota !== 'string' || j.nota.length > 500 || !patternByKey(j.padrao) ||
+      !chave(LEVELS, s.level) || !chave(SURFACES, s.surface) || !chave(BALANCE, s.balance) ||
+      typeof s.doubles !== 'boolean' || !['hero', 'opp'].includes(s.perspective) ||
+      !['2d', '3d'].includes(s.view) || !['vertical', 'horizontal'].includes(s.orientacao2d) ||
+      !Number.isFinite(s.cameraYaw) || Math.abs(s.cameraYaw) > 2 * Math.PI ||
+      !Number.isFinite(s.cameraPitch) || s.cameraPitch < Math.PI / 12 || s.cameraPitch > Math.PI * 4 / 9 ||
+      ![s.handHero, s.handOpp].every(m => ['destro', 'canhoto'].includes(m)) ||
+      !['auto', 'direita', 'esquerda'].includes(s.sideForced) ||
+      !(s.tipoAlvo === 'auto' || SHOT_KEYS.includes(s.tipoAlvo)) ||
+      !s.show || Object.keys(s.show).length !== 5 ||
+      !['heat', 'angles', 'top3', 'reply', 'recovery'].every(k => typeof s.show[k] === 'boolean') ||
+      !Array.isArray(j.quadro)) return false;
+  if (s.formato === undefined) s.formato = 'amarela';
+  if (!chave(FORMATOS, s.formato)) return false;
+  const campo = FORMATOS[s.formato];
+  const largura = s.doubles ? campo.halfDoubles : campo.halfSingles;
+  for (const k of ['hero', 'heroPartner', 'opp', 'oppPartner']) {
+    if (!ponto(s[k], largura + 2.4, campo.halfLength + 2.6) ||
+        s[k].y * (k.startsWith('hero') ? -1 : 1) < 0.6) return false;
+  }
+  if (s.pickedTarget !== null && (!ponto(s.pickedTarget, largura, campo.halfLength) ||
+      s.pickedTarget.y * (s.perspective === 'hero' ? 1 : -1) <= 0)) return false;
+  const cores = [...document.querySelectorAll('#barraDesenho [data-cor]')].map(b => b.dataset.cor);
+  return j.quadro.every(t => t && ['caneta', 'seta', 'circulo'].includes(t.tipo) &&
+    cores.includes(t.cor) && Array.isArray(t.pontos) &&
+    (t.tipo === 'caneta' ? t.pontos.length >= 1 : t.pontos.length === 2) &&
+    t.pontos.every(p => ponto(p, LIMITE_QUADRO.x, LIMITE_QUADRO.y)));
+}
+
+function lerPlano(texto) {
+  if (new Blob([texto]).size > LIMITE_PLANO) throw new Error('Plano demasiado grande.');
+  const plano = JSON.parse(texto);
+  if (!plano || plano.versao !== 1 || !Array.isArray(plano.jogadas) ||
+      !plano.jogadas.every(validarJogada)) throw new Error('Formato de plano inválido.');
+  return plano.jogadas;
+}
+
+function textoPlano(lista) {
+  return JSON.stringify({ versao: 1, jogadas: lista });
+}
+
+function guardarPlano(lista) {
+  const texto = textoPlano(lista);
+  if (new Blob([texto]).size > LIMITE_PLANO) {
+    el('estadoAulas').textContent = traduzir('O plano ultrapassa 2 MB. Exporta e reduz a lista antes de continuar.');
+    return false;
+  }
+  // Separar os desenhos e posições guardados dos objetos que continuam a ser editados.
+  jogadas = lerPlano(texto);
+  if (planoLegivel) {
+    try {
+      localStorage.setItem(CHAVE_AULAS, texto);
+      avisoAulas = '';
+    } catch (erro) {
+      console.warn('Não foi possível guardar o plano neste browser.', erro);
+      avisoAulas = 'Alterações só nesta sessão. Exporta o plano antes de fechar.';
+    }
+  }
+  mostrarPlano();
+  return true;
+}
+
+function abrirJogada(j) {
+  definirModoDesenho(false);
+  const copia = JSON.parse(JSON.stringify(j));
+  for (const k of CAMPOS_JOGADA) st[k] = copia.estado[k];
+  ativarFormato(st.formato);
+  quadro = copia.quadro;
+  historicoQuadro = [];
+  atualizarBarraDesenho();
+  indicarPosicaoPersonalizada();
+  selLevel.value = st.level;
+  selSurface.value = st.surface;
+  selMode.value = st.doubles ? 'pares' : 'singulares';
+  selHandHero.value = st.handHero;
+  selHandOpp.value = st.handOpp;
+  selBalance.value = st.balance;
+  selSide.value = st.sideForced;
+  if (clube.padroes.includes(j.padrao)) selPattern.value = j.padrao;
+  else alert(traduzir('A posição foi aberta, mas o padrão não faz parte do programa deste clube.'));
+  syncPatternButton();
+  renderPatternInfo(patternByKey(selPattern.value));
+  mostrarRecurso();
+  for (const [id, k] of [['chkHeat', 'heat'], ['chkAngles', 'angles'], ['chkTop3', 'top3'],
+    ['chkReply', 'reply'], ['chkRecovery', 'recovery']]) el(id).checked = st.show[k];
+  document.querySelectorAll('#segPerspective button').forEach(b =>
+    b.classList.toggle('active', b.dataset.persp === st.perspective));
+  document.querySelectorAll('#segView button').forEach(b =>
+    b.classList.toggle('active', b.dataset.view === st.view));
+  el('janelaAulas').close();
+  recompute();
+  canvas.scrollIntoView({ block: 'nearest' });
+}
+
+function mostrarPlano() {
+  const lista = el('listaJogadas');
+  lista.replaceChildren();
+  el('estadoAulas').textContent = traduzir(avisoAulas);
+  el('btnExportar').disabled = !jogadas.length;
+  jogadas.forEach((j, i) => {
+    const item = document.createElement('li');
+    const titulo = document.createElement('strong');
+    titulo.textContent = j.nome;
+    const nota = document.createElement('p');
+    nota.textContent = j.nota;
+    const acoes = document.createElement('div');
+    acoes.className = 'acoes-aulas';
+    const botao = (texto, acao, desativado = false) => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = traduzir(texto);
+      b.disabled = desativado;
+      b.addEventListener('click', acao);
+      acoes.appendChild(b);
+    };
+    const mover = destino => {
+      const copia = jogadas.slice();
+      copia.splice(i, 1);
+      copia.splice(destino, 0, j);
+      guardarPlano(copia);
+    };
+    botao('Abrir', () => abrirJogada(j));
+    botao('↑ Subir', () => mover(i - 1), i === 0);
+    botao('↓ Descer', () => mover(i + 1), i === jogadas.length - 1);
+    botao('Eliminar', () => {
+      if (confirm(traduzir('Eliminar esta jogada?') + '\n' + j.nome))
+        guardarPlano(jogadas.filter((_, indice) => i !== indice));
+    });
+    item.append(titulo, nota, acoes);
+    lista.appendChild(item);
+  });
+}
+
+function iniciarAulas() {
+  try {
+    const texto = localStorage.getItem(CHAVE_AULAS);
+    if (texto !== null) jogadas = lerPlano(texto);
+  } catch (erro) {
+    console.warn('Não foi possível ler o plano local.', erro);
+    planoLegivel = false;
+    avisoAulas = 'Não foi possível ler o plano local. Exporta as novas jogadas antes de fechar.';
+  }
+  el('btnAulas').addEventListener('click', () => {
+    mostrarPlano();
+    el('janelaAulas').showModal();
+  });
+  el('btnFecharAulas').addEventListener('click', () => el('janelaAulas').close());
+  el('guardarJogada').addEventListener('submit', e => {
+    e.preventDefault();
+    const nova = criarJogada(el('nomeJogada').value, el('notaJogada').value);
+    if (guardarPlano([...jogadas, nova])) {
+      e.target.reset();
+      if (!avisoAulas) el('estadoAulas').textContent = traduzir('Jogada guardada.');
+    }
+  });
+  el('btnExportar').addEventListener('click', () => descarregar('tenis-plano.json', textoPlano(jogadas)));
+  el('btnImportar').addEventListener('click', () => el('ficheiroAulas').click());
+  el('ficheiroAulas').addEventListener('change', async e => {
+    const ficheiro = e.target.files[0];
+    if (!ficheiro) return;
+    e.target.value = '';
+    try {
+      if (ficheiro.size > LIMITE_PLANO) throw new Error('Ficheiro demasiado grande.');
+      const novas = lerPlano(await ficheiro.text());
+      if (guardarPlano([...jogadas, ...novas]) && !avisoAulas)
+        el('estadoAulas').textContent = traduzir('Jogadas acrescentadas: ') + novas.length;
+    } catch (erro) {
+      console.warn('Erro de importação do plano.', erro);
+      el('estadoAulas').textContent = traduzir('Não foi possível importar. Escolhe um plano de ténis válido até 2 MB.');
+    }
+
+    function descarregar(nome, texto, tipo = 'application/json') {
+      const link = document.createElement('a');
+      link.download = nome;
+      link.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    }
+  });
+}
+
+</script>
+<script>
+/* A identidade da edição é pública. As preferências locais não alteram o HTML original. */
+const CHAVE_CLUBE = 'tenisClubeV1:' + location.pathname;
+const clubeOriginal = {
+  nome: '', equipa: '', mensagem: '', programa: '', logo: '', cor: '#38d39f', secundaria: '#4aa8ff',
+  padroes: PATTERNS.map(p => p.key),
+  ...JSON.parse(document.getElementById('configClube').textContent)
+};
+let clube = clubeOriginal;
+let avisoClube = '';
+
+function validarClube(c) {
+  const texto = (v, n) => typeof v === 'string' && v.length <= n;
+  return c && texto(c.nome, 64) && texto(c.equipa, 80) && texto(c.mensagem, 220) &&
+    texto(c.programa, 48) && texto(c.logo, 300000) && (!c.logo || /^data:image\/png;base64,[\w+/=]+$/.test(c.logo)) &&
+    [c.cor, c.secundaria].every(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) &&
+    Array.isArray(c.padroes) && c.padroes.length && c.padroes.every(k => patternByKey(k));
+}
+
+try {
+  const texto = localStorage.getItem(CHAVE_CLUBE);
+  if (texto !== null) {
+    const guardado = JSON.parse(texto);
+    if (!validarClube(guardado)) throw new Error('Configuração inválida.');
+    clube = guardado;
+  }
+} catch (erro) {
+  console.warn('Não foi possível ler a configuração local do clube.', erro);
+  avisoClube = 'Não foi possível ler as preferências do clube. Está ativa a edição original.';
+}
+
+function mostrarLogo(img, logo) {
+  img.hidden = !logo;
+  if (logo) img.src = logo;
+  else img.removeAttribute('src');
+}
+
+function atualizarClube() {
+  const estilo = document.documentElement.style;
+  estilo.setProperty('--clube', clube.cor);
+  // Conservar a cor da marca nas fichas e aclarar tons escuros nos controlos.
+  for (const [variavel, cor] of [['--accent', clube.cor], ['--accent2', clube.secundaria]]) {
+    const rgb = cor.slice(1).match(/../g).map(v => parseInt(v, 16));
+    const luminancia = rgb.reduce((s, v, i) => s + [0.2126, 0.7152, 0.0722][i] *
+      (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4), 0);
+    estilo.setProperty(variavel, luminancia >= 0.32 ? cor :
+      'rgb(' + rgb.map(v => Math.round(153 + v * 0.4)).join(',') + ')');
+  }
+  const titulo = clube.nome || traduzir('Simulador de Estratégia de Ténis');
+  document.title = titulo;
+  document.querySelector('.brand h1').textContent = titulo;
+  document.querySelector('.brand p').textContent = clube.equipa || traduzir('Onde bater, com que efeito e porquê — passo a passo.');
+  document.querySelector('.brand .ball').hidden = !!clube.logo;
+  mostrarLogo(el('logoClube'), clube.logo);
+  el('tituloPrograma').textContent = clube.programa || traduzir('Padrões de jogo');
+  el('marcaCampo').hidden = !clube.nome;
+  el('marcaCampo').textContent = clube.nome;
+  el('saudacaoClube').textContent = [clube.nome, clube.equipa, clube.mensagem].filter(Boolean).join('\n');
+  el('saudacaoClube').hidden = !el('saudacaoClube').textContent;
+}
+
+function preencherClube() {
+  el('nomeClube').value = clube.nome;
+  el('equipaClube').value = clube.equipa;
+  el('boasVindas').value = clube.mensagem;
+  el('nomePrograma').value = clube.programa;
+  el('corClube').value = clube.cor;
+  el('corSecundaria').value = clube.secundaria;
+  el('ficheiroLogo').value = '';
+  mostrarLogo(el('previaLogo'), clube.logo);
+  el('programaClube').replaceChildren();
+  for (const p of PATTERNS) {
+    const linha = document.createElement('label');
+    const caixa = document.createElement('input');
+    caixa.type = 'checkbox';
+    caixa.value = p.key;
+    caixa.checked = clube.padroes.includes(p.key);
+    linha.append(caixa, traduzir(p.label));
+    el('programaClube').appendChild(linha);
+  }
+  el('estadoClube').textContent = traduzir(avisoClube);
+}
+
+function aplicarClube(c) {
+  clube = c;
+  avisoClube = '';
+  try {
+    if (c === clubeOriginal) localStorage.removeItem(CHAVE_CLUBE);
+    else localStorage.setItem(CHAVE_CLUBE, JSON.stringify(c));
+  } catch (erro) {
+    console.warn('Não foi possível guardar o clube.', erro);
+    avisoClube = 'Preferências do clube apenas nesta sessão.';
+  }
+  atualizarClube();
+  fillPatternSelect();
+  syncPatternButton();
+  renderPatternInfo(patternByKey(selPattern.value));
+  mostrarRecurso();
+  atualizarTreino();
+  if (alunoAtivo()) mostrarEtapa();
+  el('estadoClube').textContent = traduzir(avisoClube || 'Edição aplicada.');
+}
+
+function htmlDoClube(c) {
+  if (!modeloPortatil || !validarClube(c)) throw new Error('Edição de clube inválida.');
+  const dados = JSON.stringify(c).replace(/</g, '\\u003c');
+  return modeloPortatil.replace(/(<script type="application\/json" id="configClube">)[^<]*/, (_, inicio) => inicio + dados);
+}
+
+async function escolherLogo() {
+  const ficheiro = el('ficheiroLogo').files[0];
+  if (!ficheiro) return;
+  const url = URL.createObjectURL(ficheiro);
+  const botoes = ['guardarClube', 'gerarClube', 'reporClube', 'removerLogo', 'ficheiroLogo'];
+  for (const id of botoes) el(id).disabled = true;
+  try {
+    if (!['image/png', 'image/jpeg'].includes(ficheiro.type) || ficheiro.size > 2 * 1024 * 1024)
+      throw new Error('Formato ou tamanho inválido.');
+    const imagem = new Image();
+    imagem.src = url;
+    await imagem.decode();
+    if (el('ficheiroLogo').files[0] !== ficheiro) return;
+    const escala = Math.min(1, 320 / imagem.naturalWidth, 160 / imagem.naturalHeight);
+    const miniatura = document.createElement('canvas');
+    miniatura.width = Math.max(1, Math.round(imagem.naturalWidth * escala));
+    miniatura.height = Math.max(1, Math.round(imagem.naturalHeight * escala));
+    miniatura.getContext('2d').drawImage(imagem, 0, 0, miniatura.width, miniatura.height);
+    mostrarLogo(el('previaLogo'), miniatura.toDataURL('image/png'));
+    el('estadoClube').textContent = '';
+  } catch (erro) {
+    console.warn('Logótipo inválido.', erro);
+    el('estadoClube').textContent = traduzir('Escolhe uma imagem PNG ou JPEG válida até 2 MB.');
+  } finally {
+    URL.revokeObjectURL(url);
+    el('ficheiroLogo').value = '';
+    for (const id of botoes) el(id).disabled = false;
+  }
+}
+
+function iniciarClube() {
+  el('notaGerador').hidden = !!modeloPortatil;
+  el('gerarClube').hidden = !modeloPortatil;
+  el('ficheiroLogo').addEventListener('change', escolherLogo);
+  el('removerLogo').addEventListener('click', () => mostrarLogo(el('previaLogo'), ''));
+  el('reporClube').addEventListener('click', () => {
+    if (!confirm(traduzir('Repor edição original') + '?')) return;
+    aplicarClube(clubeOriginal);
+    preencherClube();
+  });
+  el('editarClube').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = {
+      nome: el('nomeClube').value.trim(), equipa: el('equipaClube').value.trim(),
+      mensagem: el('boasVindas').value.trim(), programa: el('nomePrograma').value.trim(),
+      logo: el('previaLogo').getAttribute('src') || '', cor: el('corClube').value,
+      secundaria: el('corSecundaria').value,
+      padroes: Array.from(el('programaClube').querySelectorAll(':checked'), caixa => caixa.value)
+    };
+    if (!validarClube(c)) {
+      el('estadoClube').textContent = traduzir('Escolhe pelo menos uma lição e verifica o logótipo.');
+      return;
+    }
+    aplicarClube(c);
+    if (e.submitter === el('gerarClube'))
+      descarregar('tenis-clube.html', htmlDoClube(c), 'text/html;charset=utf-8');
+  });
+}
+
+</script>
+<script>
+/* A sessão começa sem aluno. Nunca escrever perfis no HTML distribuído. */
+const CHAVE_ALUNOS = 'tenisAcademiaV1:' + location.pathname;
+const MISSOES = ['neutro', 'abertoDireita', 'adversarioAberto'];
+let alunos = [];
+let indiceAluno = -1;
+let avisoAcademia = '';
+let impressaoAluno = '';
+let armazenamentoLegivel = true;
+
+function descricaoFormato(chave) {
+  const f = FORMATOS[chave];
+  const metros = n => numero(n, 2).replace(/[.,]00$/, '').replace(/([.,]\d)0$/, '$1');
+  return traduzir(f.label) + ' · ' + metros(f.halfLength * 2) + ' × ' + metros(f.halfSingles * 2) + ' m';
+}
+
+function preencherFormatos() {
+  for (const id of ['selFormato', 'etapaAluno']) {
+    const anterior = el(id).value;
+    el(id).replaceChildren(...Object.keys(FORMATOS).map(k => new Option(descricaoFormato(k), k)));
+    el(id).value = anterior || st.formato;
+  }
+  atualizarBotaoAcademia();
+}
+
+function alunoAtivo() { return alunos[indiceAluno]; }
+function nomeMissao(k) { return el('selMissao').querySelector(`option[value="${k}"]`).textContent; }
+function estrelasTexto(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+function atualizarBotaoAcademia() {
+  const nome = alunoAtivo() ? ' · ' + alunoAtivo().nome : '';
+  el('btnAcademia').textContent = traduzir('Academia') + nome;
+  el('btnAcademia').title = el('btnAcademia').textContent;
+}
+
+function textoAlunos(lista) {
+  return JSON.stringify({ academia: 1, alunos: lista });
+}
+
+function lerAlunos(texto) {
+  const dados = JSON.parse(texto);
+  const formato = k => typeof k === 'string' && Object.hasOwn(FORMATOS, k);
+  const nomes = new Set();
+  const valido = a => {
+    if (!a || typeof a.nome !== 'string' || !a.nome.trim() || a.nome.length > 32 ||
+        nomes.has(a.nome.trim().toLowerCase()) || typeof a.nota !== 'string' || a.nota.length > 500 ||
+        !Array.isArray(a.etapas) || a.etapas.length > 4) return false;
+    nomes.add(a.nome.trim().toLowerCase());
+    const etapas = new Set();
+    return a.etapas.every(e => {
+      if (!e || !formato(e.formato) || etapas.has(e.formato) || !Array.isArray(e.licoes) ||
+          !e.licoes.every(k => patternByKey(k)) || new Set(e.licoes).size !== e.licoes.length ||
+          !(e.tarefa === '' || MISSOES.includes(e.tarefa)) || typeof e.feita !== 'boolean' ||
+          !Array.isArray(e.missoes) || e.missoes.length !== MISSOES.length) return false;
+      etapas.add(e.formato);
+      return e.missoes.every(m => m && Number.isSafeInteger(m.tentativas) && m.tentativas >= 0 &&
+        Number.isSafeInteger(m.boas) && m.boas >= 0 && m.boas <= m.tentativas &&
+        Number.isInteger(m.melhor) && m.melhor >= 0 && m.melhor <= 3 &&
+        (m.tentativas > 0 || !m.melhor) && (m.melhor >= 2) === (m.boas > 0));
+    });
+  };
+  if (!dados || dados.academia !== 1 || !Array.isArray(dados.alunos) ||
+      !dados.alunos.every(valido)) throw new Error('Cópia da academia inválida.');
+  return dados.alunos;
+}
+
+function guardarAlunos() {
+  if (armazenamentoLegivel) {
+    try {
+      localStorage.setItem(CHAVE_ALUNOS, textoAlunos(alunos));
+      avisoAcademia = '';
+    } catch (erro) {
+      console.warn('Erro ao guardar os perfis.', erro);
+      avisoAcademia = 'Perfis só nesta sessão. Exporta antes de fechar.';
+    }
+  }
+  el('avisoAcademia').textContent = traduzir(avisoAcademia);
+}
+
+function etapaDoAluno(formato, guardar = false) {
+  const a = alunoAtivo();
+  const existente = a.etapas.find(e => e.formato === formato);
+  if (existente) return existente;
+  const etapa = {
+    formato, tarefa: '', feita: false, licoes: [],
+    missoes: MISSOES.map(() => ({ tentativas: 0, boas: 0, melhor: 0 }))
+  };
+  if (guardar) a.etapas.push(etapa);
+  return etapa;
+}
+
+function temMedalha(etapa) {
+  return etapa.missoes.every(m => m.melhor >= 2);
+}
+
+function semPistas() {
+  return !!desafio && !!alunoAtivo() && el('selMissao').value !== 'atual' && temMedalha(etapaDoAluno(st.formato));
+}
+
+function registarDecisao() {
+  const chave = el('selMissao').value;
+  if (!MISSOES.includes(chave)) return;
+  const estrelas = estrelasDecisao(chave, st.pickedShot);
+  if (alunoAtivo()) {
+    el('etapaAluno').value = st.formato;
+    const etapa = etapaDoAluno(st.formato, true);
+    const m = etapa.missoes[MISSOES.indexOf(chave)];
+    m.tentativas++;
+    m.melhor = Math.max(m.melhor, estrelas);
+    if (estrelas >= 2) {
+      m.boas++;
+      if (etapa.tarefa === chave) etapa.feita = true;
+    }
+    guardarAlunos();
+  }
+  return estrelas;
+}
+
+function registarLicao(chave) {
+  if (!alunoAtivo()) return;
+  el('etapaAluno').value = st.formato;
+  const etapa = etapaDoAluno(st.formato, true);
+  if (etapa.licoes.includes(chave)) return;
+  etapa.licoes.push(chave);
+  guardarAlunos();
+}
+
+function treinarMissao(chave, formato) {
+  el('janelaAcademia').close();
+  alternarDesafio();
+  ativarFormato(formato);
+  el('selMissao').value = chave;
+  mudarMissao();
+}
+
+function resumoMissao(m, i) {
+  return nomeMissao(MISSOES[i]) + ' · ' + m.boas + '/' + m.tentativas + ' ' + traduzir('com 2 ou 3 estrelas');
+}
+
+function listarLicoes(etapa) {
+  return etapa.licoes.map(k => traduzir(patternByKey(k).label)).join(' · ') ||
+    traduzir('Vê uma demonstração até ao fim para a registar.');
+}
+
+function tarefaDaEtapa(etapa) {
+  if (!etapa.tarefa) return '';
+  return traduzir('Tarefa: ') + nomeMissao(etapa.tarefa) + ' · ' +
+    traduzir(etapa.feita ? 'Concluída' : 'Consegue pelo menos duas estrelas.');
+}
+
+function mostrarEtapa() {
+  const etapa = etapaDoAluno(el('etapaAluno').value);
+  const pontos = etapa.missoes.reduce((total, m) => total + m.melhor, 0);
+  const medalha = temMedalha(etapa);
+  el('estadoAvaliacao').textContent = '';
+  let proxima = etapa.missoes.findIndex(m => m.melhor < 2);
+  if (proxima < 0) proxima = etapa.missoes.findIndex(m => m.melhor < 3);
+  el('progresso').value = pontos;
+  const nivel = pontos === 9 ? 'Mestre da decisão' : medalha ? 'Estratega' : 'Explorador';
+  el('tituloProgresso').textContent = (medalha ? '🏅 ' : '') + alunoAtivo().nome + ' · ' +
+    traduzir(nivel) + ' · ' + pontos + '/9 ★';
+  el('dicaProgresso').textContent = [
+    tarefaDaEtapa(etapa),
+    proxima < 0 ? traduzir('Etapa completa! Escolhe com o treinador a próxima cor.') :
+      traduzir('Próxima missão: ') + nomeMissao(MISSOES[proxima]) +
+        (medalha ? ' · ' + traduzir('Tenta três estrelas sem deixares o teu campo aberto.') : ''),
+    medalha ? traduzir('Medalha de estratégia conquistada! Agora só recebes pistas depois de jogar.') :
+      traduzir('Ganha duas estrelas em cada missão para receberes a medalha.')
+  ].filter(Boolean).join(' ');
+  const recomendada = ['cruzado-base', 'profunda-centro', 'abrir-fechar'][proxima];
+  const chave = clube.padroes.includes(recomendada) ? recomendada :
+    clube.padroes.find(k => !etapa.licoes.includes(k)) || clube.padroes[0];
+  el('licaoSugerida').dataset.padrao = chave;
+  el('licaoSugerida').textContent = traduzir('Ver lição: ') + traduzir(patternByKey(chave).label);
+  el('certificadoAluno').disabled = !medalha;
+  el('licoesAluno').textContent = listarLicoes(etapa);
+  el('missoesAluno').replaceChildren();
+  el('tarefaAluno').replaceChildren(new Option(traduzir('Sem tarefa'), ''));
+  etapa.missoes.forEach((m, i) => {
+    const chave = MISSOES[i];
+    const botao = document.createElement('button');
+    botao.className = 'btn';
+    const estrelas = document.createElement('b');
+    estrelas.textContent = estrelasTexto(m.melhor);
+    botao.append('▶ ' + resumoMissao(m, i), estrelas);
+    botao.addEventListener('click', () => treinarMissao(chave, etapa.formato));
+    el('missoesAluno').appendChild(botao);
+    el('tarefaAluno').add(new Option(nomeMissao(chave), chave));
+  });
+  el('tarefaAluno').value = etapa.tarefa;
+}
+
+function mostrarAlunos() {
+  atualizarBotaoAcademia();
+  el('selAluno').replaceChildren(new Option(traduzir('Visitante — sem registo'), '-1'),
+    ...alunos.map((a, i) => new Option(a.nome, String(i))));
+  el('selAluno').value = String(indiceAluno);
+  el('painelAluno').hidden = !alunoAtivo();
+  el('exportarAlunos').disabled = !alunos.length;
+  el('avisoAcademia').textContent = traduzir(avisoAcademia);
+  el('notaAluno').value = alunoAtivo() ? alunoAtivo().nota : '';
+  el('treinadorAluno').open = false;
+  if (alunoAtivo()) mostrarEtapa();
+}
+
+function prepararFichaAluno() {
+  const etapa = etapaDoAluno(el('etapaAluno').value);
+  const certificado = impressaoAluno === 'certificado';
+  linhaFicha('h1', traduzir(certificado ? 'Certificado de estratégia' : 'Relatório de progresso'));
+  linhaFicha('h2', alunoAtivo().nome);
+  if (certificado) {
+    linhaFicha('p', traduzir('Conquistou pelo menos duas estrelas em cada uma das três missões de decisão.'));
+    linhaFicha('p', traduzir('Assinatura do treinador: ____________________'));
+  } else {
+    etapa.missoes.forEach((m, i) => linhaFicha('p', resumoMissao(m, i) + ' · ' + estrelasTexto(m.melhor)));
+    linhaFicha('h3', traduzir('Lições concluídas'));
+    linhaFicha('p', listarLicoes(etapa));
+    linhaFicha('h3', traduzir('Avaliação e próximos passos'));
+    linhaFicha('p', alunoAtivo().nota);
+    linhaFicha('p', tarefaDaEtapa(etapa));
+  }
+  linhaFicha('p', new Date().toLocaleDateString(idioma));
+}
+
+function imprimirAluno(tipo) {
+  impressaoAluno = tipo;
+  el('janelaAcademia').close();
+  window.print();
+}
+
+function abaAcademia(clubeVisivel) {
+  el('alunos').hidden = clubeVisivel;
+  el('editarClube').hidden = !clubeVisivel;
+  el('verAlunos').setAttribute('aria-pressed', String(!clubeVisivel));
+  el('verClube').setAttribute('aria-pressed', String(clubeVisivel));
+  el('janelaAcademia').querySelector('.conteudo-aulas').scrollTop = 0;
+}
+
+function iniciarAcademia() {
+  try {
+    const texto = localStorage.getItem(CHAVE_ALUNOS);
+    if (texto !== null) alunos = lerAlunos(texto);
+  } catch (erro) {
+    console.warn('Não foi possível ler os perfis.', erro);
+    armazenamentoLegivel = false;
+    avisoAcademia = 'Não foi possível ler os perfis. Exporta os novos antes de fechar.';
+  }
+  el('btnAcademia').addEventListener('click', () => {
+    mostrarAlunos();
+    preencherClube();
+    abaAcademia(false);
+    el('janelaAcademia').showModal();
+  });
+  el('fecharAcademia').addEventListener('click', () => el('janelaAcademia').close());
+  el('verAlunos').addEventListener('click', () => abaAcademia(false));
+  el('verClube').addEventListener('click', () => abaAcademia(true));
+  el('selAluno').addEventListener('change', e => {
+    indiceAluno = Number(e.target.value);
+    mostrarAlunos();
+  });
+  el('etapaAluno').addEventListener('change', mostrarEtapa);
+  el('licaoSugerida').addEventListener('click', () => {
+    el('janelaAcademia').close();
+    mudarFormato(el('etapaAluno').value);
+    selPattern.value = el('licaoSugerida').dataset.padrao;
+    syncPatternButton();
+    mostrarRecurso();
+    startPattern(selPattern.value);
+  });
+  el('novoAluno').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = el('alcunha').value.trim();
+    if (!nome || alunos.some(a => a.nome.toLowerCase() === nome.toLowerCase())) {
+      el('avisoAcademia').textContent = traduzir('Escolhe outra alcunha.');
+      return;
+    }
+    indiceAluno = alunos.push({ nome, nota: '', etapas: [] }) - 1;
+    e.target.reset();
+    guardarAlunos();
+    mostrarAlunos();
+  });
+  el('guardarAvaliacao').addEventListener('click', () => {
+    const etapa = etapaDoAluno(el('etapaAluno').value, true);
+    alunoAtivo().nota = el('notaAluno').value.trim();
+    if (etapa.tarefa !== el('tarefaAluno').value) etapa.feita = false;
+    etapa.tarefa = el('tarefaAluno').value;
+    guardarAlunos();
+    mostrarEtapa();
+    el('estadoAvaliacao').textContent = traduzir(avisoAcademia || 'Avaliação guardada.');
+  });
+  el('eliminarAluno').addEventListener('click', () => {
+    if (!confirm(traduzir('Eliminar perfil') + ': ' + alunoAtivo().nome + '?')) return;
+    alunos.splice(indiceAluno, 1);
+    indiceAluno = -1;
+    guardarAlunos();
+    mostrarAlunos();
+  });
+  el('exportarAlunos').addEventListener('click', () => descarregar('tenis-academia.json', textoAlunos(alunos)));
+  el('importarAlunos').addEventListener('click', () => el('ficheiroAlunos').click());
+  el('ficheiroAlunos').addEventListener('change', async e => {
+    const ficheiro = e.target.files[0];
+    if (!ficheiro) return;
+    e.target.value = '';
+    try {
+      const copia = lerAlunos(await ficheiro.text());
+      if (!confirm(traduzir('Substituir todos os perfis deste ficheiro pela cópia escolhida?'))) return;
+      alunos = copia;
+      indiceAluno = -1;
+      armazenamentoLegivel = true;
+      guardarAlunos();
+      mostrarAlunos();
+    } catch (erro) {
+      console.warn('Cópia inválida.', erro);
+      el('avisoAcademia').textContent = traduzir('Não foi possível restaurar os perfis. Verifica a cópia.');
+    }
+  });
+  el('relatorioAluno').addEventListener('click', () => imprimirAluno('relatorio'));
+  el('certificadoAluno').addEventListener('click', () => imprimirAluno('certificado'));
+  window.addEventListener('afterprint', () => {
+    if (!impressaoAluno) return;
+    impressaoAluno = '';
+    el('fichaImpressao').replaceChildren();
+    el('janelaAcademia').showModal();
+  });
+}
+
+</script>
+<script>
 /* =========================================================================
    app.js — estado, interface e ligação de tudo.
    ========================================================================= */
@@ -3816,12 +5122,15 @@ window.addEventListener('error', e => {
   box.textContent = traduzir('Erro: ') + e.message + '  (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')';
 });
 
+// Antes de preencher os controlos ou ler os planos: a edição de clube só leva o modelo limpo.
+const modeloPortatil = document.currentScript.src ? null : '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const canvas = document.getElementById('court');
 const R = makeRenderer(canvas);
 const tooltip = document.getElementById('tooltip');
 
 /* ------------------------------- ESTADO ---------------------------------- */
 const st = {
+  formato: 'amarela',
   level: 'juvenil',
   surface: 'dura',
   doubles: false,
@@ -3842,6 +5151,7 @@ const st = {
   oppPartner: { x: -2.4, y: 5.0 },
 
   pickedTarget: null,
+  tipoAlvo: 'auto',
   pickedShot: null
 };
 
@@ -3879,7 +5189,7 @@ const SCENARIOS = {
   },
   esticadoEsquerda: {
     label: 'Esticada na esquerda (defesa)',
-    apply: s => { s.hero = { x: -5.0, y: -12.8 }; s.opp = { x: 2.6, y: 11.2 }; s.balance = 'esticado'; }
+    apply: s => { s.hero = { x: -5.0, y: -12.8 }; s.opp = { x: 2.6, y: 11.9 }; s.balance = 'esticado'; }
   },
   bolaCurta: {
     label: 'Bola curta: oportunidade de ataque',
@@ -3912,9 +5222,38 @@ const SCENARIOS = {
   }
 };
 
+function aplicarCenario(chave) {
+  SCENARIOS[chave].apply(st);
+  for (const k of chave === 'pares' ? ['hero', 'opp', 'heroPartner', 'oppPartner'] : ['hero', 'opp'])
+    st[k] = noCampo(st[k], chave === 'pares');
+}
+
+function ativarFormato(formato) {
+  st.formato = formato;
+  COURT = FORMATOS[formato];
+  el('selFormato').value = formato;
+  el('notaFormato').textContent = traduzir('Rede ao centro: ') + numero(COURT.netCenter, 3) + ' m. ' +
+    traduzir('Velocidade e ressalto estimados.') + (escalaFundo() < 1 ? ' ' + traduzir('Pares sem corredores.') : '');
+}
+
+function mudarFormato(formato) {
+  if (formato === st.formato) return;
+  stopRally();
+  const anterior = COURT;
+  const largura = halfWidth(st.doubles);
+  ativarFormato(formato);
+  el('etapaAluno').value = formato;
+  for (const k of ['hero', 'opp', 'heroPartner', 'oppPartner']) {
+    st[k] = { x: st[k].x * halfWidth(st.doubles) / largura, y: st[k].y * COURT.halfLength / anterior.halfLength };
+  }
+  st.pickedTarget = null;
+  recompute();
+}
+
 /* ------------------------ PREENCHER OS CONTROLOS ------------------------- */
 function fillSelect(el, obj, labelKey) {
   const selected = el.value;
+  const personalizada = el === selScenario && el.options.length && !selected;
   el.innerHTML = '';
   for (const k of Object.keys(obj)) {
     const o = document.createElement('option');
@@ -3923,6 +5262,15 @@ function fillSelect(el, obj, labelKey) {
     el.appendChild(o);
   }
   if (selected) el.value = selected;
+  if (personalizada) indicarPosicaoPersonalizada();
+}
+function indicarPosicaoPersonalizada() {
+  if (!selScenario.querySelector('option[value=""]')) {
+    const opcao = new Option(traduzir('Posição personalizada'), '');
+    opcao.disabled = true;
+    selScenario.add(opcao);
+  }
+  selScenario.value = '';
 }
 const selScenario = document.getElementById('selScenario');
 const selLevel = document.getElementById('selLevel');
@@ -3945,7 +5293,7 @@ selScenario.addEventListener('change', () => {
   const sc = SCENARIOS[selScenario.value];
   if (sc) {
     if (selScenario.value !== 'pares') st.doubles = (selMode.value === 'pares');
-    sc.apply(st);
+    aplicarCenario(selScenario.value);
     selMode.value = st.doubles ? 'pares' : 'singulares';
     selBalance.value = st.balance;
     st.pickedTarget = null;
@@ -3953,6 +5301,7 @@ selScenario.addEventListener('change', () => {
   }
 });
 selLevel.addEventListener('change', () => { st.level = selLevel.value; recompute(); });
+document.getElementById('selFormato').addEventListener('change', e => mudarFormato(e.target.value));
 selSurface.addEventListener('change', () => { st.surface = selSurface.value; recompute(); });
 selMode.addEventListener('change', () => {
   st.doubles = selMode.value === 'pares';
@@ -3999,7 +5348,7 @@ chk('chkReply', 'reply'); chk('chkRecovery', 'recovery');
 
 document.getElementById('btnReset').addEventListener('click', () => {
   selScenario.value = 'neutro';
-  SCENARIOS.neutro.apply(st);
+  aplicarCenario('neutro');
   selBalance.value = st.balance;
   st.pickedTarget = null;
   stopRally();
@@ -4123,15 +5472,15 @@ function fillPatternSelect() {
     const og = document.createElement('optgroup');
     og.label = traduzir(g);
     for (const p of PATTERNS) {
-      if (p.grupo !== g) continue;
+      if (p.grupo !== g || !clube.padroes.includes(p.key)) continue;
       const o = document.createElement('option');
       o.value = p.key;
       o.textContent = traduzir(p.label) + ' · ' + traduzir(LEVELS[p.nivel].label).split(' ')[0].toLowerCase();
       og.appendChild(o);
     }
-    selPattern.appendChild(og);
+    if (og.children.length) selPattern.appendChild(og);
   }
-  if (selected) selPattern.value = selected;
+  if (clube.padroes.includes(selected)) selPattern.value = selected;
 }
 
 /* ---------------------- VÍDEOS E REFERÊNCIAS ----------------------------- */
@@ -4218,10 +5567,12 @@ document.getElementById('rallySpeed').addEventListener('change', e => {
 });
 
 window.addEventListener('keydown', e => {
-  if (!modal.classList.contains('hidden') || janelaVideo.open) return;
+  if (!modal.classList.contains('hidden') || document.querySelector('dialog[open]')) return;
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
   if (modoDesenho && teclaQuadro(e)) return;
+  if (e.key === 'Escape' && !rally && desafio) { alternarDesafio(); return; }
+  if (e.key === 'Escape' && !rally && apresentacao) { definirApresentacao(false); return; }
   if (!rally) return;
   if (e.code === 'Space') { e.preventDefault(); rallyPlayPause(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? rallyJumpShot(-1) : setRallyTime(rally.T - FRAME_STEP, true); }
@@ -4270,7 +5621,7 @@ canvas.addEventListener('pointerdown', e => {
   if (!e.isPrimary || e.button !== 0 || dragging || targetPress || (rally && st.view !== '3d')) return;
   const { sx, sy } = canvasPos(e);
   let bestKey = null, bestD = 26;
-  for (const pl of rally ? [] : playersList()) {
+  for (const pl of rally || desafio ? [] : playersList()) {
     const s = R.cam.project({ x: pl.p.x, y: pl.p.y, z: 0 });
     if (!s.visible) continue;
     const d = Math.hypot(s.sx - sx, s.sy - sy);
@@ -4328,6 +5679,7 @@ function finishDrag(e) {
     if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   }
   if (dragging && e.pointerId === draggingPointer) {
+    indicarPosicaoPersonalizada();
     dragging = null;
     draggingPointer = null;
     if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
@@ -4385,18 +5737,18 @@ function pickTarget(sx, sy) {
   const defSign = analysis.ctx.defSign;
   const W = halfWidth(st.doubles);
   if (Math.sign(w.y) !== defSign || Math.abs(w.x) > W + 0.6 || Math.abs(w.y) > COURT.halfLength + 0.6) {
-    st.pickedTarget = null; st.pickedShot = null; renderPanels(); draw(); return;
+    limparAlvo(); return;
   }
   const to = { x: clamp(w.x, -W + 0.1, W - 0.1), y: clamp(w.y, defSign * 0.6, defSign * (COURT.halfLength - 0.1)) };
   if (defSign < 0) to.y = clamp(w.y, -(COURT.halfLength - 0.1), -0.6);
   st.pickedTarget = to;
-  st.pickedShot = bestForTarget(analysis.ctx, to, SHOT_KEYS);
+  avaliarAlvo();
   renderPanels();
   draw();
 }
 
 function hoverInfo(sx, sy) {
-  if (!analysis || rally) { tooltip.classList.add('hidden'); return; }
+  if (!analysis || rally || desafio) { tooltip.classList.add('hidden'); return; }
   const w = R.cam.unproject(sx, sy);
   if (!w) { tooltip.classList.add('hidden'); return; }
   const defSign = analysis.ctx.defSign;
@@ -4596,11 +5948,11 @@ document.getElementById('btnLimparDesenho').addEventListener('click', limparQuad
 function recompute(fast) {
   clampAll();
   analysis = analyse(st, st.perspective === 'hero' ? 'hero' : 'opp', { fast: !!fast });
-  if (st.pickedTarget) {
-    const defSign = analysis.ctx.defSign;
-    if (Math.sign(st.pickedTarget.y) !== defSign) { st.pickedTarget = null; st.pickedShot = null; }
-    else st.pickedShot = bestForTarget(analysis.ctx, st.pickedTarget, SHOT_KEYS);
-  }
+  if (st.pickedTarget && (Math.sign(st.pickedTarget.y) !== analysis.ctx.defSign ||
+      Math.abs(st.pickedTarget.x) > halfWidth(st.doubles) ||
+      Math.abs(st.pickedTarget.y) > COURT.halfLength)) st.pickedTarget = null;
+  if (!st.pickedTarget) st.tipoAlvo = 'auto';
+  avaliarAlvo();
   renderPanels();
   draw();
 }
@@ -4628,21 +5980,22 @@ function draw() {
 
   if (rally) drawRally();
   else if (analysis) desenharAnalise();
-  if (quadro.length) R.drawQuadro(quadro);
+  if (!desafio && quadro.length) R.drawQuadro(quadro);
 }
 
 function desenharAnalise() {
   const a = analysis;
-  if (st.show.heat) R.drawHeat(a.cells);
-  if (st.show.angles) R.drawFan(a.fan);
+  if (!desafio && st.show.heat) R.drawHeat(a.cells);
+  if (!desafio && st.show.angles) R.drawFan(a.fan);
 
   // alvo escolhido pelo utilizador
   if (st.pickedShot) {
     R.drawShot(a.ctx.from, st.pickedShot, '#ffffff', 2.4, [7, 5], null);
   }
+  if (st.pickedTarget) R.drawMarkerX(st.pickedTarget, st.pickedShot ? '#ffd64d' : '#ff5c5c', '');
 
   // 3 melhores jogadas
-  if (st.show.top3) {
+  if (!desafio && st.show.top3) {
     const cols = ['#38d39f', '#4aa8ff', '#b98cff'];
     for (let i = a.top.length - 1; i >= 0; i--) {
       const s = a.top[i];
@@ -4652,12 +6005,13 @@ function desenharAnalise() {
   }
 
   // resposta do adversário + recuperação
-  if (st.show.reply && a.reply) {
+  if (!desafio && !st.pickedTarget && st.show.reply && a.reply) {
     R.drawShot(a.reply.ctx.from, a.reply.shot, '#ff9f43', 2.4, [6, 6], traduzir('resposta'));
     R.drawPlayer(a.reply.ctx.from, 'rgba(255,107,107,.45)', traduzir('onde ele chega'));
   }
-  if (st.show.recovery && a.top.length) {
-    R.drawMarkerX(a.top[0].recovery, '#ffffff', traduzir('recupera aqui'));
+  const referencia = desafio || st.pickedTarget ? st.pickedShot : a.top[0];
+  if (referencia && !semPistas() && (desafio || st.show.recovery)) {
+    R.drawMarkerX(referencia.recovery, '#ffffff', traduzir('recupera aqui'));
   }
 
   // jogadores
@@ -4686,11 +6040,12 @@ function bar(label, val, cls, txt) {
 
 function renderPanels() {
   if (!analysis) return;
+  atualizarTreino();
   const a = analysis;
   const ctx = a.ctx;
   const meuLado = st.perspective === 'hero';
   el('blockBest').querySelector('h2').textContent =
-    meuLado ? traduzir('Melhor jogada agora') : traduzir('Melhor jogada do adversário');
+    meuLado ? traduzir('Sugestão do modelo') : traduzir('Sugestão para o adversário');
 
   if (!a.top.length) {
     el('bestCard').innerHTML = traduzir('<div class="info muted">Posição impossível de atacar — aproxima os jogadores do campo.</div>');
@@ -4724,6 +6079,7 @@ function renderPanels() {
     n.addEventListener('click', () => {
       const s = a.top[+n.dataset.i];
       st.pickedTarget = { x: s.to.x, y: s.to.y };
+      st.tipoAlvo = s.type;
       st.pickedShot = s;
       renderPanels(); draw();
     });
@@ -4775,7 +6131,8 @@ function renderPanels() {
       traduzir('<div class="kv"><span>Comparação com a melhor</span><span>') + numero(p.score - a.top[0].score, 1) + '</span></div>';
   } else {
     el('targetInfo').className = 'info muted';
-    el('targetInfo').textContent = traduzir('Clica num ponto da metade do campo do adversário para analisar esse alvo.');
+    el('targetInfo').textContent = traduzir(st.pickedTarget ? ALVO_INVIAVEL :
+      'Clica num ponto da metade do campo do adversário para analisar esse alvo.');
   }
 }
 
@@ -4827,8 +6184,8 @@ function explain(ctx, b) {
 
 function angleAdvice(ctx, fan) {
   if (fan.widthDeg > 46) return traduzir('Estás bem colocado: tens muito campo para escolher. Aproveita para abrir o adversário.');
-  if (fan.widthDeg > 26) return traduzir('Abertura razoável. O ângulo mais seguro é o cruzado; a linha só se ele estiver claramente do outro lado.');
-  return traduzir('Pouco ângulo disponível — estás longe ou mal colocado. Joga alto, profundo e ao centro para recuperares posição.');
+  if (fan.widthDeg > 26) return traduzir('Compara a diagonal com a linha. Onde tens mais espaço e margem para errar?');
+  return traduzir('Com pouco ângulo, compara o risco de atacar com uma bola ao meio que te dê tempo para recuperar.');
 }
 
 function replyAdvice(a) {
@@ -4851,9 +6208,10 @@ function stepDuration(step) {
 }
 
 function startRally() {
-  if (!analysis) return;
+  if (!analysis || ((desafio || st.pickedTarget) && !st.pickedShot)) return;
   stopRally();
-  beginPlayback(simulatePoint(), { titulo: 'Ponto simulado a partir desta posição' });
+  const estrelas = desafio ? registarDecisao() : undefined;
+  beginPlayback(simulatePoint(), { estrelas, titulo: st.pickedShot ? 'Ponto a partir da tua escolha' : 'Ponto simulado a partir desta posição' });
 }
 
 /** Arranca o leitor com uma sequência já construída (ponto simulado ou padrão). */
@@ -4871,7 +6229,7 @@ function beginPlayback(seq, opts) {
     T: 0, playing: true,
     speed: parseFloat(el('rallySpeed').value) || 0.35,
     last: performance.now(),
-    pattern: opts.pattern || null, titulo: opts.titulo || '',
+    pattern: opts.pattern || null, titulo: opts.titulo || '', desafio: !!desafio, estrelas: opts.estrelas,
     falas: [], proximaFala: 0, aguarda: null, inicioFala: 0, esperaAte: 0, duracaoFala: 1,
     celebracao: null
   };
@@ -4885,6 +6243,7 @@ function beginPlayback(seq, opts) {
   canvas.parentElement.classList.add('com-legenda');
   el('painelAnalise').classList.add('durante-animacao');
   el('notaAnalise').classList.remove('hidden');
+  atualizarTreino();
   updatePlaybackUI();
   loop();
   if (mobileLayout.matches) {
@@ -4906,6 +6265,7 @@ function stopRally() {
   el('painelAnalise').classList.remove('durante-animacao');
   el('notaAnalise').classList.add('hidden');
   el('rallyLog').innerHTML = '';
+  atualizarTreino();
   draw();
 }
 
@@ -5182,7 +6542,9 @@ function renderCoach(at) {
                                                   : traduzir('ele está a preparar o batimento.'));
 
   let conselho;
-  if (restante > 0.05) {
+  if (!noAr && (step.end === 'ganhamos' || step.end === 'perdemos')) {
+    conselho = traduzir('Nesta simulação, a bola entrou e não houve resposta.');
+  } else if (restante > 0.05) {
     conselho = (euDefendo ? traduzir('Tens <b>') : traduzir('Ele tem <b>')) + nt(restante) + traduzir(' s</b> para percorrer <b>') +
       n(s.defNeed) + traduzir(' m</b> — ') + (euDefendo ? traduzir('consegues cobrir ') : traduzir('consegue cobrir ')) + n(s.defReach) + ' m.';
   } else if (s.deficit > 0) {
@@ -5220,7 +6582,7 @@ function simulatePoint() {
   const sim = {
     level: st.level, surface: st.surface, doubles: st.doubles,
     handHero: st.handHero, handOpp: st.handOpp,
-    balance: st.balance, sideForced: 'auto',
+    balance: st.balance, sideForced: st.sideForced,
     hero: { x: st.hero.x, y: st.hero.y },
     opp: { x: st.opp.x, y: st.opp.y },
     heroPartner: { x: st.heroPartner.x, y: st.heroPartner.y },
@@ -5230,13 +6592,15 @@ function simulatePoint() {
   const steps = [];
   for (let k = 0; k < 10; k++) {
     const ctx = buildContext(sim, who);
-    const cells = buildGrid(ctx, 13, 15);
-    const options = topShots(ctx, 4, cells);
-    if (!options.length) { steps.push({ end: 'erro', who, text: traduzir('Sem opções: bola perdida.') }); break; }
-
-    // escolha com alguma aleatoriedade, favorecendo as melhores
-    const weights = options.map(o => Math.exp(o.ev * 3.2));
-    const shot = options[weightedPick(weights)];
+    sim.sideForced = 'auto';
+    const escolhida = k === 0 && !!st.pickedTarget;
+    let shot = escolhida ? st.pickedShot : null;
+    if (escolhida && !shot) return [];
+    if (!shot) {
+      const options = topShots(ctx, 4, buildGrid(ctx, 13, 15));
+      if (!options.length) { steps.push({ end: 'erro', who, text: traduzir('Sem opções: bola perdida.') }); break; }
+      shot = options[weightedPick(options.map(o => Math.exp(o.ev * 3.2)))];
+    }
 
     const from = { x: ctx.from.x, y: ctx.from.y };
     const flight = sampleShotFlight(ctx, shot);
@@ -5246,7 +6610,7 @@ function simulatePoint() {
       heroPartner: { x: sim.heroPartner.x, y: sim.heroPartner.y },
       oppPartner: { x: sim.oppPartner.x, y: sim.oppPartner.y }
     });
-    const step = { who, from, shot, flight, ctx, inOk, pos: snap() };
+    const step = { who, from, shot, flight, ctx, inOk, pos: snap(), escolhida };
     step.posEnd = step.pos;
     if (!inOk) {
       step.end = who === 'hero' ? 'erroNosso' : 'erroDele';
@@ -5266,7 +6630,7 @@ function simulatePoint() {
     // atualizar posições
     const other = who === 'hero' ? 'opp' : 'hero';
     const interPos = { x: clamp(shot.inter.x, -halfWidth(sim.doubles) - 2, halfWidth(sim.doubles) + 2), y: shot.inter.y };
-    sim[who] = moveToward(from, shot.recovery, LEVELS[sim.level].run * (shot.tAvail + 0.3));
+    sim[who] = moveToward(from, shot.recovery, ctx.lvl.run * (shot.tAvail + 0.3));
     sim[other] = interPos;
     step.posEnd = snap();
     sim.balance = counterBalance(shot);
@@ -5279,8 +6643,8 @@ function simulatePoint() {
 
 /** Coloca a campo na posição inicial do padrão e mostra a ficha. */
 function applyPatternSetup(key) {
-  const p = patternByKey(key);
-  if (!p) return null;
+  if (!clube.padroes.includes(key)) return null;
+  const p = padraoNoCampo(patternByKey(key));
   const s = p.setup;
   st.hero = { x: s.hero.x, y: s.hero.y };
   st.opp = { x: s.opp.x, y: s.opp.y };
@@ -5296,6 +6660,7 @@ function applyPatternSetup(key) {
 
   selLevel.value = st.level;
   selSurface.value = st.surface;
+  indicarPosicaoPersonalizada();
   selMode.value = st.doubles ? 'pares' : 'singulares';
   selBalance.value = st.balance;
   selSide.value = 'auto';
@@ -5314,6 +6679,7 @@ function renderPatternInfo(p) {
   box.innerHTML =
     traduzir('<div class="pat-why"><b>Porque funciona:</b> ') + traduzir(p.porque) + '</div>' +
     (p.nota ? '<div class="pat-note">⚠ ' + traduzir(p.nota) + '</div>' : '') +
+    '<p class="exercicio"><b>' + traduzir('No campo') + '</b><br>' + traduzir(p.exercicio) + '</p>' +
     traduzir('<div class="pat-err"><b>Erros comuns:</b><ul>') +
       p.erros.map(e => '<li>' + traduzir(e) + '</li>').join('') + '</ul></div>' +
     '<div class="pat-src">' + traduzir(p.fonte) + '</div>';
@@ -5400,15 +6766,11 @@ function buildPatternSeq(p) {
     sim[other] = { x: clamp(shot.inter.x, -W - 2, W + 2), y: shot.inter.y };
     sim[pres.who] = pres.recuperaEm
       ? { x: pres.recuperaEm.x, y: pres.recuperaEm.y }
-      : moveToward(step.from, shot.recovery, LEVELS[sim.level].run * (shot.tAvail + 0.3));
+      : moveToward(step.from, shot.recovery, ctx.lvl.run * (shot.tAvail + 0.3));
     step.posEnd = snap();
     sim.balance = counterBalance(shot);
   }
 
-  const last = steps[steps.length - 1];
-  if (last && last.shot && p.desfecho && p.desfecho.ganha === true) {
-    last.end = last.who === 'hero' ? 'ganhamos' : 'perdemos';
-  }
   return steps;
 }
 
@@ -5488,10 +6850,10 @@ function renderRallyLog(seq) {
     d.className = 'res lose';
     d.textContent = traduzir('⚠ A sequência não pôde ser completada a partir destas posições.');
   } else if (pat && pat.desfecho) {
-    d.className = 'res' + (pat.desfecho.ganha === false ? ' lose' : '');
-    d.textContent = (pat.desfecho.ganha === true ? '✔ ' : '➜ ') + traduzir(pat.desfecho.texto);
-  } else if (last && last.end && last.end !== 'erro') {
-    const win = last.end === 'ganhamos' || last.end === 'erroDele';
+    d.className = 'res';
+    d.textContent = traduzir('Demonstração: ') + traduzir(pat.desfecho.texto);
+  } else if (last && last.end) {
+    const win = resultadoPonto(seq, null) === 'ganho';
     d.className = 'res' + (win ? '' : ' lose');
     d.textContent = win ? traduzir('✔ Ponto para ti!') : traduzir('✘ Ponto para o adversário.');
   } else {
@@ -5518,7 +6880,10 @@ function loop() {
       } else {
         rally.T = novoT;
         while (rally.falas[rally.proximaFala] && rally.falas[rally.proximaFala].t <= rally.T + 1e-9) rally.proximaFala++;
-        if (rally.T >= rally.total) rally.playing = false;
+        if (rally.T >= rally.total) {
+          rally.playing = false;
+          if (rally.pattern && !rally.seq.some(s => s.end === 'erro')) registarLicao(rally.pattern.key);
+        }
       }
     }
   }
@@ -5598,7 +6963,15 @@ function drawRally() {
 
   if (!calmo && elapsed < 0.3) R.drawSpark(pts[0], elapsed / 0.3);
   if (!calmo && !aterrou) R.drawTrail(pts.slice(Math.max(0, idx - 8), idx + 1));
-  R.drawBall(pts[idx]);
+  if (aterrou && step.inOk && seguinte && seguinte.shot && rally.durs[at.i] > flight.tFlight) {
+    // Ilustrar o ressalto até ao contacto seguinte, sem deslocar a marca da queda real.
+    const u = clamp01(depois / (rally.durs[at.i] - flight.tFlight));
+    const altura = COURT.ressalto * SURFACES[step.ctx.surface].bounce * SHOTS[s.type].bounce;
+    R.drawBall({
+      x: lerp(flight.to.x, seguinte.from.x, u), y: lerp(flight.to.y, seguinte.from.y, u),
+      z: u * seguinte.shot.h0 + altura * u * (1 - u) * 2
+    });
+  } else R.drawBall(pts[idx]);
 
   if (aterrou && flight.outcome === 'net') {
     R.textAt(pts[pts.length - 1], traduzir('REDE'), '#ff5c5c', 14, '#0c1220');
@@ -5623,6 +6996,9 @@ function mudarIdioma(novoIdioma) {
   idioma = novoIdioma;
   document.getElementById('selLanguage').value = idioma;
   traduzirInterface();
+  atualizarClube();
+  preencherFormatos();
+  ativarFormato(st.formato);
   atualizarPaineis();
   fillSelect(selScenario, SCENARIOS);
   fillSelect(selLevel, LEVELS);
@@ -5632,6 +7008,7 @@ function mudarIdioma(novoIdioma) {
   renderPatternInfo(patternByKey(selPattern.value));
   preencherPancadasRecurso();
   mostrarRecurso();
+  preencherPancadasTreino();
   tooltip.classList.add('hidden');
   document.querySelectorAll('.btn.ico').forEach(button => button.setAttribute('aria-label', button.title));
   document.querySelectorAll('#rallySpeed option').forEach(option => {
@@ -5659,7 +7036,11 @@ function mudarIdioma(novoIdioma) {
   }
 }
 document.getElementById('selLanguage').addEventListener('change', e => mudarIdioma(e.target.value));
-SCENARIOS.neutro.apply(st);
+iniciarTreino();
+iniciarAulas();
+iniciarAcademia();
+iniciarClube();
+aplicarCenario('neutro');
 renderPatternInfo(patternByKey(selPattern.value));
 preencherPancadasRecurso();
 mostrarRecurso();
