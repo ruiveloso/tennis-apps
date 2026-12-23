@@ -565,6 +565,184 @@ body.modal-open{overflow:hidden}
   .barra-treino select{flex:1 1 130px;max-width:100%}
   #mensagemTreino{order:-1;flex-basis:100%}
 }
+/* Entrada e biblioteca */
+[hidden]{display:none!important}
+body:not([data-ecra="avancada"]) .topbar-actions>.btn:not(#btnTour,#vistaRapida,#maisCampo),
+body:not([data-ecra="campo"]) :is(#tituloCampo,#vistaRapida,#maisCampo,#acoesCampo,#painelCampo),
+[data-ecra="inicio"] #btnInicio,
+body:is([data-ecra="campo"],[data-ecra="avancada"]) #portal,
+body:not([data-ecra="campo"],[data-ecra="avancada"]) .layout{display:none}
+body:not([data-ecra="avancada"]) .topbar{
+  height:64px;flex-wrap:nowrap;gap:10px;justify-content:space-between;padding:8px 16px
+}
+body:not([data-ecra="avancada"]) .brand{display:flex;flex:1}
+body:not([data-ecra="avancada"]) .topbar-actions{flex-wrap:nowrap}
+body:not([data-ecra="avancada"]) :is(.btn,select){min-height:44px}
+#portal{
+  height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:auto;
+  background:radial-gradient(ellipse at 12% 4%,#12343e88,transparent 56%),
+    radial-gradient(ellipse at 90% 90%,#192d5477,transparent 60%)
+}
+.pagina{max-width:900px;margin:auto;padding:clamp(20px,6vh,68px) 28px 36px}
+.pagina h2{margin:0 0 24px;font-size:clamp(24px,3.6vw,36px);letter-spacing:-.035em;outline:none;overflow-wrap:anywhere}
+#boasVindasInicio{margin:0 0 12px;white-space:pre-wrap;color:var(--accent);overflow-wrap:anywhere}
+#boasVindasInicio:empty{display:none}
+.escolhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.escolhas button{
+  --tom:var(--accent);display:grid;grid-template-columns:1fr auto;align-content:center;gap:6px;
+  background:linear-gradient(115deg,#19283e,#142037);border:1px solid #334867;border-radius:18px;
+  padding:22px 26px;min-height:116px;text-align:left;color:var(--txt);font:inherit;cursor:pointer
+}
+.escolhas button:nth-child(2){--tom:#ffd16b}
+.escolhas button:nth-child(3){--tom:var(--accent2)}
+.escolhas button:nth-child(4){--tom:#bfabff}
+.escolhas button::after{content:"→";grid-column:2;grid-row:1;align-self:center;color:var(--tom);font-size:22px}
+.escolhas button:hover,.escolhas button:focus-visible{border-color:var(--tom);background:#1b3047}
+.escolhas svg{width:42px;height:42px;stroke:var(--tom);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.escolhas strong{font-size:21px;grid-column:1}
+.escolhas span{color:#b7c7de;grid-column:1/-1;line-height:1.45}
+.atalhos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.atalhos .btn,#recentes .btn{overflow-wrap:anywhere;max-width:100%}
+#retomar,.sugestao b{color:var(--accent)}
+.sugestao{background:linear-gradient(120deg,#123538,#162944);padding:22px;border:1px solid #345d66;border-radius:16px;line-height:1.5}
+.sugestao h3{margin:8px 0;font-size:20px}
+#catalogo details{margin-top:10px;background:var(--panel);border-radius:12px;padding:0 12px}
+#catalogo summary{padding:16px 4px;font-size:16px;font-weight:600;cursor:pointer}
+#catalogo .btn{text-align:left;padding:12px}
+#catalogo small{display:block;color:#b7c7de;margin:6px 0 0 14px}
+#folha{
+  width:min(480px,96vw);max-height:90vh;max-height:90dvh;background:var(--panel);color:var(--txt);
+  border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden
+}
+#folha[open]{display:flex;flex-direction:column}
+#folha::backdrop{background:#040b18a8}
+#conteudoFolha{line-height:1.5;padding-top:12px;overflow-wrap:anywhere}
+#conteudoFolha .field span,#conteudoFolha .hint{font-size:13px}
+#conteudoFolha .wide,#conteudoFolha select{margin-bottom:8px}
+#conteudoFolha .checks{margin-bottom:14px}
+#conteudoFolha .language-field{display:flex;justify-content:space-between}
+#conteudoFolha .btn[aria-pressed=true],#painelCampo [aria-pressed=true]{background:var(--accent2);color:#06121f}
+@media(prefers-reduced-motion:no-preference){
+  .escolhas button{transition:background .18s,border-color .18s}
+  #folha[open],.pagina:not([hidden]){animation:entrada .18s ease-out}
+  @keyframes entrada{from{opacity:.4;transform:translateY(10px)}}
+}
+
+/* O campo e as ações partilham a altura disponível, sem deslocar a página. */
+body[data-ecra="campo"]{overflow:hidden;--topo:60px}
+body[data-ecra="campo"] .topbar{height:var(--topo);min-height:0;gap:8px}
+body[data-ecra="campo"] .topbar .btn{min-width:44px}
+body[data-ecra="campo"] :is(.brand,.topbar .language-field,#btnTour,.layout>.panel,
+.court-tools,.court-area>#cameraControls,.court-area>#simulationBlock,#barraLeitor,#barraTreino,.legend),
+.a-perguntar #painelCampo .legenda{display:none}
+#tituloCampo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+body[data-ecra="campo"] .layout{
+  height:calc(100vh - var(--topo));height:calc(100dvh - var(--topo));padding:12px;
+  display:block;overflow:hidden
+}
+[data-ecra="campo"] .court-area{
+  display:grid;height:100%;grid-template-columns:minmax(0,1fr) clamp(324px,29vw,390px);
+  grid-template-rows:auto minmax(0,1fr);gap:10px;overflow:hidden
+}
+#acoesCampo,.court-area>#barraDesenho{grid-column:1;grid-row:1}
+#acoesCampo{display:flex;gap:6px;min-width:0}
+#acoesCampo .btn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#situacaoRapida{flex:1;text-align:left}
+#situacaoRapida::after{content:" ▾"}
+body[data-ecra="campo"] .court-area .court-wrap{
+  grid-column:1;grid-row:2;height:auto;min-height:0;min-width:0
+}
+#painelCampo{
+  grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:10px;justify-content:center;
+  justify-content:safe center;overflow:auto;min-width:0;min-height:0;padding:14px;
+  border:1px solid var(--line);border-radius:16px;background:var(--panel)
+}
+#painelCampo>*{flex:none}
+#painelCampo :is(#acoesDecisao,#acoesEnsino,#acoesLeitor,#ferramentasCampo){
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap
+}
+#painelCampo>div:empty,
+#painelCampo>div:has(button):not(:has(button:not([hidden]))){display:none}
+#painelCampo .btn{padding:7px 10px;min-width:44px;flex:auto}
+#painelCampo #jogarCampo{flex-basis:100%;font-size:16px}
+#contextoCampo{font-weight:700;color:var(--accent2);font-size:16px;overflow-wrap:anywhere}
+#resumoCampo{line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+#resumoCampo strong{display:block;margin-top:8px;color:var(--good)}
+#painelCampo .legenda{
+  position:static;display:flex;flex-direction:column;height:auto;align-items:stretch;margin:0;padding:10px
+}
+#painelCampo .leg-avatar{display:none}
+#painelCampo .leg-acoes{flex-direction:row}
+#painelCampo .leg-corpo{height:auto}
+#painelCampo .leg-texto{height:auto;max-height:24vh;overflow:auto;font-size:16px}
+#painelCampo .leg-txt{display:inline}
+#painelCampo #ferramentasCampo{border-top:1px solid var(--line);padding-top:10px}
+#painelCampo #ferramentasCampo .btn{padding:6px;font-size:12px}
+@media(max-width:760px){
+  body:not([data-ecra="avancada"]) .topbar{padding:6px 10px;gap:6px}
+  body:not([data-ecra="avancada"]) :is(.brand p,.language-field span){display:none}
+  body:not([data-ecra="avancada"]) .brand h1{font-size:14px;white-space:normal;line-height:1.15;max-height:3.45em;overflow-wrap:anywhere}
+  body:not([data-ecra="avancada"]) .topbar .language-field select{max-width:96px;font-size:13px}
+  body:not([data-ecra="avancada"]) .topbar .btn{padding:6px 9px;font-size:12px}
+  body:not([data-ecra="avancada"],[data-ecra="inicio"]) .topbar .brand{display:none}
+  .pagina{padding:20px 14px}
+  .pagina h2{margin-bottom:16px}
+  .escolhas{grid-template-columns:minmax(0,1fr);gap:10px}
+  .escolhas button{padding:14px 16px;min-height:80px;gap:3px 12px;border-radius:14px}
+  .escolhas strong{font-size:18px}
+  .escolhas span{font-size:13px}
+  #inicio .escolhas button{grid-template-columns:36px 1fr auto}
+  #inicio .escolhas button::after{grid-column:3;grid-row:1/3}
+  #inicio .escolhas svg{grid-row:1/3;align-self:center;width:34px;height:34px;margin:0}
+  #inicio .escolhas :is(strong,span){grid-column:2}
+  .atalhos .btn{flex:auto;padding:6px}
+  #folha{width:100%;max-width:none;margin:auto auto 0;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:840px) and (orientation:portrait), (max-width:519px){
+  body[data-ecra="campo"]{--topo:56px}
+  body[data-ecra="campo"] .layout{padding:4px 8px max(6px,env(safe-area-inset-bottom))}
+  [data-ecra="campo"] .court-area{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px}
+  #painelCampo{grid-column:1;grid-row:3;gap:5px;padding:5px;border:none;max-height:51dvh}
+  #painelCampo :is(#acoesDecisao,#acoesEnsino,#acoesLeitor,#ferramentasCampo){gap:3px}
+  #painelCampo .btn,#painelCampo #ferramentasCampo .btn,#acoesCampo .btn{font-size:12px;padding:5px 6px}
+  #painelCampo #jogarCampo{flex-basis:auto;font-size:13px}
+  #painelCampo #ferramentasCampo{padding-top:4px}
+  #resumoCampo,#contextoCampo{font-size:14px;line-height:1.3}
+  #painelCampo .legenda{flex-direction:row;gap:6px;padding:6px}
+  #painelCampo .leg-acoes{flex-direction:column}
+  #painelCampo .leg-txt{display:none}
+  #painelCampo .leg-texto{font-size:14px;max-height:14dvh}
+}
+@media(max-height:520px) and (min-width:520px){
+  body[data-ecra="campo"]{--topo:50px}
+  body[data-ecra="campo"] .layout{padding:3px 6px}
+  [data-ecra="campo"] .court-area{grid-template-columns:minmax(0,1fr) min(45%,350px);gap:4px}
+  #painelCampo{padding:5px;gap:4px}
+  #painelCampo .btn,#painelCampo #ferramentasCampo .btn{font-size:12px;padding:4px 6px}
+  #painelCampo #jogarCampo{flex-basis:auto;font-size:13px}
+  #painelCampo .legenda{padding:5px;gap:4px}
+  #painelCampo .leg-texto,#resumoCampo,#contextoCampo{font-size:13px;line-height:1.3}
+  #painelCampo #ferramentasCampo{padding-top:3px}
+  [data-ecra="campo"] .barra-desenho{flex-wrap:nowrap;overflow-x:auto;padding:4px}
+  [data-ecra="campo"] .barra-desenho .grupo{flex:none;flex-wrap:nowrap}
+  [data-ecra="campo"] .barra-desenho :is(.rotulo,.dica-desenho){display:none}
+  #inicio .escolhas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inicio .escolhas button{padding:10px;gap:4px 8px}
+  #inicio .escolhas span{grid-column:1/-1}
+  #inicio .escolhas svg{grid-row:1;width:26px;height:26px}
+  #inicio .escolhas button::after{grid-row:1}
+  #inicio{padding-top:10px}
+  #inicio h2{margin-bottom:10px;font-size:21px}
+}
+@media(max-height:400px) and (min-width:520px){
+  #painelCampo .legenda{flex-direction:row;align-items:center}
+  #painelCampo .leg-acoes{flex-direction:column}
+  #painelCampo .leg-txt,#painelCampo .leg-pontos{display:none}
+  #painelCampo .leg-texto{max-height:60px}
+  #painelCampo #acoesLeitor .btn{padding-inline:3px}
+  #painelCampo #acoesEnsino .btn{padding-inline:5px}
+  #painelCampo #ferramentasCampo .btn{padding-inline:3px;font-size:11px}
+}
 @media print{
   html,body{height:auto;overflow:visible;color:#111;background:white}
   body>*:not(#fichaImpressao){display:none!important}
@@ -576,9 +754,10 @@ body.modal-open{overflow:hidden}
 
 </style>
 </head>
-<body>
+<body data-ecra="inicio">
 
 <header class="topbar">
+  <button id="btnInicio" class="btn ghost" data-ir="inicio">← Início</button>
   <div class="brand">
     <img id="logoClube" alt="" hidden>
     <span class="ball"></span>
@@ -587,10 +766,12 @@ body.modal-open{overflow:hidden}
       <p>Onde bater, com que efeito e porquê — passo a passo.</p>
     </div>
   </div>
+  <strong id="tituloCampo"></strong>
   <div class="topbar-actions">
+    <button id="vistaRapida" class="btn" aria-label="Alternar entre 2D e 3D">3D</button>
     <button id="btnDesafio" class="btn primary" aria-pressed="false">Desafio</button>
     <button id="btnApresentar" class="btn" aria-pressed="false">Apresentar</button>
-    <button id="btnAulas" class="btn" aria-haspopup="dialog">Aulas</button>
+    <button id="btnAulas" class="btn" aria-haspopup="dialog">Planos de aula</button>
     <button id="btnAcademia" class="btn" aria-haspopup="dialog">Academia</button>
     <label class="language-field">
       <span>Idioma</span>
@@ -601,8 +782,62 @@ body.modal-open{overflow:hidden}
     </label>
     <button id="btnTour" class="btn ghost">Como usar</button>
     <button id="btnReset" class="btn ghost">Reiniciar posições</button>
+    <button id="maisCampo" class="btn" data-folha="mais" aria-label="Mais opções">•••</button>
   </div>
 </header>
+
+<div id="portal">
+  <section id="inicio" class="pagina">
+    <p id="boasVindasInicio"></p>
+    <h2>O que queres fazer hoje?</h2>
+    <div class="escolhas">
+      <button data-ir="aprender">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10q10-4 20 3 10-7 20-3v27q-10-4-20 3-10-7-20-3zM24 13v27M10 18l8 2m-8 6 8 2m12-8 8-2m-8 10 8-2"/></svg>
+        <strong>Aprender</strong><span>Vê uma jogada passo a passo.</span>
+      </button>
+      <button data-ir="praticar">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="25" r="19"/><circle cx="23" cy="25" r="11"/><path d="M23 25 43 5m-8 8V6m0 7h7"/><circle cx="23" cy="25" r="2"/></svg>
+        <strong>Praticar</strong><span>Joga três desafios e ganha estrelas.</span>
+      </button>
+      <button data-ir="explorar">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 6h38v36H5zM5 24h38M12 6v36M36 6v36M12 15h24M12 33h24M24 15v18"/><path d="m14 37 19-26m-8 3 8-3v8"/></svg>
+        <strong>Explorar</strong><span>Move os jogadores e testa as tuas ideias.</span>
+      </button>
+      <button data-ir="treinador">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 9H8v34h32V9h-8M16 5h16v9H16zM18 31l12-11m-7 0h7v7"/><circle cx="16" cy="33" r="3"/><path d="m29 32 5 5m0-5-5 5"/></svg>
+        <strong>Treinador</strong><span>Prepara aulas e acompanha os alunos.</span>
+      </button>
+    </div>
+    <div class="atalhos">
+      <button class="btn" id="retomar" hidden></button>
+      <button class="btn ghost" data-ir="guia">Primeira jogada · Guia rápido</button>
+      <button class="btn ghost" data-ir="avancada">Vista avançada</button>
+    </div>
+  </section>
+  <section id="aprender" class="pagina" hidden>
+    <h2 id="tituloLicoes">Lições de estratégia</h2>
+    <div class="atalhos"><button class="btn" data-gestao="alunos">O meu progresso</button>
+      <button class="btn" data-folha="bola"></button></div>
+    <article class="sugestao">
+      <b>Recomendado para ti</b>
+      <h3 id="nomeLicao"></h3><p id="ideiaLicao"></p>
+      <button id="iniciarLicao" class="btn primary">▶ Ver demonstração</button>
+    </article>
+    <div id="catalogo"></div>
+  </section>
+  <section id="treinador" class="pagina" hidden>
+    <h2>Área do treinador</h2>
+    <div class="escolhas">
+      <button data-gestao="planos"><strong>Preparar aula</strong><span>Guardar e organizar jogadas</span></button>
+      <button data-ir="aula"><strong>Dar aula</strong><span>Demonstrar e perguntar ao aluno</span></button>
+      <button data-ir="quadro"><strong>Quadro tático</strong><span>Desenhar no campo</span></button>
+      <button data-gestao="alunos"><strong>Alunos e progresso</strong><span>Avaliações, tarefas e certificados</span></button>
+      <button data-ir="avancada"><strong>Análise</strong><span>Vista avançada</span></button>
+      <button data-gestao="clube"><strong>O meu clube</strong><span>Identidade e programa de treino</span></button>
+    </div>
+    <div id="recentes"></div>
+  </section>
+</div>
 
 <main class="layout">
 
@@ -610,8 +845,8 @@ body.modal-open{overflow:hidden}
   <aside id="painelOpcoes" class="panel left" aria-label="Cenário e opções">
     <button id="btnSettings" class="btn settings-toggle" aria-expanded="false" aria-controls="settingsContent">Cenário e opções</button>
     <div id="settingsContent" class="settings-content">
-    <section class="block">
-      <h2>Cenário</h2>
+    <section class="block" id="situacao">
+      <h2>Situação de jogo</h2>
       <label class="field">
         <span>Campo e bola</span>
         <select id="selFormato" aria-describedby="notaFormato"></select>
@@ -684,7 +919,7 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="checks">
         <label><input type="checkbox" id="chkHeat" checked> Mapa de decisão (zonas boas/más)</label>
-        <label><input type="checkbox" id="chkAngles" checked> Leque de ângulos disponíveis</label>
+        <label><input type="checkbox" id="chkAngles" checked> Mostrar ângulos</label>
         <label><input type="checkbox" id="chkTop3" checked> 3 melhores jogadas</label>
         <label><input type="checkbox" id="chkReply" checked> Resposta provável do adversário</label>
         <label><input type="checkbox" id="chkRecovery" checked> Posição de recuperação</label>
@@ -725,7 +960,7 @@ body.modal-open{overflow:hidden}
     <section class="block" id="simulationBlock">
       <h2>Simular</h2>
       <p class="hint">Escolhe um alvo para começar com a tua jogada. Sem alvo, o simulador escolhe. A execução pode variar.</p>
-      <button id="btnRally" class="btn primary wide">▶ Simular o ponto</button>
+      <button id="btnRally" class="btn primary wide">▶ Jogar o ponto</button>
 
       <div id="playback" class="playback hidden">
         <div id="pbTitle" class="pb-title"></div>
@@ -752,7 +987,7 @@ body.modal-open{overflow:hidden}
           </label>
           <button id="btnStop" class="btn ghost">■ Terminar</button>
         </div>
-        <label class="pb-licao"><input id="chkLicao" type="checkbox" checked> Pausar para explicar (modo lição)</label>
+        <label class="pb-licao"><input id="chkLicao" type="checkbox" checked> Explicar passo a passo</label>
         <div id="coachBox" class="coach"></div>
         <p class="hint tiny">Teclas: <b>espaço</b> pausa · <b>←</b>/<b>→</b> instante a instante ·
           <b>Shift</b>+<b>←</b>/<b>→</b> pancada a pancada. Clica numa linha do registo para saltar para essa pancada.</p>
@@ -764,6 +999,11 @@ body.modal-open{overflow:hidden}
 
   <!-- ===================== CENTRO ===================== -->
   <section class="court-area">
+    <div id="acoesCampo">
+      <button class="btn" id="situacaoRapida" data-folha="jogadores"></button>
+      <button class="btn" data-folha="bola"></button>
+      <button class="btn" id="saltarGuia" hidden>Saltar guia</button>
+    </div>
     <div class="court-tools">
       <div class="panel-controls" role="group" aria-label="Painéis laterais">
         <button id="btnPainelOpcoes" class="btn ghost" aria-expanded="true" aria-controls="painelOpcoes">Recolher opções</button>
@@ -836,7 +1076,7 @@ body.modal-open{overflow:hidden}
       <div id="mensagemTreino" role="status"></div>
       <select id="selPancada" aria-label="Pancada"></select>
       <button class="btn" id="btnLimparAlvo">Limpar alvo</button>
-      <button class="btn primary" id="btnJogar">▶ Jogar</button>
+      <button class="btn primary" id="btnJogar">▶ Jogar o ponto</button>
       <button class="btn" id="btnEnsinar"></button>
     </div>
     <div class="legend">
@@ -847,6 +1087,37 @@ body.modal-open{overflow:hidden}
       <span><i class="swatch bad"></i> zona arriscada</span>
       <span class="grow"></span>
       <span class="tip">Arrasta os jogadores. Toca na metade do campo do adversário para testar um alvo. Em 3D, arrasta o espaço livre para rodar a vista.</span>
+    </div>
+    <div id="painelCampo">
+      <div id="contextoCampo"></div>
+      <div id="resumoCampo" role="status"></div>
+      <div id="acoesDecisao">
+        <button class="btn" id="sugestaoCampo" aria-pressed="false">Ver sugestão</button>
+        <button class="btn" id="pistaCampo">Dica</button>
+        <button class="btn" id="compararCampo" data-folha="comparar">Comparar</button>
+        <button class="btn" id="pancadaCampo" data-folha="pancada">Pancada</button>
+        <button class="btn primary" id="jogarCampo">▶ Jogar o ponto</button>
+      </div>
+      <div id="acoesLeitor">
+        <button class="btn" id="voltarPasso" aria-label="Pancada anterior">⏮</button>
+        <button class="btn" id="avancarPasso" aria-label="Pancada seguinte">⏭</button>
+        <button class="btn" id="velocidadeCampo" data-folha="leitor"></button>
+        <button class="btn" id="terminarCampo">Terminar</button>
+      </div>
+      <div id="acoesEnsino">
+        <button class="btn" id="perguntar">Perguntar ao aluno</button>
+        <button class="btn" id="revelar">Revelar</button>
+        <button class="btn" id="continuarPonto">Retomar</button>
+        <button class="btn" id="verLicao" data-folha="licao">Lição</button>
+        <button class="btn" id="verMotivo" data-folha="motivo">Ver porquê</button>
+        <button class="btn primary" id="proximaMissao">Seguinte →</button>
+      </div>
+      <div id="ferramentasCampo">
+        <button class="btn ghost" data-folha="jogadores">Jogadores</button>
+        <button class="btn ghost" data-folha="camadas">Camadas</button>
+        <button class="btn ghost" id="desenhoCampo" aria-pressed="false">Desenhar</button>
+        <button class="btn ghost" data-folha="analise">Análise</button>
+      </div>
     </div>
   </section>
 
@@ -875,15 +1146,19 @@ body.modal-open{overflow:hidden}
     </section>
 
     <section class="block" id="blockTarget">
-      <h2>Alvo que escolheste</h2>
+      <h2>A tua jogada</h2>
       <div id="targetInfo" class="info muted">Clica num ponto da metade do campo do adversário para analisar esse alvo.</div>
     </section>
   </aside>
 </main>
+<dialog id="folha" aria-labelledby="tituloFolha">
+  <div class="video-header"><h2 id="tituloFolha"></h2><button class="btn" id="fecharFolha">Fechar</button></div>
+  <div class="conteudo-aulas" id="conteudoFolha"></div>
+</dialog>
 <article id="fichaImpressao"></article>
 <dialog id="janelaAcademia" aria-labelledby="tituloAcademia">
   <div class="modal-header">
-    <h2 id="tituloAcademia">Academia</h2>
+    <h2 id="tituloAcademia">Alunos e progresso</h2>
     <button class="btn" id="fecharAcademia">Fechar</button>
   </div>
   <div class="segmentos-academia">
@@ -995,8 +1270,9 @@ body.modal-open{overflow:hidden}
     <div class="modal-content" tabindex="0" role="region" aria-label="Instruções do simulador">
     <p id="saudacaoClube" hidden></p>
     <ol>
-      <li>Em Academia, cria um perfil ou joga sem registo. Escolhe a cor da bola, treina as três missões e acompanha as estrelas. Em Clube, personaliza as lições e as fichas.</li>
-      <li>Usa os botões junto ao campo para recolher ou mostrar cada painel lateral. Na vista aérea 2D, escolhe Vertical ou Horizontal sem alterar a jogada.</li>
+      <li>Em Aprender, vê uma lição e escolhe Experimentar para decidir onde bater. Em Explorar, toca no campo e compara a tua jogada com a sugestão.</li>
+      <li>Em Treinador, abre Alunos e progresso para criar um perfil ou joga sem registo. Em O meu clube, personaliza as lições e as fichas.</li>
+      <li>Na Vista avançada, usa os botões junto ao campo para recolher ou mostrar cada painel lateral. Na vista aérea 2D, escolhe Vertical ou Horizontal sem alterar a jogada.</li>
       <li><b>Arrasta os jogadores</b> pelo campo. O círculo azul és tu, o vermelho é o adversário.</li>
       <li>O <b>mapa de cores</b> na metade do campo do adversário mostra onde vale a pena bater: verde = boa decisão, vermelho = arriscada.</li>
       <li>As <b>setas</b> mostram as 3 melhores jogadas com a percentagem de bola dentro e a probabilidade de fazer ponto.</li>
@@ -1009,14 +1285,14 @@ body.modal-open{overflow:hidden}
       <li><b>✏️ Desenhar</b> transforma o campo num quadro: caneta, seta, círculo, borracha e cores.
         Os desenhos ficam presos ao campo, mesmo ao mudar de vista, até carregares em Limpar tudo.</li>
       <li>Escolhe um alvo e uma pancada. Carrega em Jogar para testar a tua escolha ou limpa o alvo para deixar o simulador decidir.</li>
-      <li>Em Desafio, escolhe onde jogar sem ver as sugestões. Em Apresentar, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.</li>
-      <li>Em Aulas, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.</li>
+      <li>Em Praticar, escolhe onde jogar sem ver as sugestões. Em Modo apresentação, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.</li>
+      <li>Em Planos de aula, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.</li>
       <li><b>Modo treinador:</b> durante o ponto podes <b>fazer uma pausa</b>, arrastar a barra de reprodução e andar
         <b>instante a instante</b> (◀ ▶) ou <b>pancada a pancada</b> (⏪ ⏩). Em cada momento a caixa azul
         explica o que está a acontecer: quem bate, quanto tempo falta ao adversário e quantos metros
         tem de correr. Atalhos: <b>espaço</b>, <b>←</b>/<b>→</b> e <b>Shift</b>+<b>←</b>/<b>→</b>.</li>
       <li><b>Padrões de jogo:</b> escolhe uma jogada documentada (cruzado por defeito, serviço +1,
-        direita invertida, aproximação pela linha, balão defensivo…) e carrega em <b>Ensinar este padrão</b>.
+        direita invertida, aproximação pela linha, balão defensivo…) e carrega em <b>▶ Ver demonstração</b>.
         O simulador coloca os jogadores, executa a sequência correta pancada a pancada, explica o que
         se está a ensinar em cada uma e <b>compara o que o padrão manda com o que o modelo escolheria</b>.</li>
     </ol>
@@ -1050,6 +1326,46 @@ body.modal-open{overflow:hidden}
 <script>
 /* Textos de apresentação; as chaves do modelo e as coordenadas não são traduzidas. */
 const TEXTOS_EN = {
+  '3D': '3D',
+  'Mostrar ângulos': 'Show angles',
+  '← Início': '← Home', 'Mais opções': 'More options', 'Alternar entre 2D e 3D': 'Switch between 2D and 3D',
+  'O que queres fazer hoje?': 'What would you like to do today?',
+  'Aprender': 'Learn', 'Vê uma jogada passo a passo.': 'Watch a play step by step.',
+  'Praticar': 'Practise', 'Joga três desafios e ganha estrelas.': 'Play three challenges and earn stars.',
+  'Explorar': 'Explore', 'Move os jogadores e testa as tuas ideias.': 'Move the players and try your ideas.',
+  'Treinador': 'Coach', 'Prepara aulas e acompanha os alunos.': 'Plan lessons and track player progress.',
+  'Primeira jogada · Guia rápido': 'First shot · Quick tour', 'Vista avançada': 'Advanced view',
+  'Lições de estratégia': 'Strategy lessons', 'O meu progresso': 'My progress',
+  'Recomendado para ti': 'Recommended for you', '▶ Ver demonstração': '▶ Watch demo',
+  'Área do treinador': 'Coach tools', 'Preparar aula': 'Plan a lesson',
+  'Guardar e organizar jogadas': 'Save and organise plays', 'Dar aula': 'Teach a lesson',
+  'Demonstrar e perguntar ao aluno': 'Demonstrate and ask the player',
+  'Quadro tático': 'Tactics board', 'Desenhar no campo': 'Draw on the court',
+  'Alunos e progresso': 'Players and progress', 'Avaliações, tarefas e certificados': 'Assessments, tasks and certificates',
+  'Análise': 'Analysis', 'O meu clube': 'My club', 'Identidade e programa de treino': 'Branding and training programme',
+  'Planos de aula': 'Lesson plans', 'Situação de jogo': 'Game situation', '▶ Jogar o ponto': '▶ Play the point',
+  'Explicar passo a passo': 'Explain step by step', 'Saltar guia': 'Skip tour',
+  'Ver sugestão': 'Show suggestion', 'Ocultar sugestão': 'Hide suggestion', 'Dica': 'Hint',
+  'Comparar': 'Compare', 'Terminar': 'Finish', 'Perguntar ao aluno': 'Ask player',
+  'Revelar': 'Reveal', 'Retomar': 'Resume', 'Lição': 'Lesson', 'Ver porquê': 'See why',
+  'Seguinte →': 'Next →', 'Camadas': 'Layers', 'Desenhar': 'Draw', 'A tua jogada': 'Your shot',
+  'Limpo': 'Clean', 'Aprendizagem': 'Learning', 'Tático': 'Tactical', 'Avançado': 'Advanced',
+  'Personalizado': 'Custom', 'Primeira jogada': 'First shot', 'Jogada sugerida': 'Suggested shot',
+  'As estrelas contam as tuas decisões, não os pontos ganhos.': 'Stars reward your decisions, not points won.',
+  'Uma estrela pelo objetivo, outra pela margem e outra pela recuperação.': 'One star for the goal, one for margin and one for recovery.',
+  'Recorde': 'Personal best', 'Treino concluído!': 'Practice complete!', 'Ver resultado': 'See result',
+  'Afasta o alvo das linhas para teres mais margem.': 'Aim further from the lines for more margin.',
+  'Cuidado com o espaço que deixas livre.': 'Watch the space you leave open.',
+  'Boa pressão! Prepara a próxima bola.': 'Good pressure! Get ready for the next ball.',
+  'Boa margem para manter a troca.': 'Good margin to keep the rally going.',
+  'Experimentar': 'Try it', 'Terminar desenho': 'Finish drawing', 'Onde jogarias?': 'Where would you play?',
+  'Demonstração': 'Demo', 'Toca na metade oposta ao jogador que bate.': 'Tap the half opposite the hitter.',
+  'Alvo escolhido. Joga para descobrir o resultado.': 'Target selected. Play to see the result.',
+  'Toca onde queres jogar.': 'Tap where you want to play.',
+  'Vê o ponto e descobre como melhorar.': 'Watch the point and see how to improve.',
+  'Agora joga o ponto.': 'Now play the point.', 'Arrasta o jogador azul.': 'Drag the blue player.',
+  'Arrasta os jogadores ou toca no campo para escolher um alvo.': 'Drag the players or tap the court to choose a target.',
+  'Reprodução': 'Playback', 'Modo apresentação': 'Presentation mode',
   'Simulador de Estratégia de Ténis': 'Tennis Strategy Simulator',
   'Onde bater, com que efeito e porquê — passo a passo.': 'Where to hit, which spin to use and why — step by step.',
   'Idioma': 'Language',
@@ -1066,8 +1382,10 @@ const TEXTOS_EN = {
   'Vista aérea': 'Overhead view',
   'Vertical': 'Vertical',
   'Horizontal': 'Horizontal',
-  'Usa os botões junto ao campo para recolher ou mostrar cada painel lateral. Na vista aérea 2D, escolhe Vertical ou Horizontal sem alterar a jogada.':
-    'Use the buttons beside the court to collapse or show each side panel. In the 2D overhead view, choose Vertical or Horizontal without changing the play.',
+  'Em Aprender, vê uma lição e escolhe Experimentar para decidir onde bater. Em Explorar, toca no campo e compara a tua jogada com a sugestão.':
+    'In Learn, watch a lesson and select Try it to decide where to hit. In Explore, tap the court and compare your shot with the suggestion.',
+  'Na Vista avançada, usa os botões junto ao campo para recolher ou mostrar cada painel lateral. Na vista aérea 2D, escolhe Vertical ou Horizontal sem alterar a jogada.':
+    'In Advanced view, use the buttons beside the court to collapse or show each side panel. In the 2D overhead view, choose Vertical or Horizontal without changing the play.',
   'Cenário': 'Scenario',
   'Situação pré-definida': 'Preset situation',
   'Nível de jogo': 'Playing level',
@@ -1463,7 +1781,7 @@ Object.assign(TEXTOS_EN, {
   'Alterações só nesta sessão. Exporta o plano antes de fechar.': 'Changes are only available in this session. Export the plan before closing.',
   'Não foi possível ler o plano local. Exporta as novas jogadas antes de fechar.': 'Could not read the local plan. Export new plays before closing.',
   'Não foi possível importar. Escolhe um plano de ténis válido até 2 MB.': 'Import failed. Choose a valid tennis plan up to 2 MB.',
-  'Em Aulas, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.': 'In Lessons, save positions and drawings, order drills and export the plan. Importing appends plays to your list.',
+  'Em Planos de aula, guarda posições e desenhos, ordena os exercícios e exporta o plano. Importar acrescenta as jogadas ao fim da lista.': 'In Lesson plans, save positions and drawings, order drills and export the plan. Importing appends plays to your list.',
   'Apresentar': 'Present', 'Sair da apresentação': 'Exit presentation',
   'Posição atual': 'Current position', '1 · Manter a troca': '1 · Keep rallying',
   'Posição personalizada': 'Custom position',
@@ -1494,7 +1812,7 @@ Object.assign(TEXTOS_EN, {
   'O adversário falhou desta vez.': 'The opponent missed this time.',
   'Com pouco ângulo, compara o risco de atacar com uma bola ao meio que te dê tempo para recuperar.': 'With a narrow angle, compare the risk of attacking with playing down the middle to buy recovery time.',
   'Escolhe um alvo e uma pancada. Carrega em Jogar para testar a tua escolha ou limpa o alvo para deixar o simulador decidir.': 'Choose a target and a shot. Press Play to try your choice or clear the target to let the simulator decide.',
-  'Em Desafio, escolhe onde jogar sem ver as sugestões. Em Apresentar, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.': 'In Challenge, choose where to play without seeing suggestions. In Present, use the whole screen to teach or draw without side panels.'
+  'Em Praticar, escolhe onde jogar sem ver as sugestões. Em Modo apresentação, o campo ocupa o ecrã e podes ensinar ou desenhar sem os painéis.': 'In Practise, choose where to play without seeing suggestions. In Presentation mode, use the whole screen to teach or draw without side panels.'
 });
 
 Object.assign(TEXTOS_EN, {
@@ -1502,8 +1820,8 @@ Object.assign(TEXTOS_EN, {
   'Rede ao centro:': 'Centre net height:', 'Velocidade e ressalto estimados.': 'Speed and bounce are estimates.',
   'Pares sem corredores.': 'Doubles without alleys.', 'Bola:': 'Ball:',
   'Repara no ressalto mais baixo. Prepara a raquete cedo e ajusta os pés.': 'Watch for the lower bounce. Get your racket ready early and adjust your feet.',
-  'Em Academia, cria um perfil ou joga sem registo. Escolhe a cor da bola, treina as três missões e acompanha as estrelas. Em Clube, personaliza as lições e as fichas.':
-    'In Academy, create a profile or play as a guest. Choose a ball colour, practise the three missions and track your stars. In Club, personalise the lessons and worksheets.',
+  'Em Treinador, abre Alunos e progresso para criar um perfil ou joga sem registo. Em O meu clube, personaliza as lições e as fichas.':
+    'In Coach, open Players and progress to create a profile or play as a guest. In My club, personalise the lessons and worksheets.',
   'Academia': 'Academy', 'Alunos': 'Players', 'Clube': 'Club', 'Decisão': 'Decision',
   'Explorador': 'Explorer', 'Estratega': 'Strategist', 'Mestre da decisão': 'Decision master',
   'Tenta três estrelas sem deixares o teu campo aberto.': 'Go for three stars without leaving your court open.',
@@ -4272,10 +4590,10 @@ function pistaDesafio() {
 
 function atualizarTreino() {
   const foco = apresentacao || !!desafio;
-  document.body.classList.toggle('foco', foco);
-  document.body.classList.toggle('desafio', !!desafio);
+  document.body.classList.toggle('foco', foco && ecra === 'avancada');
+  document.body.classList.toggle('desafio', !!desafio && ecra === 'avancada');
   for (const [id, ativo, nome, sair] of [
-    ['btnApresentar', apresentacao, 'Apresentar', 'Sair da apresentação'],
+    ['btnApresentar', apresentacao, 'Modo apresentação', 'Sair da apresentação'],
     ['btnDesafio', !!desafio, 'Desafio', 'Sair do desafio']
   ]) {
     const botao = el(id);
@@ -4304,6 +4622,7 @@ function atualizarTreino() {
     : st.pickedTarget ? traduzir(ALVO_INVIAVEL) : traduzir('Toca no campo para escolher um alvo.');
   if (desafio && alunoAtivo()) el('mensagemTreino').textContent =
     alunoAtivo().nome + ' · ' + traduzir(COURT.label) + ' · ' + el('mensagemTreino').textContent;
+  atualizarCampo();
 }
 
 function mudarMissao() {
@@ -4330,6 +4649,7 @@ function alternarDesafio() {
     Object.assign(st, desafio);
     ativarFormato(st.formato);
     desafio = null;
+    sessao = null;
     recompute();
   } else {
     if (modoDesenho) definirModoDesenho(false);
@@ -4417,6 +4737,10 @@ let planoLegivel = true;
 
 function criarJogada(nome, nota) {
   const estado = Object.fromEntries(CAMPOS_JOGADA.map(k => [k, st[k]]));
+  if (ecra === 'campo') {
+    const camadas = camadasAtivas();
+    estado.show = Object.fromEntries(Object.keys(st.show).map(k => [k, !!camadas[k]]));
+  }
   return { nome: nome.trim(), nota: nota.trim(), estado, quadro, padrao: selPattern.value };
 }
 
@@ -4489,6 +4813,11 @@ function guardarPlano(lista) {
 }
 
 function abrirJogada(j) {
+  if (ecra !== 'avancada') {
+    prepararAtividade('aula');
+    visual = 'manual';
+    mostrarEcra('campo');
+  }
   definirModoDesenho(false);
   const copia = JSON.parse(JSON.stringify(j));
   for (const k of CAMPOS_JOGADA) st[k] = copia.estado[k];
@@ -4596,15 +4925,15 @@ function iniciarAulas() {
       console.warn('Erro de importação do plano.', erro);
       el('estadoAulas').textContent = traduzir('Não foi possível importar. Escolhe um plano de ténis válido até 2 MB.');
     }
-
-    function descarregar(nome, texto, tipo = 'application/json') {
-      const link = document.createElement('a');
-      link.download = nome;
-      link.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    }
   });
+}
+
+function descarregar(nome, texto, tipo = 'application/json') {
+  const link = document.createElement('a');
+  link.download = nome;
+  link.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
 </script>
@@ -4807,7 +5136,7 @@ function nomeMissao(k) { return el('selMissao').querySelector(`option[value="${k
 function estrelasTexto(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
 function atualizarBotaoAcademia() {
   const nome = alunoAtivo() ? ' · ' + alunoAtivo().nome : '';
-  el('btnAcademia').textContent = traduzir('Academia') + nome;
+  el('btnAcademia').textContent = traduzir('Alunos e progresso') + nome;
   el('btnAcademia').title = el('btnAcademia').textContent;
 }
 
@@ -4905,6 +5234,7 @@ function registarLicao(chave) {
 
 function treinarMissao(chave, formato) {
   el('janelaAcademia').close();
+  if (ecra !== 'avancada') return iniciarSessao(chave, formato);
   alternarDesafio();
   ativarFormato(formato);
   el('selMissao').value = chave;
@@ -5014,6 +5344,13 @@ function abaAcademia(clubeVisivel) {
   el('janelaAcademia').querySelector('.conteudo-aulas').scrollTop = 0;
 }
 
+function abrirAcademia(clubeVisivel = false) {
+  mostrarAlunos();
+  preencherClube();
+  abaAcademia(clubeVisivel);
+  el('janelaAcademia').showModal();
+}
+
 function iniciarAcademia() {
   try {
     const texto = localStorage.getItem(CHAVE_ALUNOS);
@@ -5023,12 +5360,7 @@ function iniciarAcademia() {
     armazenamentoLegivel = false;
     avisoAcademia = 'Não foi possível ler os perfis. Exporta os novos antes de fechar.';
   }
-  el('btnAcademia').addEventListener('click', () => {
-    mostrarAlunos();
-    preencherClube();
-    abaAcademia(false);
-    el('janelaAcademia').showModal();
-  });
+  el('btnAcademia').addEventListener('click', () => abrirAcademia());
   el('fecharAcademia').addEventListener('click', () => el('janelaAcademia').close());
   el('verAlunos').addEventListener('click', () => abaAcademia(false));
   el('verClube').addEventListener('click', () => abaAcademia(true));
@@ -5039,7 +5371,10 @@ function iniciarAcademia() {
   el('etapaAluno').addEventListener('change', mostrarEtapa);
   el('licaoSugerida').addEventListener('click', () => {
     el('janelaAcademia').close();
-    mudarFormato(el('etapaAluno').value);
+    const formato = el('etapaAluno').value;
+    if (desafio) alternarDesafio();
+    mudarFormato(formato);
+    if (ecra !== 'avancada') return iniciarLicao(el('licaoSugerida').dataset.padrao, ecra === 'treinador');
     selPattern.value = el('licaoSugerida').dataset.padrao;
     syncPatternButton();
     mostrarRecurso();
@@ -5100,6 +5435,510 @@ function iniciarAcademia() {
     el('fichaImpressao').replaceChildren();
     el('janelaAcademia').showModal();
   });
+}
+
+</script>
+<script>
+/* A navegação muda a apresentação, não duplica o campo nem o leitor. */
+let ecra = 'inicio';
+let atividade = '';
+let regresso = '';
+let aula = false;
+let guia = 0;
+let pergunta = null;
+let sessao = null;
+let sugestaoVisivel = false;
+let ultimaLicao = '';
+let visual = 'limpo';
+const visuais = {
+  limpo: 'Limpo', aprender: 'Aprendizagem', tatico: 'Tático',
+  avancado: 'Avançado', manual: 'Personalizado'
+};
+const chaveVista = 'tenisVistaV2:' + location.pathname;
+
+function guardarVista() {
+  try {
+    localStorage.setItem(chaveVista, JSON.stringify({ visual, ultimaLicao, camadas: st.show }));
+  } catch (erro) {
+    console.warn('Preferências disponíveis apenas nesta sessão.', erro);
+  }
+}
+
+function botaoAcao(texto, acao, classe = 'btn wide') {
+  const b = document.createElement('button');
+  b.className = classe;
+  b.textContent = texto;
+  b.addEventListener('click', acao);
+  return b;
+}
+
+function textoEm(pai, tag, texto) {
+  const no = document.createElement(tag);
+  no.textContent = texto;
+  pai.append(no);
+  return no;
+}
+
+function nomeAtividade() {
+  if (pergunta) return traduzir('A tua jogada');
+  if (rally && rally.pattern) return traduzir(rally.pattern.label);
+  if (desafio) return traduzir('Praticar');
+  if (guia) return traduzir('Primeira jogada');
+  if (aula) return traduzir('Dar aula');
+  return traduzir(atividade === 'avancada' ? 'Vista avançada' : 'Explorar');
+}
+
+function mostrarEcra(destino) {
+  const portal = ['inicio', 'aprender', 'treinador'].includes(destino);
+  if (portal && rally && rally.playing) rallyPlayPause();
+  if (portal && apresentacao) definirApresentacao(false);
+  if (ecra === 'campo' || ecra === 'avancada') regresso = ecra;
+  ecra = destino;
+  document.body.dataset.ecra = destino;
+  for (const pagina of document.querySelectorAll('.pagina')) pagina.hidden = pagina.id !== destino;
+  const legenda = el('legenda');
+  if (destino === 'campo') el('painelCampo').insertBefore(legenda, el('acoesLeitor'));
+  else canvas.parentElement.append(legenda);
+  el('portal').scrollTop = 0;
+  el('painelCampo').scrollTop = 0;
+  tooltip.classList.add('hidden');
+  atualizarPortal();
+  atualizarTreino();
+  draw();
+  if (rally) ajustarLetraLegenda();
+  window.scrollTo(0, 0);
+  const foco = portal ? el(destino).querySelector('h2') : canvas;
+  foco.tabIndex = portal ? -1 : 0;
+  foco.focus({ preventScroll: true });
+}
+
+function prepararAtividade(nome) {
+  pergunta = null;
+  sessao = null;
+  guia = 0;
+  sugestaoVisivel = false;
+  if (modoDesenho) definirModoDesenho(false);
+  if (desafio) alternarDesafio();
+  else if (rally) stopRally();
+  atividade = nome;
+  aula = nome === 'aula';
+}
+
+function navegar(destino) {
+  if (destino === 'inicio' || destino === 'treinador') {
+    mostrarEcra(destino);
+  } else if (destino === 'aprender' || destino === 'aula') {
+    el('aprender').dataset.aula = String(destino === 'aula');
+    mostrarEcra('aprender');
+  } else if (destino === 'avancada') {
+    if (pergunta) terminarPergunta(false);
+    if (ecra !== 'campo' && desafio) alternarDesafio();
+    guia = 0;
+    sessao = null;
+    if (!atividade) atividade = 'avancada';
+    mostrarEcra('avancada');
+  } else if (destino === 'praticar') {
+    iniciarSessao();
+  } else {
+    prepararAtividade(destino === 'quadro' ? 'aula' : 'explorar');
+    if (destino === 'guia') {
+      guia = 1;
+      document.querySelector('[data-persp="hero"]').click();
+      document.querySelector('[data-view="2d"]').click();
+      el('btnReset').click();
+    }
+    mostrarEcra('campo');
+    if (destino === 'quadro') definirModoDesenho(true);
+  }
+}
+
+function atualizarPortal() {
+  el('boasVindasInicio').textContent = clube.mensagem;
+  for (const b of document.querySelectorAll('[data-folha="bola"]')) b.textContent = traduzir(COURT.label);
+  if (ecra === 'inicio') {
+    const retomar = el('retomar');
+    retomar.hidden = !regresso && !clube.padroes.includes(ultimaLicao);
+    retomar.textContent = retomar.hidden ? '' : traduzir('Retomar') + ' · ' +
+      (regresso ? nomeAtividade() : traduzir(patternByKey(ultimaLicao).label));
+  }
+  if (ecra === 'aprender') mostrarCatalogo();
+  if (ecra === 'treinador') {
+    const lista = el('recentes');
+    lista.replaceChildren();
+    if (jogadas.length) textoEm(lista, 'h3', traduzir('Plano de aula'));
+    for (const j of jogadas.slice(0, 3)) lista.append(botaoAcao('▶ ' + j.nome, () => abrirJogada(j)));
+  }
+}
+
+function mostrarCatalogo() {
+  const catalogo = el('catalogo');
+  const vistos = alunoAtivo() ? etapaDoAluno(st.formato).licoes : [];
+  const chave = clube.padroes.find(k => !vistos.includes(k)) || clube.padroes[0];
+  const p = patternByKey(chave);
+  el('tituloLicoes').textContent = clube.programa || traduzir('Lições de estratégia');
+  el('nomeLicao').textContent = traduzir(p.label);
+  el('ideiaLicao').textContent = traduzir(p.porque);
+  el('iniciarLicao').dataset.padrao = chave;
+  catalogo.replaceChildren();
+  for (const grupo of patternGroups()) {
+    const licoes = PATTERNS.filter(l => l.grupo === grupo && clube.padroes.includes(l.key));
+    if (!licoes.length) continue;
+    const parte = document.createElement('details');
+    const total = licoes.filter(l => vistos.includes(l.key)).length;
+    textoEm(parte, 'summary', traduzir(grupo) + ' · ' + (alunoAtivo() ? total + '/' : '') + licoes.length);
+    for (const l of licoes) {
+      const b = botaoAcao((vistos.includes(l.key) ? '✓ ' : '▶ ') + traduzir(l.label), () => iniciarLicao(l.key));
+      textoEm(b, 'small', traduzir(LEVELS[l.nivel].label));
+      parte.append(b);
+    }
+    catalogo.append(parte);
+  }
+}
+
+function iniciarLicao(chave, treinador = ecra === 'aprender' && el('aprender').dataset.aula === 'true') {
+  prepararAtividade(treinador ? 'aula' : 'licao');
+  selPattern.value = chave;
+  ultimaLicao = chave;
+  guardarVista();
+  syncPatternButton();
+  document.querySelector('[data-recurso="padroes"]').click();
+  mostrarEcra('campo');
+  startPattern(chave);
+}
+
+function iniciarSessao(chave = MISSOES[0], formato = st.formato) {
+  prepararAtividade('praticar');
+  const ordem = [chave, ...MISSOES.filter(k => k !== chave)];
+  sessao = { ordem, indice: 0, pontos: 0, dica: false, aluno: alunoAtivo() };
+  mostrarEcra('campo');
+  alternarDesafio();
+  ativarFormato(formato);
+  el('selMissao').value = chave;
+  mudarMissao();
+}
+
+function avancarMissao() {
+  const s = sessao;
+  const formato = st.formato;
+  s.pontos += rally.estrelas;
+  if (++s.indice === s.ordem.length) {
+    const pontos = s.pontos;
+    prepararAtividade('explorar');
+    mostrarEcra('inicio');
+    abrirFolha('resultado');
+    textoEm(el('conteudoFolha'), 'h2', pontos + '/9 ★');
+    textoEm(el('conteudoFolha'), 'p', traduzir('As estrelas contam as tuas decisões, não os pontos ganhos.'));
+    if (alunoAtivo()) el('conteudoFolha').append(botaoAcao(traduzir('O meu progresso'), () => gerir('alunos')));
+    el('conteudoFolha').append(botaoAcao(traduzir('Repetir'), () => { fecharFolha(); iniciarSessao(s.ordem[0], formato); }));
+    return;
+  }
+  s.dica = false;
+  el('selMissao').value = s.ordem[s.indice];
+  mudarMissao();
+}
+
+function iniciarPergunta() {
+  const passo = rally.seq[rallyAt(rally.T).i];
+  if (!passo.shot) return;
+  if (modoDesenho) definirModoDesenho(false);
+  if (rally.playing) rallyPlayPause();
+  pergunta = { passo, alvo: null, escolha: null, revelar: false };
+  atualizarCampo();
+  draw();
+}
+
+function terminarPergunta(retomar) {
+  pergunta = null;
+  if (retomar && rally && !rally.playing && rally.T < rally.total) rallyPlayPause();
+  atualizarCampo();
+  draw();
+}
+
+function desenharPergunta() {
+  const { passo, alvo, escolha, revelar } = pergunta;
+  if (escolha) R.drawShot(passo.from, escolha, '#68bcff', 3, [7, 5], traduzir('A tua jogada'));
+  if (alvo) R.drawMarkerX(alvo, escolha ? '#68bcff' : '#ff5c5c', '');
+  if (revelar) R.drawShot(passo.from, passo.shot, '#38d39f', 3, null, traduzir('Demonstração'));
+  for (const pl of playersList()) {
+    R.drawPlayer(passo.pos[pl.key], pl.color, pl.label, { racket: pl.key === passo.who, hand: maoDe(pl.key) });
+  }
+}
+
+function camadasAtivas() {
+  if (ecra !== 'campo') return st.show;
+  if (guia) return {};
+  if (visual === 'manual') return st.show;
+  const todas = visual === 'avancado';
+  const tatica = visual === 'tatico' || todas;
+  return { heat: todas, angles: tatica, top3: todas, reply: tatica, recovery: visual !== 'limpo' };
+}
+
+function conselhoCurto(s) {
+  if (s.pIn < 0.6) return traduzir('Afasta o alvo das linhas para teres mais margem.');
+  if (s.exposure > 0.45) return traduzir('Cuidado com o espaço que deixas livre.');
+  if (s.pressure >= 0.55) return traduzir('Boa pressão! Prepara a próxima bola.');
+  return traduzir('Boa margem para manter a troca.');
+}
+
+function atualizarCampo() {
+  if (ecra !== 'campo') return;
+  const jogar = !rally && !desafio && !modoDesenho;
+  const leitor = !!rally && !pergunta;
+  const livre = jogar && !guia;
+  const pratica = !!sessao && !!desafio;
+  const fim = pratica && leitor && rally.estrelas !== undefined;
+  const escolhido = st.pickedShot;
+  el('tituloCampo').textContent = nomeAtividade();
+  el('vistaRapida').textContent = st.view === '2d' ? '3D' : '2D';
+  el('acoesCampo').hidden = !!rally || modoDesenho;
+  el('situacaoRapida').hidden = !!desafio || !!guia;
+  el('situacaoRapida').textContent = selScenario.selectedOptions[0]?.textContent || traduzir('Situação de jogo');
+  for (const b of document.querySelectorAll('[data-folha="bola"]')) b.textContent = traduzir(COURT.label);
+  el('saltarGuia').hidden = !guia;
+  el('acoesDecisao').hidden = !!rally || modoDesenho;
+  el('sugestaoCampo').hidden = !livre || !analysis?.top.length;
+  el('sugestaoCampo').setAttribute('aria-pressed', String(sugestaoVisivel));
+  el('sugestaoCampo').textContent = traduzir(sugestaoVisivel ? 'Ocultar sugestão' : 'Ver sugestão');
+  el('compararCampo').hidden = !livre || !escolhido || !analysis?.top.length;
+  el('pancadaCampo').hidden = !st.pickedTarget || !!guia;
+  el('pistaCampo').hidden = !pratica || semPistas();
+  el('pistaCampo').setAttribute('aria-pressed', String(!!sessao?.dica));
+  el('jogarCampo').disabled = el('btnJogar').disabled || (!!guia && !escolhido);
+  el('acoesLeitor').hidden = !leitor;
+  el('velocidadeCampo').textContent = el('rallySpeed').selectedOptions[0].textContent;
+  el('perguntar').hidden = !leitor || !!desafio || !!guia || !rally.seq[rallyAt(rally.T).i].shot;
+  el('perguntar').textContent = traduzir(aula ? 'Perguntar ao aluno' : 'Experimentar');
+  el('revelar').hidden = !pergunta || pergunta.revelar;
+  el('revelar').disabled = !pergunta?.escolha;
+  el('continuarPonto').hidden = !pergunta;
+  el('verLicao').hidden = !rally?.pattern || (!!pergunta && !pergunta.revelar);
+  el('verMotivo').hidden = !fim && !(pergunta?.revelar || (guia && leitor));
+  el('proximaMissao').hidden = !fim;
+  if (fim) el('proximaMissao').textContent = traduzir(sessao.indice === sessao.ordem.length - 1 ? 'Ver resultado' : 'Seguinte →');
+  el('ferramentasCampo').hidden = !!desafio || !!guia || !!pergunta || (leitor && !aula);
+  for (const b of el('ferramentasCampo').querySelectorAll('[data-folha]')) b.hidden = leitor || modoDesenho;
+  el('desenhoCampo').setAttribute('aria-pressed', String(modoDesenho));
+  el('desenhoCampo').textContent = traduzir(modoDesenho ? 'Terminar desenho' : 'Desenhar');
+  document.body.classList.toggle('a-perguntar', !!pergunta);
+  const contexto = el('contextoCampo');
+  const resumo = el('resumoCampo');
+  contexto.textContent = '';
+  resumo.textContent = '';
+  if (pergunta) {
+    const { passo, escolha, alvo, revelar } = pergunta;
+    contexto.textContent = nameOf(passo.who) + ' · ' + traduzir('Onde jogarias?');
+    resumo.textContent = escolha ? traduzir('A tua jogada') + ': ' + shotShort(passo.ctx, escolha) +
+      (revelar ? ' · ' + traduzir('Demonstração') + ': ' + shotShort(passo.ctx, passo.shot) : '')
+      : traduzir(alvo ? ALVO_INVIAVEL : 'Toca na metade oposta ao jogador que bate.');
+  } else if (pratica) {
+    contexto.textContent = [alunoAtivo()?.nome, (sessao.indice + 1) + '/3', traduzir(COURT.label),
+      fim ? estrelasTexto(rally.estrelas) : nomeMissao(el('selMissao').value).slice(4)].filter(Boolean).join(' · ');
+    resumo.textContent = fim || (sessao.dica && !semPistas()) ? traduzir(pistaDesafio()) :
+      st.pickedTarget ? traduzir(escolhido ? 'Alvo escolhido. Joga para descobrir o resultado.' : ALVO_INVIAVEL) :
+      traduzir('Toca onde queres jogar.');
+    if (fim && alunoAtivo() && avisoAcademia) resumo.textContent += ' ' + traduzir(avisoAcademia);
+  } else if (guia) {
+    contexto.textContent = traduzir('Primeira jogada') + ' · ' + (leitor ? 4 : escolhido ? 3 : guia) + '/4';
+    resumo.textContent = traduzir(leitor ? 'Vê o ponto e descobre como melhorar.' : escolhido ? 'Agora joga o ponto.' :
+      st.pickedTarget ? ALVO_INVIAVEL : guia === 1 ? 'Arrasta o jogador azul.' : 'Toca onde queres jogar.');
+  } else if (desafio) {
+    resumo.textContent = leitor ? el('resultadoMissao').textContent : el('mensagemTreino').textContent;
+  } else if (jogar) {
+    contexto.textContent = traduzir(escolhido ? 'A tua jogada' : 'Explorar');
+    resumo.textContent = escolhido ? shotShort(analysis.ctx, escolhido) + ' · ' + conselhoCurto(escolhido) :
+      traduzir(st.pickedTarget ? ALVO_INVIAVEL : 'Arrasta os jogadores ou toca no campo para escolher um alvo.');
+    if (sugestaoVisivel && analysis.top.length) {
+      textoEm(resumo, 'strong', traduzir('Jogada sugerida') + ': ' + shotShort(analysis.ctx, analysis.top[0]));
+    }
+  }
+}
+
+/* Os controlos são os da vista avançada, com os mesmos eventos e valores. */
+const reposicoes = [];
+function emprestar(no) {
+  const lugar = document.createComment(no.id);
+  no.replaceWith(lugar);
+  reposicoes.push(() => lugar.replaceWith(no));
+  el('conteudoFolha').append(no);
+}
+
+function fecharFolha() {
+  el('folha').close();
+  while (reposicoes.length) reposicoes.pop()();
+  el('conteudoFolha').replaceChildren();
+  atualizarCampo();
+  draw();
+}
+
+function compararJogadas(pai, ctx, escolha, referencia, nome) {
+  textoEm(pai, 'p', traduzir('Estimativas para comparar escolhas, não resultados garantidos.'));
+  for (const [titulo, s] of [['A tua jogada', escolha], [nome, referencia]]) {
+    textoEm(pai, 'h3', traduzir(titulo) + ' · ' + shotName(ctx, s));
+    textoEm(pai, 'b', traduzir('Bola dentro') + ': ' + pct(s.pIn) + ' · ' +
+      traduzir('Pressão sobre o adversário') + ': ' + pct(s.pressure));
+    textoEm(pai, 'p', '').innerHTML = explain(ctx, s);
+  }
+}
+
+function abrirFolha(tipo) {
+  if (el('folha').open) fecharFolha();
+  if (rally?.playing) rallyPlayPause();
+  const titulos = {
+    bola: 'Campo e bola', jogadores: 'Situação de jogo', camadas: 'Camadas', analise: 'Análise da jogada',
+    comparar: 'Comparar', leitor: 'Reprodução', licao: 'Lição', motivo: 'Ver porquê', mais: 'Mais opções',
+    resultado: 'Treino concluído!', pancada: 'Pancada'
+  };
+  el('tituloFolha').textContent = traduzir(titulos[tipo]);
+  const caixa = el('conteudoFolha');
+  const acao = (nome, fn) => caixa.append(botaoAcao(traduzir(nome), () => { fecharFolha(); fn(); }));
+  if (tipo === 'jogadores') {
+    emprestar(el('situacao'));
+    emprestar(selHandHero.closest('section'));
+    emprestar(el('segPerspective'));
+    acao('Reiniciar posições', () => el('btnReset').click());
+  } else if (tipo === 'bola') {
+    emprestar(el('selFormato').closest('label'));
+    emprestar(el('notaFormato'));
+  } else if (tipo === 'pancada') {
+    emprestar(el('selPancada'));
+    acao('Limpar alvo', limparAlvo);
+  } else if (tipo === 'camadas') {
+    for (const [k, nome] of Object.entries(visuais)) {
+      const b = botaoAcao(traduzir(nome), () => {
+        visual = k;
+        sugestaoVisivel = false;
+        guardarVista();
+        fecharFolha();
+        if (k === 'manual') abrirFolha('camadas');
+      });
+      b.setAttribute('aria-pressed', String(visual === k));
+      caixa.append(b);
+    }
+    if (visual === 'manual') emprestar(el('chkHeat').closest('.checks'));
+    emprestar(el('orientacao2d'));
+    emprestar(el('cameraControls'));
+  } else if (tipo === 'analise') {
+    for (const no of [el('blockTarget'), ...el('painelAnalise').querySelectorAll('section:not(#blockTarget)')]) emprestar(no);
+  } else if (tipo === 'comparar') {
+    sugestaoVisivel = true;
+    compararJogadas(caixa, analysis.ctx, st.pickedShot, analysis.top[0], 'Jogada sugerida');
+    draw();
+  } else if (tipo === 'licao') {
+    emprestar(el('patternInfo'));
+    emprestar(el('btnImprimir'));
+    emprestar(el('blocoRecursos'));
+    acao('Lições de estratégia', () => navegar(aula ? 'aula' : 'aprender'));
+  } else if (tipo === 'motivo') {
+    if (pergunta) {
+      const { passo, escolha } = pergunta;
+      if (passo.ensino) textoEm(caixa, 'p', traduzir(passo.ensino));
+      compararJogadas(caixa, passo.ctx, escolha, passo.shot, 'Demonstração');
+    } else if (sessao) {
+      textoEm(caixa, 'h3', estrelasTexto(rally.estrelas) + ' · ' + traduzir(pistaDesafio()));
+      textoEm(caixa, 'p', traduzir('Uma estrela pelo objetivo, outra pela margem e outra pela recuperação.'));
+      textoEm(caixa, 'p', traduzir('As estrelas contam as tuas decisões, não os pontos ganhos.'));
+      if (alunoAtivo()) {
+        const etapa = etapaDoAluno(st.formato);
+        textoEm(caixa, 'b', traduzir('Recorde') + ' · ' +
+          estrelasTexto(etapa.missoes[MISSOES.indexOf(el('selMissao').value)].melhor));
+        textoEm(caixa, 'p', tarefaDaEtapa(etapa));
+      }
+    } else {
+      compararJogadas(caixa, analysis.ctx, st.pickedShot, analysis.top[0], 'Jogada sugerida');
+      acao('Explorar', () => navegar('explorar'));
+    }
+  } else if (tipo === 'leitor') {
+    emprestar(el('playback'));
+    if (!desafio) emprestar(el('rallyLog'));
+  } else if (tipo === 'mais') {
+    if (aula) acao('Área do treinador', () => navegar('treinador'));
+    if (sessao || (aula && rally)) acao(sessao ? 'O meu progresso' : 'Alunos e progresso', () => gerir('alunos'));
+    if (rally?.pattern || aula) acao('Lições de estratégia', () => navegar(aula ? 'aula' : 'aprender'));
+    if (!rally && !desafio) {
+      acao('Planos de aula', () => gerir('planos'));
+      acao('Alunos e progresso', () => gerir('alunos'));
+      acao('Reiniciar posições', () => el('btnReset').click());
+    }
+    if (!pergunta && !desafio) {
+      acao(apresentacao ? 'Sair da apresentação' : 'Modo apresentação', () => definirApresentacao(!apresentacao));
+      if (rally && !aula) acao('Desenhar', () => { aula = true; definirModoDesenho(true); });
+    }
+    if (st.view === '3d') acao('Repor vista 3D', () => el('btnResetCamera').click());
+    acao('Vista avançada', () => navegar('avancada'));
+    acao('Como usar', openInstructions);
+    emprestar(el('selLanguage').closest('label'));
+  }
+  el('folha').showModal();
+  caixa.scrollTop = 0;
+}
+
+function gerir(tipo) {
+  if (el('folha').open) fecharFolha();
+  if (tipo === 'planos') {
+    if (rally || desafio) prepararAtividade('explorar');
+    el('btnAulas').click();
+  } else {
+    if (rally?.playing) rallyPlayPause();
+    abrirAcademia(tipo === 'clube');
+  }
+}
+
+function iniciarNavegacao() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem(chaveVista));
+    if (prefs && Object.hasOwn(visuais, prefs.visual)) visual = prefs.visual;
+    if (visual === 'manual' && prefs.camadas && Object.keys(st.show).every(k => typeof prefs.camadas[k] === 'boolean')) {
+      for (const k of Object.keys(st.show)) {
+        st.show[k] = prefs.camadas[k];
+        el('chk' + k[0].toUpperCase() + k.slice(1)).checked = st.show[k];
+      }
+    }
+    if (prefs && clube.padroes.includes(prefs.ultimaLicao)) ultimaLicao = prefs.ultimaLicao;
+  } catch (erro) {
+    console.warn('Não foi possível ler as preferências da vista.', erro);
+  }
+  for (const b of document.querySelectorAll('[data-ir]')) b.addEventListener('click', () => navegar(b.dataset.ir));
+  for (const b of document.querySelectorAll('[data-gestao]')) b.addEventListener('click', () => gerir(b.dataset.gestao));
+  for (const b of document.querySelectorAll('[data-folha]')) b.addEventListener('click', () => abrirFolha(b.dataset.folha));
+  el('fecharFolha').onclick = fecharFolha;
+  el('folha').oncancel = e => { e.preventDefault(); fecharFolha(); };
+  el('folha').onclick = e => { if (e.target === el('folha')) fecharFolha(); };
+  el('janelaAcademia').addEventListener('close', () => {
+    if (sessao && sessao.aluno !== alunoAtivo()) {
+      if (ecra === 'campo') iniciarSessao(MISSOES[0], st.formato);
+      else prepararAtividade('explorar');
+    }
+    if (rally?.pattern && !clube.padroes.includes(rally.pattern.key)) stopRally();
+    atualizarPortal();
+    atualizarCampo();
+  });
+  el('janelaAulas').addEventListener('close', atualizarPortal);
+  el('selLanguage').addEventListener('change', () => {
+    if (el('folha').open) fecharFolha();
+  });
+  el('iniciarLicao').onclick = e => iniciarLicao(e.currentTarget.dataset.padrao);
+  el('retomar').onclick = () => regresso ? mostrarEcra(regresso) : iniciarLicao(ultimaLicao);
+  el('vistaRapida').onclick = () => {
+    document.querySelector(st.view === '2d' ? '[data-view="3d"]' : '[data-view="2d"]').click();
+    atualizarCampo();
+  };
+  el('sugestaoCampo').onclick = () => { sugestaoVisivel = !sugestaoVisivel; atualizarCampo(); draw(); };
+  el('pistaCampo').onclick = () => { sessao.dica = !sessao.dica; atualizarCampo(); };
+  el('saltarGuia').onclick = () => { guia = 0; atualizarCampo(); draw(); };
+  el('jogarCampo').onclick = startRally;
+  el('voltarPasso').onclick = () => rallyJumpShot(-1);
+  el('avancarPasso').onclick = () => rallyJumpShot(1);
+  el('terminarCampo').onclick = () => {
+    if (guia) guia = 0;
+    if (rally?.pattern && !aula) navegar('aprender');
+    else stopRally();
+  };
+  el('desenhoCampo').onclick = () => definirModoDesenho(!modoDesenho);
+  el('perguntar').onclick = iniciarPergunta;
+  el('revelar').onclick = () => { pergunta.revelar = true; atualizarCampo(); draw(); };
+  el('continuarPonto').onclick = () => terminarPergunta(true);
+  el('proximaMissao').onclick = avancarMissao;
+  atualizarPortal();
 }
 
 </script>
@@ -5238,6 +6077,7 @@ function ativarFormato(formato) {
 
 function mudarFormato(formato) {
   if (formato === st.formato) return;
+  if (ecra === 'aprender' && desafio) alternarDesafio();
   stopRally();
   const anterior = COURT;
   const largura = halfWidth(st.doubles);
@@ -5248,6 +6088,7 @@ function mudarFormato(formato) {
   }
   st.pickedTarget = null;
   recompute();
+  atualizarPortal();
 }
 
 /* ------------------------ PREENCHER OS CONTROLOS ------------------------- */
@@ -5340,7 +6181,9 @@ document.querySelectorAll('#segPerspective button').forEach(b => {
 
 const chk = (id, key) => {
   document.getElementById(id).addEventListener('change', e => {
-    st.show[key] = e.target.checked; draw();
+    st.show[key] = e.target.checked;
+    if (ecra === 'campo' && visual === 'manual') guardarVista();
+    draw();
   });
 };
 chk('chkHeat', 'heat'); chk('chkAngles', 'angles'); chk('chkTop3', 'top3');
@@ -5362,6 +6205,7 @@ function openInstructions() {
   modal.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.querySelector('main').inert = true;
+  el('portal').inert = true;
   document.querySelector('header').inert = true;
   modal.querySelector('.modal-content').scrollTop = 0;
   document.getElementById('btnCloseModal').focus({ preventScroll: true });
@@ -5370,6 +6214,7 @@ function closeInstructions() {
   modal.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.querySelector('main').inert = false;
+  el('portal').inert = false;
   document.querySelector('header').inert = false;
   try {
     localStorage.setItem('tenisVisto', '1');
@@ -5462,7 +6307,7 @@ document.getElementById('btnPattern').addEventListener('click', () => startPatte
 /** O botão mostra sempre QUAL o padrão que vai ser ensinado. */
 function syncPatternButton() {
   const p = patternByKey(selPattern.value);
-  document.getElementById('btnPattern').textContent = p ? traduzir('🎓 Ensinar: ') + traduzir(p.label) : traduzir('🎓 Ensinar este padrão');
+  document.getElementById('btnPattern').textContent = traduzir('▶ Ver demonstração') + (p ? ' · ' + traduzir(p.label) : '');
 }
 
 function fillPatternSelect() {
@@ -5568,10 +6413,20 @@ document.getElementById('rallySpeed').addEventListener('change', e => {
 
 window.addEventListener('keydown', e => {
   if (!modal.classList.contains('hidden') || document.querySelector('dialog[open]')) return;
+  if (ecra !== 'campo' && ecra !== 'avancada') return;
+  if (pergunta) {
+    if (e.key === 'Escape') terminarPergunta(false);
+    return;
+  }
   const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'BUTTON' && e.code === 'Space') return;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
   if (modoDesenho && teclaQuadro(e)) return;
-  if (e.key === 'Escape' && !rally && desafio) { alternarDesafio(); return; }
+  if (e.key === 'Escape' && !rally && desafio) {
+    if (ecra === 'campo') navegar('inicio');
+    else alternarDesafio();
+    return;
+  }
   if (e.key === 'Escape' && !rally && apresentacao) { definirApresentacao(false); return; }
   if (!rally) return;
   if (e.code === 'Space') { e.preventDefault(); rallyPlayPause(); }
@@ -5618,7 +6473,7 @@ function canvasPos(e) {
 
 canvas.addEventListener('pointerdown', e => {
   if (modoDesenho) { comecarTraco(e); return; }
-  if (!e.isPrimary || e.button !== 0 || dragging || targetPress || (rally && st.view !== '3d')) return;
+  if (!e.isPrimary || e.button !== 0 || dragging || targetPress || (rally && !pergunta && st.view !== '3d')) return;
   const { sx, sy } = canvasPos(e);
   let bestKey = null, bestD = 26;
   for (const pl of rally || desafio ? [] : playersList()) {
@@ -5649,6 +6504,7 @@ canvas.addEventListener('pointermove', e => {
     if (e.pointerId !== draggingPointer) return;
     const w = R.cam.unproject(sx, sy);
     if (w) {
+      if (guia === 1 && dragging === 'hero') guia = 2;
       st[dragging] = clampPos(dragging, w);
       if (!pendingFrame) {
         pendingFrame = requestAnimationFrame(() => { pendingFrame = null; recompute(true); });
@@ -5688,7 +6544,7 @@ function finishDrag(e) {
   }
 }
 canvas.addEventListener('pointerup', e => {
-  if (targetPress && targetPress.id === e.pointerId && !targetPress.moved && !rally) {
+  if (targetPress && targetPress.id === e.pointerId && !targetPress.moved && (!rally || pergunta)) {
     const { sx, sy } = canvasPos(e);
     if (Math.hypot(sx - targetPress.sx, sy - targetPress.sy) <= 10) pickTarget(sx, sy);
   }
@@ -5734,13 +6590,21 @@ function pickTarget(sx, sy) {
   if (!analysis) return;
   const w = R.cam.unproject(sx, sy);
   if (!w) return;
-  const defSign = analysis.ctx.defSign;
+  const defSign = pergunta ? pergunta.passo.ctx.defSign : analysis.ctx.defSign;
   const W = halfWidth(st.doubles);
   if (Math.sign(w.y) !== defSign || Math.abs(w.x) > W + 0.6 || Math.abs(w.y) > COURT.halfLength + 0.6) {
-    limparAlvo(); return;
+    if (!pergunta) limparAlvo();
+    return;
   }
-  const to = { x: clamp(w.x, -W + 0.1, W - 0.1), y: clamp(w.y, defSign * 0.6, defSign * (COURT.halfLength - 0.1)) };
-  if (defSign < 0) to.y = clamp(w.y, -(COURT.halfLength - 0.1), -0.6);
+  const to = { x: clamp(w.x, -W + 0.1, W - 0.1), y: defSign * clamp(Math.abs(w.y), 0.6, COURT.halfLength - 0.1) };
+  if (pergunta) {
+    pergunta.alvo = to;
+    pergunta.escolha = bestForTarget(pergunta.passo.ctx, to, SHOT_KEYS);
+    pergunta.revelar = false;
+    atualizarCampo();
+    draw();
+    return;
+  }
   st.pickedTarget = to;
   avaliarAlvo();
   renderPanels();
@@ -5748,7 +6612,7 @@ function pickTarget(sx, sy) {
 }
 
 function hoverInfo(sx, sy) {
-  if (!analysis || rally || desafio) { tooltip.classList.add('hidden'); return; }
+  if (!analysis || rally || desafio || (ecra === 'campo' && !camadasAtivas().heat)) { tooltip.classList.add('hidden'); return; }
   const w = R.cam.unproject(sx, sy);
   if (!w) { tooltip.classList.add('hidden'); return; }
   const defSign = analysis.ctx.defSign;
@@ -5917,6 +6781,7 @@ function definirModoDesenho(ligado) {
   document.getElementById('cameraHint').classList.toggle('hidden', modoDesenho);
   tooltip.classList.add('hidden');
   atualizarBarraDesenho();
+  atualizarCampo();
   draw();
 }
 
@@ -5959,6 +6824,7 @@ function recompute(fast) {
 
 /* ------------------------------ DESENHO ---------------------------------- */
 function draw() {
+  if (ecra !== 'campo' && ecra !== 'avancada') return;
   const orbit = st.view === '3d';
   document.getElementById('orientacao2d').classList.toggle('hidden', orbit);
   document.querySelectorAll('#orientacao2d button').forEach(botao => {
@@ -5969,48 +6835,52 @@ function draw() {
   const size = R.resize();
   // durante a animação, a legenda ocupa o fundo do campo: o court sobe para não ficar tapado
   const legenda = document.getElementById('legenda');
-  const reserva = rally && !legenda.classList.contains('hidden') ? legenda.offsetHeight + 14 : 0;
+  const reserva = ecra === 'avancada' && rally && !legenda.classList.contains('hidden') ? legenda.offsetHeight + 14 : 0;
   R.setCamera(makeCamera({
     mode: st.view, width: size.w, height: Math.max(120, size.h - reserva),
     flip: st.perspective === 'opp', doubles: st.doubles,
     yaw: st.cameraYaw, pitch: st.cameraPitch, orientacao2d: st.orientacao2d
   }));
   R.clear();
-  R.drawCourt(st, rally ? efeitosCampo() : null);
+  R.drawCourt(st, rally && !pergunta ? efeitosCampo() : null);
 
-  if (rally) drawRally();
+  if (pergunta) desenharPergunta();
+  else if (rally) drawRally();
   else if (analysis) desenharAnalise();
-  if (!desafio && quadro.length) R.drawQuadro(quadro);
+  if (!desafio && !pergunta && quadro.length && !(ecra === 'campo' && ((atividade === 'licao' && !aula && rally) || guia))) R.drawQuadro(quadro);
 }
 
 function desenharAnalise() {
   const a = analysis;
-  if (!desafio && st.show.heat) R.drawHeat(a.cells);
-  if (!desafio && st.show.angles) R.drawFan(a.fan);
+  const camadas = camadasAtivas();
+  if (!desafio && camadas.heat) R.drawHeat(a.cells);
+  if (!desafio && camadas.angles) R.drawFan(a.fan);
 
   // alvo escolhido pelo utilizador
   if (st.pickedShot) {
-    R.drawShot(a.ctx.from, st.pickedShot, '#ffffff', 2.4, [7, 5], null);
+    R.drawShot(a.ctx.from, st.pickedShot, '#68bcff', 3, [7, 5], null);
   }
   if (st.pickedTarget) R.drawMarkerX(st.pickedTarget, st.pickedShot ? '#ffd64d' : '#ff5c5c', '');
 
   // 3 melhores jogadas
-  if (!desafio && st.show.top3) {
+  if (!desafio && camadas.top3) {
     const cols = ['#38d39f', '#4aa8ff', '#b98cff'];
     for (let i = a.top.length - 1; i >= 0; i--) {
       const s = a.top[i];
       R.drawShot(a.ctx.from, s, cols[i], i === 0 ? 4 : 2.6, i === 0 ? null : [9, 6],
         (i + 1) + '· ' + numero(s.score, 1));
     }
+  } else if (!desafio && ecra === 'campo' && a.top.length && (sugestaoVisivel || (visual === 'tatico' && !guia))) {
+    R.drawShot(a.ctx.from, a.top[0], '#38d39f', 3, null, traduzir('Jogada sugerida'));
   }
 
   // resposta do adversário + recuperação
-  if (!desafio && !st.pickedTarget && st.show.reply && a.reply) {
+  if (!desafio && !st.pickedTarget && camadas.reply && a.reply) {
     R.drawShot(a.reply.ctx.from, a.reply.shot, '#ff9f43', 2.4, [6, 6], traduzir('resposta'));
     R.drawPlayer(a.reply.ctx.from, 'rgba(255,107,107,.45)', traduzir('onde ele chega'));
   }
   const referencia = desafio || st.pickedTarget ? st.pickedShot : a.top[0];
-  if (referencia && !semPistas() && (desafio || st.show.recovery)) {
+  if (referencia && !semPistas() && (desafio ? !sessao || sessao.dica : camadas.recovery)) {
     R.drawMarkerX(referencia.recovery, '#ffffff', traduzir('recupera aqui'));
   }
 
@@ -6045,7 +6915,7 @@ function renderPanels() {
   const ctx = a.ctx;
   const meuLado = st.perspective === 'hero';
   el('blockBest').querySelector('h2').textContent =
-    meuLado ? traduzir('Sugestão do modelo') : traduzir('Sugestão para o adversário');
+    meuLado ? traduzir('Jogada sugerida') : traduzir('Sugestão para o adversário');
 
   if (!a.top.length) {
     el('bestCard').innerHTML = traduzir('<div class="info muted">Posição impossível de atacar — aproxima os jogadores do campo.</div>');
@@ -6246,7 +7116,7 @@ function beginPlayback(seq, opts) {
   atualizarTreino();
   updatePlaybackUI();
   loop();
-  if (mobileLayout.matches) {
+  if (mobileLayout.matches && ecra === 'avancada') {
     // em ecrãs baixos (telemóvel deitado) mostra-se o campo e a legenda, sem os controlos de câmara
     const alvo = window.innerHeight < 500 ? canvas.parentElement : document.querySelector('.court-area');
     alvo.scrollIntoView({ block: 'start' });
@@ -6254,6 +7124,8 @@ function beginPlayback(seq, opts) {
 }
 
 function stopRally() {
+  if (el('folha').open) fecharFolha();
+  pergunta = null;
   calarVoz();
   rally = null;
   if (rafId) cancelAnimationFrame(rafId);
@@ -6510,6 +7382,10 @@ function updatePlaybackUI() {
   rows.forEach(r => r.classList.toggle('now', Number(r.dataset.step) === at.i));
   renderCoach(at);
   atualizarLegenda();
+  if (ecra === 'campo' && rally.pattern) {
+    const nome = traduzir(rally.T >= rally.total ? 'No campo' : 'Lição');
+    if (el('verLicao').textContent !== nome) el('verLicao').textContent = nome;
+  }
 }
 
 /** Texto do treinador para o momento exato em que a animação está parada. */
@@ -6912,7 +7788,7 @@ function drawRally() {
   const calmo = movimentoReduzido.matches;
 
   // trajeto completo (referência) + parte já percorrida (destaque)
-  const col = step.who === 'hero' ? '#38d39f' : '#ff9f43';
+  const col = step.escolhida ? '#68bcff' : step.who === 'hero' ? '#38d39f' : '#ff9f43';
   const pts = R.shotPath(step.from, flight, 60);
   const elapsed = t * rally.durs[at.i];
   const idx = Math.min(pts.length - 1, Math.floor(clamp01(elapsed / flight.tFlight) * (pts.length - 1)));
@@ -7028,6 +7904,7 @@ function mudarIdioma(novoIdioma) {
     updatePlaybackUI();
   }
   atualizarBotaoVoz();
+  atualizarPortal();
   draw();
   try {
     localStorage.setItem('tenisIdioma', idioma);
@@ -7048,14 +7925,7 @@ document.querySelectorAll('.btn.ico').forEach(button => button.setAttribute('ari
 recompute();
 syncMobileLayout();
 mudarIdioma(idioma);
-try {
-  if (!localStorage.getItem('tenisVisto')) {
-    openInstructions();
-  }
-} catch (error) {
-  console.warn('Não foi possível ler a confirmação das instruções.', error);
-  openInstructions();
-}
+iniciarNavegacao();
 
 </script>
 </body>
